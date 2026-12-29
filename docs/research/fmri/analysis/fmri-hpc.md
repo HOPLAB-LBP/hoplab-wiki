@@ -114,7 +114,7 @@ A typical approach is to keep a dedicated subdirectory in `VSC_DATA` for each pr
                     - `func`
             - `license.txt` FreeSurfer license file
             - `sourcedata` Raw data
-        - `fmriprep-25.0.0.sif` Singularity container
+        - `fmriprep-25.0.0.sif` Apptainer container
 
 </div>
 
@@ -198,7 +198,7 @@ Make sure you replace `/local/path/BIDS` with your local BIDS folder, and `vsc12
 
 ---
 
-## 5. Building an `fMRIPrep` Singularity Container
+## 5. Building an `fMRIPrep` Apptainer Container
 
 Build the container in a job, not on the login node. Start an interactive session (jobs on the `interactive` partition do not consume credits):
 
@@ -218,10 +218,10 @@ srun --account=intro_vsc12345 --clusters=wice --partition=interactive --ntasks=1
 2. **Build the Container:**
 
     ```
-    singularity build fmriprep-25.0.0.sif docker://nipreps/fmriprep:25.0.0
+    apptainer build fmriprep-25.0.0.sif docker://nipreps/fmriprep:25.0.0
     ```
 
-This fetches the Docker image and converts it to a Singularity `.sif` image.
+This fetches the Docker image and converts it to an Apptainer `.sif` image. Apptainer was formerly called Singularity, and the [VSC documentation](https://docs.vscentrum.be/compute/software/installing_software/containers.html) uses the `apptainer` command.
 
 ---
 
@@ -261,8 +261,8 @@ cd $VSC_DATA/fmri/myproject
 # Make the work folder that is bound to /scratch below
 mkdir -p $VSC_SCRATCH/fmriprep_tmp
 
-# Run fMRIPrep with Singularity
-singularity run --cleanenv \
+# Run fMRIPrep with Apptainer
+apptainer run --cleanenv \
   -B $VSC_DATA/fmri/myproject/BIDS:/data:ro \
   -B $VSC_DATA/fmri/myproject/BIDS/derivatives:/out \
   -B $VSC_SCRATCH/fmriprep_tmp:/scratch \
@@ -508,7 +508,7 @@ If your job failed, the first thing to do is inspect the `.out` and `.err` files
     nano slurm-58070026.err
     ```
 
-    - This might contain Python tracebacks or messages from Singularity.
+    - This might contain Python tracebacks or messages from Apptainer.
 
 </div>
 
@@ -811,7 +811,7 @@ This helps you estimate how much a typical run (e.g. an `fMRIPrep` job) costs. I
 - [KU Leuven HPC Info](https://icts.kuleuven.be/sc/onderzoeksgegevens/hpc)
 - [Firewall Access](https://firewall.vscentrum.be/auth/login)
 - [SSH Access via MobaXterm](https://docs.vscentrum.be/compute/terminal/mobaxterm_access.html)
-- [Singularity Docs](https://docs.sylabs.io/)  
+- [Apptainer Docs](https://apptainer.org/docs/user/latest/)  
 - [fMRIPrep Docs](https://fmriprep.org/en/stable/)  
 
 **Happy Computing!**
