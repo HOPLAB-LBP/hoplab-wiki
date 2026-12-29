@@ -63,5 +63,5 @@ NaN values in JSON files can cause errors during the MRIQC workflow. To address 
 Next Step --> [Set-up your environment](fmri-setup-env.md)
 
 <!--
-__TODO__: [Andrea] Add Siemens (MR11, XA61 DICOM from XNAT) and GE (7T) notes for BIDS conversion: which fields dcm2niix fills (SliceTiming, PhaseEncodingDirection, TotalReadoutTime), and where to find sequence parameters on the Siemens console.
+__TODO__: [Andrea] Add GE (7T) notes for BIDS conversion (which fields dcm2niix fills), and where to find sequence parameters on the Siemens console. The MR11 fields are on the BIDS conversion page, step 7.
 -->
