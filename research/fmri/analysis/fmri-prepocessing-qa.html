@@ -3480,33 +3480,21 @@
 <p>You should land on this page after having collected your (f)MRI data and <a href="fmri-bids-conversion.html">converted it to BIDS</a>.</p>
 <h2 id="preprocessing-quality-assessment-overview">Preprocessing &amp; Quality Assessment Overview<a class="headerlink" href="#preprocessing-quality-assessment-overview" title="Permanent link">¶</a></h2>
 <p>In this page, you will learn how to preprocess fMRI data using <a href="https://fmriprep.org/en/stable/">fMRIPrep</a> and perform quality assessment with <a href="https://mriqc.readthedocs.io/en/stable/">MRIQC</a>. We will cover:</p>
-<div class="grid cards">
-<ul>
-<li>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.9 18.45c1.35 0 2.45-1.1 2.45-2.45s-1.1-2.45-2.45-2.45c-1.36 0-2.45 1.1-2.45 2.45s1.09 2.45 2.45 2.45m5.2-1.77 1.48 1.16c.13.11.17.29.08.45l-1.4 2.42a.35.35 0 0 1-.43.15l-1.74-.7c-.36.28-.76.51-1.18.69l-.27 1.85c-.02.17-.17.3-.34.3h-2.8c-.18 0-.32-.13-.35-.3l-.26-1.85c-.43-.18-.82-.41-1.18-.69l-1.75.7c-.15.06-.34 0-.42-.15l-1.4-2.42a.35.35 0 0 1 .08-.45l1.48-1.16-.05-.68.05-.69-1.48-1.15a.35.35 0 0 1-.08-.45l1.4-2.42c.08-.16.27-.22.42-.16l1.75.71c.36-.28.75-.52 1.18-.69l.26-1.86c.03-.16.17-.29.35-.29h2.8c.17 0 .32.13.34.29l.27 1.86c.42.17.82.41 1.18.69l1.74-.71c.17-.06.34 0 .43.16l1.4 2.42c.09.15.05.34-.08.45l-1.48 1.15.05.69zM6.69 8.07c.87 0 1.57-.7 1.57-1.57s-.7-1.58-1.57-1.58A1.58 1.58 0 0 0 5.11 6.5c0 .87.71 1.57 1.58 1.57m3.34-1.13.97.74c.07.07.09.19.03.29l-.9 1.56c-.05.1-.17.14-.27.1l-1.12-.45-.74.44-.19 1.19c-.02.11-.11.19-.22.19h-1.8c-.12 0-.21-.08-.23-.19L5.4 9.62l-.76-.44-1.14.45c-.09.04-.2 0-.26-.1l-.9-1.56c-.06-.1-.03-.22.05-.29l.95-.74-.03-.44.03-.44-.95-.74a.23.23 0 0 1-.05-.29l.9-1.56c.06-.1.17-.14.26-.1l1.13.45.77-.44.16-1.19c.02-.11.11-.19.23-.19h1.8c.11 0 .2.08.22.19L8 3.38l.74.44 1.12-.45c.1-.04.22 0 .27.1l.9 1.56c.06.1.04.22-.03.29l-.97.74.03.44z"></path></svg></span> <strong><a href="#preprocessing-with-fmriprep">Running fMRIPrep</a></strong><br>
-  Step-by-step guide to run fMRIPrep, including the required command structure, key options, and output directory organization.</p>
-</li>
-<li>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.96 11.31C10.82 8.1 11.5 6 13 6s2.18 2.1 3.04 5.31C17 14.92 18.1 19 22 19v-2c-2.2 0-3-2.46-4.03-6.2C17.08 7.46 16.15 4 13 4s-4.08 3.46-4.97 6.8C7.03 14.54 6.2 17 4 17V2H2v20h20v-2H4v-1c3.9 0 5-4.08 5.96-7.69"></path></svg></span> <strong><a href="#quality-assessment-with-mriqc">Performing Quality Control with MRIQC</a></strong><br>
-  Use MRIQC to assess the quality of your MRI data. Identify potential artifacts and ensure data suitability for further analysis.</p>
-</li>
-<li>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5m-7.86-1.75L8.85 19l.29-.74C10.43 15.06 13.5 13 17 13c1.05 0 2.06.21 3 .56V8l-6-6H6c-1.11 0-2 .89-2 2v16a2 2 0 0 0 2 2h4.5c-.55-.66-1-1.42-1.36-2.25M13 3.5 18.5 9H13z"></path></svg></span> <strong><a href="#fmriprep-html-report">Interpreting fMRIPrep Outputs</a></strong><br>
-  Understand the content of the fMRIPrep HTML report, including motion parameters, anatomical alignment, and other key quality checks.</p>
-</li>
-<li>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 21H2V3h2v16h2v-9h4v9h2V6h4v13h2v-5h4z"></path></svg></span> <strong><a href="#mriqc-html-report">Reviewing MRIQC Reports</a></strong><br>
-  Learn how to interpret MRIQC's visual reports and quality metrics, such as SNR and temporal SNR, to evaluate the data's integrity.</p>
-</li>
-<li>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14h-2V9h2m0 9h-2v-2h2M1 21h22L12 2z"></path></svg></span> <strong><a href="#common-issues-with-fmriprep-and-mriqc">Troubleshooting Common Issues</a></strong><br>
-  Find solutions to common challenges with fMRIPrep and MRIQC, including memory management and output interpretation.</p>
-</li>
-<li>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 10H3v2h11zm0-4H3v2h11zM3 16h7v-2H3zm18.5-4.5L23 13l-7 7-4.5-4.5L13 14l3 3z"></path></svg></span> <strong><a href="fmri-glm.html">Next Steps: GLM Analysis</a></strong><br>
-  Once your data is preprocessed and quality-checked, move on to first-level analysis with the General Linear Model.</p>
-</li>
-</ul>
+<div class="steps-list">
+<ol>
+<li><strong><a href="#preprocessing-with-fmriprep">Running fMRIPrep</a></strong><br>
+    Step-by-step guide to run fMRIPrep, including the required command structure, key options, and output directory organization.</li>
+<li><strong><a href="#quality-assessment-with-mriqc">Performing Quality Control with MRIQC</a></strong><br>
+    Use MRIQC to assess the quality of your MRI data. Identify potential artifacts and ensure data suitability for further analysis.</li>
+<li><strong><a href="#fmriprep-html-report">Interpreting fMRIPrep Outputs</a></strong><br>
+    Understand the content of the fMRIPrep HTML report, including motion parameters, anatomical alignment, and other key quality checks.</li>
+<li><strong><a href="#mriqc-html-report">Reviewing MRIQC Reports</a></strong><br>
+    Learn how to interpret MRIQC's visual reports and quality metrics, such as SNR and temporal SNR, to evaluate the data's integrity.</li>
+<li><strong><a href="#common-issues-with-fmriprep-and-mriqc">Troubleshooting Common Issues</a></strong><br>
+    Find solutions to common challenges with fMRIPrep and MRIQC, including memory management and output interpretation.</li>
+<li><strong><a href="fmri-glm.html">Next Steps: GLM Analysis</a></strong><br>
+    Once your data is preprocessed and quality-checked, move on to first-level analysis with the General Linear Model.</li>
+</ol>
 </div>
 <ul>
 <li>
@@ -3531,13 +3519,73 @@
 </div>
 <hr>
 <h2 id="preprocessing-with-fmriprep">Preprocessing with fMRIPrep<a class="headerlink" href="#preprocessing-with-fmriprep" title="Permanent link">¶</a></h2>
+<h3 id="before-you-start-mp2rage-scans">Before you start: MP2RAGE scans<a class="headerlink" href="#before-you-start-mp2rage-scans" title="Permanent link">¶</a></h3>
+<p>If your anatomical scan is an MP2RAGE, the images from the scanner cannot go into fMRIPrep as they are: open the box below. With a standard MPRAGE, skip it and go to step 1.</p>
+<details class="info">
+<summary>MP2RAGE: make a clean T1 and reconstruct the surfaces with FastSurfer</summary>
+<p><strong>How to tell.</strong> The series names contain <code>mp2rage</code>, and one scan gives several images: <code>INV1</code>, <code>INV2</code>, <code>UNI_Images</code> and <code>UNI-DEN</code>. A standard MPRAGE gives a single T1w image.</p>
+<p><strong>Why the scanner's images are not enough.</strong> The scanner computes a "uniform" image (<code>UNI</code>) from two images acquired at different inversion times (<code>INV1</code> and <code>INV2</code>). The UNI image has very good grey/white contrast inside the brain, but wherever there is little signal (air, bone) it is filled with salt-and-pepper noise. That noise is a problem for registration and automatic segmentation (<a href="https://doi.org/10.1371/journal.pone.0099676">O'Brien et al., 2014</a>).</p>
+<p></p><figure markdown="span">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/fmri/mp2rage-uni-background-noise.png" data-desc-position="bottom"><img alt="Coronal, sagittal and axial views of an MP2RAGE UNI image: the brain has clear grey/white contrast, and everything around it is filled with speckled noise" class="img-border" src="../../../assets/fmri/mp2rage-uni-background-noise.png" width="380"></a>
+  <figcaption>The UNI image of an MP2RAGE scan at MR11: good contrast in the brain, salt-and-pepper noise around it.</figcaption>
+</figure><p></p>
+<p>The scanner also exports a denoised version, <code>UNI-DEN</code>, which looks like the obvious input. Its background is clean, but its grey/white contrast is weaker than in the UNI image, most of all in medial regions. Surface reconstruction finds the cortex from that contrast. Where it is too weak, parts of the cortex are left out of the surfaces, and with UNI-DEN images this happens in the medial temporal lobe. The run still finishes, so nothing warns you: every output sampled on the surface (<code>fsnative</code>, <code>fsaverage</code>, CIFTI) simply has no data from those regions. Volume outputs suffer less, but tissue segmentation is better with a clean image there too.</p>
+<p>The fix has two parts. First, make your own clean T1: the UNI image with its background removed, which keeps the UNI contrast. Second, reconstruct the surfaces with FastSurfer before you run fMRIPrep.</p>
+<p></p><figure markdown="span">
+  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/fmri/mp2rage-uni-den-vs-clean.png" data-desc-position="bottom"><img alt="Two sets of coronal, sagittal and axial views of the same brain: in the UNI-DEN image grey and white matter are hard to tell apart in the middle of the brain, in the clean T1 they are clearly separated" class="img-border" src="../../../assets/fmri/mp2rage-uni-den-vs-clean.png" width="700"></a>
+  <figcaption>The scanner's UNI-DEN image (left) and the clean T1 made with the steps below (right), same participant and same slices.</figcaption>
+</figure><p></p>
+<p><strong>Part 1: make the clean T1.</strong> You need MATLAB, <a href="https://www.fil.ion.ucl.ac.uk/spm/software/spm12/">SPM12</a> and the <a href="https://github.com/benoitberanger/mp2rage">mp2rage toolbox</a> for SPM. The toolbox uses the INV2 image as a mask for the background and has no parameter to tune.</p>
+<ol>
+<li><strong>Install the toolbox</strong> (once). Download it from GitHub and put the folder in the <code>toolbox</code> folder of SPM, so that you have <code>spm12/toolbox/mp2rage</code>.</li>
+<li><strong>Convert the MP2RAGE series to NIfTI</strong>, as for your other scans (see <a href="fmri-bids-conversion.html">BIDS conversion</a>). You need two of them: the UNI image and the INV2 image, uncompressed (<code>.nii</code>), because SPM does not read <code>.nii.gz</code>. Their BIDS names are <code>sub-01_UNIT1.nii</code> and <code>sub-01_inv-2_MP2RAGE.nii</code>.</li>
+<li>
+<p><strong>Remove the background</strong> in MATLAB:</p>
+<div class="language-matlab highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c">% Remove the background noise of an MP2RAGE UNI image (SPM12 + mp2rage toolbox).</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">anatDir</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">'/path/to/sourcedata/sub-01/anat'</span><span class="p">;</span><span class="w">   </span><span class="c">% folder with the two images</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">uniFile</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="nb">fullfile</span><span class="p">(</span><span class="n">anatDir</span><span class="p">,</span><span class="w"> </span><span class="s">'sub-01_UNIT1.nii'</span><span class="p">);</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">inv2File</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">fullfile</span><span class="p">(</span><span class="n">anatDir</span><span class="p">,</span><span class="w"> </span><span class="s">'sub-01_inv-2_MP2RAGE.nii'</span><span class="p">);</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">spm</span><span class="p">(</span><span class="s">'defaults'</span><span class="p">,</span><span class="w"> </span><span class="s">'FMRI'</span><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">spm_jobman</span><span class="p">(</span><span class="s">'initcfg'</span><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c">% "psedomask" is the toolbox's own spelling of the method that masks with INV2.</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">matlabbatch</span><span class="p">{</span><span class="mi">1</span><span class="p">}.</span><span class="n">spm</span><span class="p">.</span><span class="n">tools</span><span class="p">.</span><span class="n">mp2rage</span><span class="p">.</span><span class="n">rmbg</span><span class="p">.</span><span class="n">method</span><span class="p">.</span><span class="n">psedomask</span><span class="p">.</span><span class="n">INV2</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{[</span><span class="n">inv2File</span><span class="w"> </span><span class="s">',1'</span><span class="p">]};</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">matlabbatch</span><span class="p">{</span><span class="mi">1</span><span class="p">}.</span><span class="n">spm</span><span class="p">.</span><span class="n">tools</span><span class="p">.</span><span class="n">mp2rage</span><span class="p">.</span><span class="n">rmbg</span><span class="p">.</span><span class="n">method</span><span class="p">.</span><span class="n">psedomask</span><span class="p">.</span><span class="n">UNI</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="p">{[</span><span class="n">uniFile</span><span class="w"> </span><span class="s">',1'</span><span class="p">]};</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">matlabbatch</span><span class="p">{</span><span class="mi">1</span><span class="p">}.</span><span class="n">spm</span><span class="p">.</span><span class="n">tools</span><span class="p">.</span><span class="n">mp2rage</span><span class="p">.</span><span class="n">rmbg</span><span class="p">.</span><span class="n">output</span><span class="p">.</span><span class="n">prefix</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">'clean_'</span><span class="p">;</span><span class="w">   </span><span class="c">% written next to the UNI image</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">matlabbatch</span><span class="p">{</span><span class="mi">1</span><span class="p">}.</span><span class="n">spm</span><span class="p">.</span><span class="n">tools</span><span class="p">.</span><span class="n">mp2rage</span><span class="p">.</span><span class="n">rmbg</span><span class="p">.</span><span class="n">show</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">'no'</span><span class="p">;</span><span class="w">                </span><span class="c">% 'yes' opens a figure with the result</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">spm_jobman</span><span class="p">(</span><span class="s">'run'</span><span class="p">,</span><span class="w"> </span><span class="n">matlabbatch</span><span class="p">);</span>
+</span></code></pre></div>
+<p>For several participants, put these lines in a loop over subjects.</p>
+</li>
+<li>
+<p><strong>Check the result.</strong> The output is <code>clean_sub-01_UNIT1.nii</code>, in the same folder. Open it in a viewer (for example MRIcroGL): the background should be dark, and the brain should look like the UNI image.</p>
+</li>
+<li><strong>Use it as your T1w.</strong> Copy the clean image to the <code>anat</code> folder of your BIDS dataset as <code>sub-01_T1w.nii</code>, with the JSON sidecar of the UNI image renamed in the same way. Keep the original MP2RAGE images in <code>sourcedata</code>.</li>
+</ol>
+<p><strong>Part 2: reconstruct the surfaces with FastSurfer.</strong> fMRIPrep reconstructs the cortical surfaces with FreeSurfer. <a href="https://github.com/Deep-MI/FastSurfer">FastSurfer</a> (<a href="https://doi.org/10.1016/j.neuroimage.2020.117012">Henschel et al., 2020</a>) does the segmentation with deep-learning networks and then builds the surfaces with a pipeline based on FreeSurfer. We use it for MP2RAGE data because it handles these images better than FreeSurfer's own segmentation. It needs Docker, a FreeSurfer licence file and, to be fast, a GPU.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--gpus<span class="w"> </span>all<span class="w"> </span>-u<span class="w"> </span><span class="m">0</span>:0<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/BIDS/sub-01/anat:/data<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/derivatives/fmriprep/sourcedata/freesurfer:/output<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/.license:/fs_license/license.txt:ro<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span>deepmi/fastsurfer:latest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span>--fs_license<span class="w"> </span>/fs_license/license.txt<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span>--t1<span class="w"> </span>/data/sub-01_T1w.nii<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span>--sid<span class="w"> </span>sub-01<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span>--sd<span class="w"> </span>/output<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span>--threads<span class="w"> </span><span class="m">8</span><span class="w"> </span>--allow_root
+</span></code></pre></div>
+<p>The reconstruction goes to <code>sourcedata/freesurfer</code> inside the fMRIPrep output folder. fMRIPrep looks there first: when it finds a finished reconstruction for a participant it reuses it and skips its own. Now run fMRIPrep as in step 2 below, with the same output folder.</p>
+<p>If every session has its own anatomical scan, run FastSurfer once per session with <code>--sid sub-01_ses-01</code>, and add <code>--subject-anatomical-reference sessionwise --fs-no-resume</code> to the fMRIPrep command, so that each session keeps its own surfaces.</p>
+</details>
 <h3 id="1-setting-up-fmriprep">1. Setting Up fMRIPrep<a class="headerlink" href="#1-setting-up-fmriprep" title="Permanent link">¶</a></h3>
 <p>To use fMRIPrep, ensure that you have:</p>
 <ul>
 <li><strong>Docker</strong> (or <strong>Singularity</strong> for HPC environments).</li>
 <li>Installed the <code>fmriprep-docker</code> wrapper for easier command-line usage:</li>
 </ul>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>fmriprep-docker
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span>fmriprep-docker
 </span></code></pre></div>
 <ul>
 <li>A valid <strong>FreeSurfer license</strong> (<code>license.txt</code>) saved in a path accessible by fMRIPrep. This is needed for surface-based preprocessing.</li>
@@ -3554,12 +3602,12 @@
 <hr>
 <h3 id="2-running-fmriprep">2. Running fMRIPrep<a class="headerlink" href="#2-running-fmriprep" title="Permanent link">¶</a></h3>
 <p>Once your environment is ready, you can run fMRIPrep using the following command:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>fmriprep-docker<span class="w"> </span>/path/to/BIDS<span class="w"> </span>/path/to/derivatives/fmriprep<span class="w"> </span>participant<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>--work-dir<span class="w"> </span>/path/to/temp_fmriprep<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>--fs-license-file<span class="w"> </span>/path/to/.license<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span>--output-spaces<span class="w"> </span>MNI152NLin2009cAsym:res-2<span class="w"> </span>anat<span class="w"> </span>fsnative<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span>--participant-label<span class="w"> </span>&lt;SUBJECT_ID&gt;<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span>--n-cpus<span class="w"> </span><span class="m">8</span><span class="w"> </span>--mem-mb<span class="w"> </span><span class="m">16000</span><span class="w"> </span>--notrack
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>fmriprep-docker<span class="w"> </span>/path/to/BIDS<span class="w"> </span>/path/to/derivatives/fmriprep<span class="w"> </span>participant<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--work-dir<span class="w"> </span>/path/to/temp_fmriprep<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--fs-license-file<span class="w"> </span>/path/to/.license<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span>--output-spaces<span class="w"> </span>MNI152NLin2009cAsym:res-2<span class="w"> </span>anat<span class="w"> </span>fsnative<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span>--participant-label<span class="w"> </span>&lt;SUBJECT_ID&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span>--n-cpus<span class="w"> </span><span class="m">8</span><span class="w"> </span>--mem-mb<span class="w"> </span><span class="m">16000</span><span class="w"> </span>--notrack
 </span></code></pre></div>
 <p>Replace:</p>
 <ul>
@@ -3630,99 +3678,99 @@
 <h2 id="quality-assessment-with-mriqc">Quality Assessment with MRIQC<a class="headerlink" href="#quality-assessment-with-mriqc" title="Permanent link">¶</a></h2>
 <h3 id="1-running-mriqc">1. Running MRIQC<a class="headerlink" href="#1-running-mriqc" title="Permanent link">¶</a></h3>
 <p>MRIQC helps identify potential issues in your data by generating quality metrics. Run MRIQC using Docker with the following command:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/BIDS:/data:ro<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/derivatives/mriqc:/out<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span>nipreps/mriqc:latest<span class="w"> </span>/data<span class="w"> </span>/out<span class="w"> </span>participant<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span>--participant-label<span class="w"> </span>&lt;SUBJECT_ID&gt;<span class="w"> </span>--nprocs<span class="w"> </span><span class="m">8</span><span class="w"> </span>--mem-gb<span class="w"> </span><span class="m">16</span><span class="w"> </span>--verbose-reports
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/BIDS:/data:ro<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/derivatives/mriqc:/out<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span>nipreps/mriqc:latest<span class="w"> </span>/data<span class="w"> </span>/out<span class="w"> </span>participant<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span>--participant-label<span class="w"> </span>&lt;SUBJECT_ID&gt;<span class="w"> </span>--nprocs<span class="w"> </span><span class="m">8</span><span class="w"> </span>--mem-gb<span class="w"> </span><span class="m">16</span><span class="w"> </span>--verbose-reports
 </span></code></pre></div>
 <p>This command will analyze individual subjects and save the results in the specified output directory. Replace the paths as appropriate.</p>
 <div class="admonition tip">
 <p class="admonition-title">Running Group-Level Analysis</p>
 <p>After processing individual subjects, you can run a group-level analysis to compare metrics across subjects:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/BIDS:/data:ro<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/derivatives/mriqc:/out<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span>nipreps/mriqc:latest<span class="w"> </span>/data<span class="w"> </span>/out<span class="w"> </span>group<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span>--nprocs<span class="w"> </span><span class="m">8</span><span class="w"> </span>--mem-gb<span class="w"> </span><span class="m">16</span><span class="w"> </span>--verbose-reports
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/BIDS:/data:ro<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/derivatives/mriqc:/out<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span>nipreps/mriqc:latest<span class="w"> </span>/data<span class="w"> </span>/out<span class="w"> </span>group<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span>--nprocs<span class="w"> </span><span class="m">8</span><span class="w"> </span>--mem-gb<span class="w"> </span><span class="m">16</span><span class="w"> </span>--verbose-reports
 </span></code></pre></div>
 </div>
 <details class="example">
 <summary>MRIQC batch script with subject exclusion, group analysis, and classifier</summary>
 <p>The following script runs MRIQC for multiple subjects (skipping excluded ones), then runs group-level analysis and the MRIQC classifier:</p>
-<div class="language-sh highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">mriqc_batch.sh</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-4-10">10</a></span>
-<span class="normal"><a href="#__codelineno-4-11">11</a></span>
-<span class="normal"><a href="#__codelineno-4-12">12</a></span>
-<span class="normal"><a href="#__codelineno-4-13">13</a></span>
-<span class="normal"><a href="#__codelineno-4-14">14</a></span>
-<span class="normal"><a href="#__codelineno-4-15">15</a></span>
-<span class="normal"><a href="#__codelineno-4-16">16</a></span>
-<span class="normal"><a href="#__codelineno-4-17">17</a></span>
-<span class="normal"><a href="#__codelineno-4-18">18</a></span>
-<span class="normal"><a href="#__codelineno-4-19">19</a></span>
-<span class="normal"><a href="#__codelineno-4-20">20</a></span>
-<span class="normal"><a href="#__codelineno-4-21">21</a></span>
-<span class="normal"><a href="#__codelineno-4-22">22</a></span>
-<span class="normal"><a href="#__codelineno-4-23">23</a></span>
-<span class="normal"><a href="#__codelineno-4-24">24</a></span>
-<span class="normal"><a href="#__codelineno-4-25">25</a></span>
-<span class="normal"><a href="#__codelineno-4-26">26</a></span>
-<span class="normal"><a href="#__codelineno-4-27">27</a></span>
-<span class="normal"><a href="#__codelineno-4-28">28</a></span>
-<span class="normal"><a href="#__codelineno-4-29">29</a></span>
-<span class="normal"><a href="#__codelineno-4-30">30</a></span>
-<span class="normal"><a href="#__codelineno-4-31">31</a></span>
-<span class="normal"><a href="#__codelineno-4-32">32</a></span>
-<span class="normal"><a href="#__codelineno-4-33">33</a></span>
-<span class="normal"><a href="#__codelineno-4-34">34</a></span>
-<span class="normal"><a href="#__codelineno-4-35">35</a></span>
-<span class="normal"><a href="#__codelineno-4-36">36</a></span>
-<span class="normal"><a href="#__codelineno-4-37">37</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="ch">#!/bin/bash</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">0</span>..40<span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$i</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$i</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$i</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">14</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$i</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">31</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="w">        </span><span class="k">continue</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="w">    </span><span class="k">fi</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="w">    </span><span class="nv">subID</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span><span class="w"> </span><span class="s2">"sub-%02d"</span><span class="w"> </span><span class="nv">$i</span><span class="k">)</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Processing </span><span class="nv">$subID</span><span class="s2">"</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="w">    </span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9"></a><span class="w">        </span>-v<span class="w"> </span>/data/BIDS:/data:ro<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10"></a><span class="w">        </span>-v<span class="w"> </span>/data/BIDS/derivatives/mriqc:/out<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11"></a><span class="w">        </span>-v<span class="w"> </span>/temp_mriqc:/scratch<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12"></a><span class="w">        </span>nipreps/mriqc:latest<span class="w"> </span>/data<span class="w"> </span>/out<span class="w"> </span>participant<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13"></a><span class="w">        </span>--participant-label<span class="w"> </span><span class="si">${</span><span class="nv">subID</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14"></a><span class="w">        </span>--nprocs<span class="w"> </span><span class="m">16</span><span class="w"> </span>--mem-gb<span class="w"> </span><span class="m">40</span><span class="w"> </span>--float32<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15"></a><span class="w">        </span>--work-dir<span class="w"> </span>/scratch<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16"></a><span class="w">        </span>--verbose-reports<span class="w"> </span>--resource-monitor<span class="w"> </span>-vv
-</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17"></a><span class="w">    </span>sleep<span class="w"> </span><span class="m">0</span>.5
-</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18"></a><span class="k">done</span>
-</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19"></a>
-</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Running group analysis"</span>
-</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22"></a><span class="w">    </span>-v<span class="w"> </span>/data/BIDS:/data:ro<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23"></a><span class="w">    </span>-v<span class="w"> </span>/data/BIDS/derivatives/mriqc:/out<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24"></a><span class="w">    </span>-v<span class="w"> </span>/temp_mriqc:/scratch<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25"></a><span class="w">    </span>nipreps/mriqc:latest<span class="w"> </span>/data<span class="w"> </span>/out<span class="w"> </span>group<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26"></a><span class="w">    </span>--nprocs<span class="w"> </span><span class="m">16</span><span class="w"> </span>--mem-gb<span class="w"> </span><span class="m">40</span><span class="w"> </span>--float32<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27"></a><span class="w">    </span>--work-dir<span class="w"> </span>/scratch<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28"></a><span class="w">    </span>--verbose-reports<span class="w"> </span>--resource-monitor<span class="w"> </span>-vv
-</span><span id="__span-4-29"><a id="__codelineno-4-29" name="__codelineno-4-29"></a>
-</span><span id="__span-4-30"><a id="__codelineno-4-30" name="__codelineno-4-30"></a>sleep<span class="w"> </span><span class="m">0</span>.5
-</span><span id="__span-4-31"><a id="__codelineno-4-31" name="__codelineno-4-31"></a>
-</span><span id="__span-4-32"><a id="__codelineno-4-32" name="__codelineno-4-32"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Running classifier"</span>
-</span><span id="__span-4-33"><a id="__codelineno-4-33" name="__codelineno-4-33"></a>docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-34"><a id="__codelineno-4-34" name="__codelineno-4-34"></a><span class="w">    </span>-v<span class="w"> </span>/temp_mriqc:/scratch<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-35"><a id="__codelineno-4-35" name="__codelineno-4-35"></a><span class="w">    </span>-v<span class="w"> </span>/data/BIDS/derivatives/mriqc:/resdir<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-36"><a id="__codelineno-4-36" name="__codelineno-4-36"></a><span class="w">    </span>-w<span class="w"> </span>/scratch<span class="w"> </span>--entrypoint<span class="o">=</span>mriqc_clf<span class="w"> </span>poldracklab/mriqc:latest<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-37"><a id="__codelineno-4-37" name="__codelineno-4-37"></a><span class="w">    </span>--load-classifier<span class="w"> </span>-X<span class="w"> </span>/resdir/group_T1w.tsv
+<div class="language-sh highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">mriqc_batch.sh</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span>
+<span class="normal"><a href="#__codelineno-6-16">16</a></span>
+<span class="normal"><a href="#__codelineno-6-17">17</a></span>
+<span class="normal"><a href="#__codelineno-6-18">18</a></span>
+<span class="normal"><a href="#__codelineno-6-19">19</a></span>
+<span class="normal"><a href="#__codelineno-6-20">20</a></span>
+<span class="normal"><a href="#__codelineno-6-21">21</a></span>
+<span class="normal"><a href="#__codelineno-6-22">22</a></span>
+<span class="normal"><a href="#__codelineno-6-23">23</a></span>
+<span class="normal"><a href="#__codelineno-6-24">24</a></span>
+<span class="normal"><a href="#__codelineno-6-25">25</a></span>
+<span class="normal"><a href="#__codelineno-6-26">26</a></span>
+<span class="normal"><a href="#__codelineno-6-27">27</a></span>
+<span class="normal"><a href="#__codelineno-6-28">28</a></span>
+<span class="normal"><a href="#__codelineno-6-29">29</a></span>
+<span class="normal"><a href="#__codelineno-6-30">30</a></span>
+<span class="normal"><a href="#__codelineno-6-31">31</a></span>
+<span class="normal"><a href="#__codelineno-6-32">32</a></span>
+<span class="normal"><a href="#__codelineno-6-33">33</a></span>
+<span class="normal"><a href="#__codelineno-6-34">34</a></span>
+<span class="normal"><a href="#__codelineno-6-35">35</a></span>
+<span class="normal"><a href="#__codelineno-6-36">36</a></span>
+<span class="normal"><a href="#__codelineno-6-37">37</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">0</span>..40<span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$i</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$i</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$i</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">14</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$i</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">31</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="w">        </span><span class="k">continue</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="w">    </span><span class="nv">subID</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span><span class="w"> </span><span class="s2">"sub-%02d"</span><span class="w"> </span><span class="nv">$i</span><span class="k">)</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Processing </span><span class="nv">$subID</span><span class="s2">"</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="w">    </span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="w">        </span>-v<span class="w"> </span>/data/BIDS:/data:ro<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="w">        </span>-v<span class="w"> </span>/data/BIDS/derivatives/mriqc:/out<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11"></a><span class="w">        </span>-v<span class="w"> </span>/temp_mriqc:/scratch<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12"></a><span class="w">        </span>nipreps/mriqc:latest<span class="w"> </span>/data<span class="w"> </span>/out<span class="w"> </span>participant<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13"></a><span class="w">        </span>--participant-label<span class="w"> </span><span class="si">${</span><span class="nv">subID</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14"></a><span class="w">        </span>--nprocs<span class="w"> </span><span class="m">16</span><span class="w"> </span>--mem-gb<span class="w"> </span><span class="m">40</span><span class="w"> </span>--float32<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15"></a><span class="w">        </span>--work-dir<span class="w"> </span>/scratch<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16"></a><span class="w">        </span>--verbose-reports<span class="w"> </span>--resource-monitor<span class="w"> </span>-vv
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17"></a><span class="w">    </span>sleep<span class="w"> </span><span class="m">0</span>.5
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18"></a><span class="k">done</span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19"></a>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Running group analysis"</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22"></a><span class="w">    </span>-v<span class="w"> </span>/data/BIDS:/data:ro<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23"></a><span class="w">    </span>-v<span class="w"> </span>/data/BIDS/derivatives/mriqc:/out<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24"></a><span class="w">    </span>-v<span class="w"> </span>/temp_mriqc:/scratch<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25"></a><span class="w">    </span>nipreps/mriqc:latest<span class="w"> </span>/data<span class="w"> </span>/out<span class="w"> </span>group<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26"></a><span class="w">    </span>--nprocs<span class="w"> </span><span class="m">16</span><span class="w"> </span>--mem-gb<span class="w"> </span><span class="m">40</span><span class="w"> </span>--float32<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27"></a><span class="w">    </span>--work-dir<span class="w"> </span>/scratch<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28"></a><span class="w">    </span>--verbose-reports<span class="w"> </span>--resource-monitor<span class="w"> </span>-vv
+</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29"></a>
+</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30"></a>sleep<span class="w"> </span><span class="m">0</span>.5
+</span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31"></a>
+</span><span id="__span-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Running classifier"</span>
+</span><span id="__span-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33"></a>docker<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-34"><a id="__codelineno-6-34" name="__codelineno-6-34"></a><span class="w">    </span>-v<span class="w"> </span>/temp_mriqc:/scratch<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-35"><a id="__codelineno-6-35" name="__codelineno-6-35"></a><span class="w">    </span>-v<span class="w"> </span>/data/BIDS/derivatives/mriqc:/resdir<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-36"><a id="__codelineno-6-36" name="__codelineno-6-36"></a><span class="w">    </span>-w<span class="w"> </span>/scratch<span class="w"> </span>--entrypoint<span class="o">=</span>mriqc_clf<span class="w"> </span>poldracklab/mriqc:latest<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-37"><a id="__codelineno-6-37" name="__codelineno-6-37"></a><span class="w">    </span>--load-classifier<span class="w"> </span>-X<span class="w"> </span>/resdir/group_T1w.tsv
 </span></code></pre></div></td></tr></tbody></table></div>
 <p>Adapt the subject range, exclusion list, paths, and resource parameters (<code>--nprocs</code>, <code>--mem-gb</code>) to match your dataset and system.</p>
 <div class="admonition warning">
@@ -3742,14 +3790,14 @@
 <h2 id="processing-eye-tracking-data-with-bidsmreye">Processing Eye-Tracking Data with bidsmreye<a class="headerlink" href="#processing-eye-tracking-data-with-bidsmreye" title="Permanent link">¶</a></h2>
 <p><a href="https://bidsmreye.readthedocs.io/">bidsmreye</a> is a tool that can extract eye-tracking information from the eye region of fMRI images using a deep learning model. It operates on fMRIPrep outputs and follows the BIDS convention.</p>
 <p>To process eye-tracking data using <code>bidsmreye</code>, run the following Docker command:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/BIDS/derivatives/fmriprep:/data<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/temp_bidsmreye:/out<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span>cpplab/bidsmreye:0.5.0<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span>/data<span class="w"> </span>/out<span class="w"> </span>participant<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span>--space<span class="w"> </span>T1w<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span>--reset_database<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span>--verbose
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/BIDS/derivatives/fmriprep:/data<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span>-v<span class="w"> </span>/path/to/temp_bidsmreye:/out<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span>cpplab/bidsmreye:0.5.0<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span>/data<span class="w"> </span>/out<span class="w"> </span>participant<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span>--space<span class="w"> </span>T1w<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span>--reset_database<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span>--verbose
 </span></code></pre></div>
 <p>Replace the paths as appropriate for your dataset.</p>
 <div class="admonition note">
@@ -3758,15 +3806,15 @@
 </div>
 <h3 id="output-structure">Output structure<a class="headerlink" href="#output-structure" title="Permanent link">¶</a></h3>
 <p>bidsmreye saves its outputs following the <a href="https://bids-specification.readthedocs.io/en/stable/derivatives/introduction.html">BIDS derivatives</a> convention. After running the <code>all</code> (or <code>generalize</code> + <code>qc</code>) steps, you will find:</p>
-<div class="language-text nowrap highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>derivatives/bidsmreye/
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>├── dataset_description.json
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>├── group_eyetrack.tsv                         # group-level QC summary
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>└── sub-01/
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    └── ses-01/
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        └── func/
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>            ├── sub-01_ses-01_task-&lt;task&gt;_desc-&lt;model&gt;_eyetrack.tsv    # gaze time series
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>            ├── sub-01_ses-01_task-&lt;task&gt;_desc-&lt;model&gt;_eyetrack.json   # sidecar metadata + QC
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>            └── sub-01_ses-01_task-&lt;task&gt;_desc-&lt;model&gt;_eyetrack.html   # interactive QC plot
+<div class="language-text nowrap highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>derivatives/bidsmreye/
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>├── dataset_description.json
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>├── group_eyetrack.tsv                         # group-level QC summary
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>└── sub-01/
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    └── ses-01/
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        └── func/
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>            ├── sub-01_ses-01_task-&lt;task&gt;_desc-&lt;model&gt;_eyetrack.tsv    # gaze time series
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>            ├── sub-01_ses-01_task-&lt;task&gt;_desc-&lt;model&gt;_eyetrack.json   # sidecar metadata + QC
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>            └── sub-01_ses-01_task-&lt;task&gt;_desc-&lt;model&gt;_eyetrack.html   # interactive QC plot
 </span></code></pre></div>
 <p>The <code>desc-&lt;model&gt;</code> entity identifies the pre-trained deepMReye model used (default: <code>1to6</code>).</p>
 <h3 id="gaze-time-series-tsv-columns">Gaze time series (TSV columns)<a class="headerlink" href="#gaze-time-series-tsv-columns" title="Permanent link">¶</a></h3>
@@ -3862,16 +3910,16 @@
 </li>
 </ol>
 <p>To load the gaze data in Python:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">gaze</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="s2">"derivatives/bidsmreye/sub-01/ses-01/func/"</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="s2">"sub-01_ses-01_task-rest_desc-1to6_eyetrack.tsv"</span><span class="p">,</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span>
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">)</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="c1"># Extract columns for use as GLM confound regressors</span>
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">confounds</span> <span class="o">=</span> <span class="n">gaze</span><span class="p">[[</span><span class="s2">"x_coordinate"</span><span class="p">,</span> <span class="s2">"y_coordinate"</span><span class="p">,</span> <span class="s2">"displacement"</span><span class="p">]]</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">gaze</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="s2">"derivatives/bidsmreye/sub-01/ses-01/func/"</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="s2">"sub-01_ses-01_task-rest_desc-1to6_eyetrack.tsv"</span><span class="p">,</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="p">)</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1"># Extract columns for use as GLM confound regressors</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">confounds</span> <span class="o">=</span> <span class="n">gaze</span><span class="p">[[</span><span class="s2">"x_coordinate"</span><span class="p">,</span> <span class="s2">"y_coordinate"</span><span class="p">,</span> <span class="s2">"displacement"</span><span class="p">]]</span>
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -4026,7 +4074,7 @@
 <ul>
 <li><strong>Problem</strong>: fMRIPrep cannot access input or output directories due to file permissions.</li>
 <li><strong>Solution</strong>: Ensure that Docker has read and write permissions to the directories being mounted. Adjust permissions using:
-  <div class="language-sh highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>chmod<span class="w"> </span>-R<span class="w"> </span><span class="m">755</span><span class="w"> </span>/path/to/BIDS<span class="w"> </span>/path/to/derivatives
+  <div class="language-sh highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>chmod<span class="w"> </span>-R<span class="w"> </span><span class="m">755</span><span class="w"> </span>/path/to/BIDS<span class="w"> </span>/path/to/derivatives
 </span></code></pre></div></li>
 <li><strong>Tip</strong>: On Windows, ensure that <strong>Shared Drives</strong> are enabled in Docker Desktop settings.</li>
 </ul>
@@ -4130,12 +4178,12 @@
 </tbody>
 </table>
 <p>For instance, if you need <code>lh.pial</code> and it’s empty, you can create it by copying <code>lh.pial.T1</code> with the following command:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>cp<span class="w"> </span>lh.pial.T1<span class="w"> </span>lh.pial
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>cp<span class="w"> </span>lh.pial.T1<span class="w"> </span>lh.pial
 </span></code></pre></div>
 <p>To <strong>fix these links automatically</strong> across multiple subjects (on Windows, use the WSL terminal, <strong>not</strong> in the native PowerShell / Windows terminal)):</p>
 <ol>
 <li>Set your <code>FREESURFER_PATH</code> (the folder containing your pre-existing <code>recon-all</code> or output): 
-    <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">FREESURFER_PATH</span><span class="o">=</span>/BIDE/derivatives/freesurfer
+    <div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">FREESURFER_PATH</span><span class="o">=</span>/BIDE/derivatives/freesurfer
 </span></code></pre></div></li>
 <li>Copy and paste the script below into an empty file and save it as <strong><code>fix_surf_files.sh</code></strong>.  </li>
 <li>Open a terminal and navigate to the folder where you saved the file (e.g., <code>cd ~/Documents</code>).</li>
@@ -4143,163 +4191,163 @@
 <li>Run the script: <code>./fix_surf_files.sh</code></li>
 </ol>
 <p>Here is the full script:</p>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-11-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-11-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-11-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-11-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-11-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-11-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-11-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-11-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-11-10">10</a></span>
-<span class="normal"><a href="#__codelineno-11-11">11</a></span>
-<span class="normal"><a href="#__codelineno-11-12">12</a></span>
-<span class="normal"><a href="#__codelineno-11-13">13</a></span>
-<span class="normal"><a href="#__codelineno-11-14">14</a></span>
-<span class="normal"><a href="#__codelineno-11-15">15</a></span>
-<span class="normal"><a href="#__codelineno-11-16">16</a></span>
-<span class="normal"><a href="#__codelineno-11-17">17</a></span>
-<span class="normal"><a href="#__codelineno-11-18">18</a></span>
-<span class="normal"><a href="#__codelineno-11-19">19</a></span>
-<span class="normal"><a href="#__codelineno-11-20">20</a></span>
-<span class="normal"><a href="#__codelineno-11-21">21</a></span>
-<span class="normal"><a href="#__codelineno-11-22">22</a></span>
-<span class="normal"><a href="#__codelineno-11-23">23</a></span>
-<span class="normal"><a href="#__codelineno-11-24">24</a></span>
-<span class="normal"><a href="#__codelineno-11-25">25</a></span>
-<span class="normal"><a href="#__codelineno-11-26">26</a></span>
-<span class="normal"><a href="#__codelineno-11-27">27</a></span>
-<span class="normal"><a href="#__codelineno-11-28">28</a></span>
-<span class="normal"><a href="#__codelineno-11-29">29</a></span>
-<span class="normal"><a href="#__codelineno-11-30">30</a></span>
-<span class="normal"><a href="#__codelineno-11-31">31</a></span>
-<span class="normal"><a href="#__codelineno-11-32">32</a></span>
-<span class="normal"><a href="#__codelineno-11-33">33</a></span>
-<span class="normal"><a href="#__codelineno-11-34">34</a></span>
-<span class="normal"><a href="#__codelineno-11-35">35</a></span>
-<span class="normal"><a href="#__codelineno-11-36">36</a></span>
-<span class="normal"><a href="#__codelineno-11-37">37</a></span>
-<span class="normal"><a href="#__codelineno-11-38">38</a></span>
-<span class="normal"><a href="#__codelineno-11-39">39</a></span>
-<span class="normal"><a href="#__codelineno-11-40">40</a></span>
-<span class="normal"><a href="#__codelineno-11-41">41</a></span>
-<span class="normal"><a href="#__codelineno-11-42">42</a></span>
-<span class="normal"><a href="#__codelineno-11-43">43</a></span>
-<span class="normal"><a href="#__codelineno-11-44">44</a></span>
-<span class="normal"><a href="#__codelineno-11-45">45</a></span>
-<span class="normal"><a href="#__codelineno-11-46">46</a></span>
-<span class="normal"><a href="#__codelineno-11-47">47</a></span>
-<span class="normal"><a href="#__codelineno-11-48">48</a></span>
-<span class="normal"><a href="#__codelineno-11-49">49</a></span>
-<span class="normal"><a href="#__codelineno-11-50">50</a></span>
-<span class="normal"><a href="#__codelineno-11-51">51</a></span>
-<span class="normal"><a href="#__codelineno-11-52">52</a></span>
-<span class="normal"><a href="#__codelineno-11-53">53</a></span>
-<span class="normal"><a href="#__codelineno-11-54">54</a></span>
-<span class="normal"><a href="#__codelineno-11-55">55</a></span>
-<span class="normal"><a href="#__codelineno-11-56">56</a></span>
-<span class="normal"><a href="#__codelineno-11-57">57</a></span>
-<span class="normal"><a href="#__codelineno-11-58">58</a></span>
-<span class="normal"><a href="#__codelineno-11-59">59</a></span>
-<span class="normal"><a href="#__codelineno-11-60">60</a></span>
-<span class="normal"><a href="#__codelineno-11-61">61</a></span>
-<span class="normal"><a href="#__codelineno-11-62">62</a></span>
-<span class="normal"><a href="#__codelineno-11-63">63</a></span>
-<span class="normal"><a href="#__codelineno-11-64">64</a></span>
-<span class="normal"><a href="#__codelineno-11-65">65</a></span>
-<span class="normal"><a href="#__codelineno-11-66">66</a></span>
-<span class="normal"><a href="#__codelineno-11-67">67</a></span>
-<span class="normal"><a href="#__codelineno-11-68">68</a></span>
-<span class="normal"><a href="#__codelineno-11-69">69</a></span>
-<span class="normal"><a href="#__codelineno-11-70">70</a></span>
-<span class="normal"><a href="#__codelineno-11-71">71</a></span>
-<span class="normal"><a href="#__codelineno-11-72">72</a></span>
-<span class="normal"><a href="#__codelineno-11-73">73</a></span>
-<span class="normal"><a href="#__codelineno-11-74">74</a></span>
-<span class="normal"><a href="#__codelineno-11-75">75</a></span>
-<span class="normal"><a href="#__codelineno-11-76">76</a></span>
-<span class="normal"><a href="#__codelineno-11-77">77</a></span>
-<span class="normal"><a href="#__codelineno-11-78">78</a></span>
-<span class="normal"><a href="#__codelineno-11-79">79</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="ch">#!/bin/bash</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2"></a>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3"></a><span class="c1"># ==============================================================================</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4"></a><span class="c1"># Fix Broken Files in FreeSurfer Directories</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5"></a><span class="c1">#</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6"></a><span class="c1"># This script checks for specific broken or empty files in a FreeSurfer directory.</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7"></a><span class="c1"># If a broken file is found, it creates a symbolic link to its corresponding</span>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8"></a><span class="c1"># original file.</span>
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9"></a><span class="c1">#</span>
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10"></a><span class="c1"># Usage:</span>
-</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11"></a><span class="c1">#   ./fix_freesurfer_links.sh         # Process all subjects in $FREESURFER_PATH</span>
-</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12"></a><span class="c1">#   ./fix_freesurfer_links.sh sub-01  # Process only the given subject(s)</span>
-</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13"></a><span class="c1">#</span>
-</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14"></a><span class="c1"># Requirements:</span>
-</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15"></a><span class="c1">#   - The environment variable $FREESURFER_PATH must be set and point to the </span>
-</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16"></a><span class="c1">#     directory containing the subject folders.</span>
-</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17"></a><span class="c1">#   - FreeSurfer outputs must exist for the fix to work.</span>
-</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18"></a><span class="c1"># ==============================================================================</span>
-</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19"></a>
-</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20"></a><span class="c1"># Check if FREESURFER_PATH is set</span>
-</span><span id="__span-11-21"><a id="__codelineno-11-21" name="__codelineno-11-21"></a><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$FREESURFER_PATH</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-11-22"><a id="__codelineno-11-22" name="__codelineno-11-22"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"❌ Error: FREESURFER_PATH is not set. Please export FREESURFER_PATH first."</span>
-</span><span id="__span-11-23"><a id="__codelineno-11-23" name="__codelineno-11-23"></a><span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
-</span><span id="__span-11-24"><a id="__codelineno-11-24" name="__codelineno-11-24"></a><span class="k">fi</span>
-</span><span id="__span-11-25"><a id="__codelineno-11-25" name="__codelineno-11-25"></a>
-</span><span id="__span-11-26"><a id="__codelineno-11-26" name="__codelineno-11-26"></a><span class="c1"># If no subject is provided, process all subjects in the FreeSurfer directory</span>
-</span><span id="__span-11-27"><a id="__codelineno-11-27" name="__codelineno-11-27"></a><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-11-28"><a id="__codelineno-11-28" name="__codelineno-11-28"></a><span class="w">    </span><span class="nv">SUBJS</span><span class="o">=(</span><span class="k">$(</span>ls<span class="w"> </span><span class="s2">"</span><span class="nv">$FREESURFER_PATH</span><span class="s2">"</span><span class="k">)</span><span class="o">)</span><span class="w">  </span><span class="c1"># Get all subjects in the directory</span>
-</span><span id="__span-11-29"><a id="__codelineno-11-29" name="__codelineno-11-29"></a><span class="k">else</span>
-</span><span id="__span-11-30"><a id="__codelineno-11-30" name="__codelineno-11-30"></a><span class="w">    </span><span class="nv">SUBJS</span><span class="o">=(</span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span><span class="o">)</span><span class="w">  </span><span class="c1"># Use provided subjects</span>
-</span><span id="__span-11-31"><a id="__codelineno-11-31" name="__codelineno-11-31"></a><span class="k">fi</span>
-</span><span id="__span-11-32"><a id="__codelineno-11-32" name="__codelineno-11-32"></a>
-</span><span id="__span-11-33"><a id="__codelineno-11-33" name="__codelineno-11-33"></a><span class="c1"># Define file mappings: (broken file → target file)</span>
-</span><span id="__span-11-34"><a id="__codelineno-11-34" name="__codelineno-11-34"></a><span class="nb">declare</span><span class="w"> </span>-A<span class="w"> </span><span class="nv">FILE_MAP</span><span class="o">=(</span>
-</span><span id="__span-11-35"><a id="__codelineno-11-35" name="__codelineno-11-35"></a><span class="w">    </span><span class="o">[</span><span class="s2">"lh.fsaverage.sphere.reg"</span><span class="o">]=</span><span class="s2">"lh.sphere.reg"</span>
-</span><span id="__span-11-36"><a id="__codelineno-11-36" name="__codelineno-11-36"></a><span class="w">    </span><span class="o">[</span><span class="s2">"rh.fsaverage.sphere.reg"</span><span class="o">]=</span><span class="s2">"rh.sphere.reg"</span>
-</span><span id="__span-11-37"><a id="__codelineno-11-37" name="__codelineno-11-37"></a><span class="w">    </span><span class="o">[</span><span class="s2">"lh.pial"</span><span class="o">]=</span><span class="s2">"lh.pial.T1"</span>
-</span><span id="__span-11-38"><a id="__codelineno-11-38" name="__codelineno-11-38"></a><span class="w">    </span><span class="o">[</span><span class="s2">"rh.pial"</span><span class="o">]=</span><span class="s2">"rh.pial.T1"</span>
-</span><span id="__span-11-39"><a id="__codelineno-11-39" name="__codelineno-11-39"></a><span class="w">    </span><span class="o">[</span><span class="s2">"lh.white.K"</span><span class="o">]=</span><span class="s2">"lh.white.preaparc.K"</span>
-</span><span id="__span-11-40"><a id="__codelineno-11-40" name="__codelineno-11-40"></a><span class="w">    </span><span class="o">[</span><span class="s2">"rh.white.K"</span><span class="o">]=</span><span class="s2">"rh.white.preaparc.K"</span>
-</span><span id="__span-11-41"><a id="__codelineno-11-41" name="__codelineno-11-41"></a><span class="w">    </span><span class="o">[</span><span class="s2">"lh.white.H"</span><span class="o">]=</span><span class="s2">"lh.white.preaparc.H"</span>
-</span><span id="__span-11-42"><a id="__codelineno-11-42" name="__codelineno-11-42"></a><span class="w">    </span><span class="o">[</span><span class="s2">"rh.white.H"</span><span class="o">]=</span><span class="s2">"rh.white.preaparc.H"</span>
-</span><span id="__span-11-43"><a id="__codelineno-11-43" name="__codelineno-11-43"></a><span class="o">)</span>
-</span><span id="__span-11-44"><a id="__codelineno-11-44" name="__codelineno-11-44"></a>
-</span><span id="__span-11-45"><a id="__codelineno-11-45" name="__codelineno-11-45"></a><span class="c1"># Loop over subjects</span>
-</span><span id="__span-11-46"><a id="__codelineno-11-46" name="__codelineno-11-46"></a><span class="k">for</span><span class="w"> </span>SUBJ<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SUBJS</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span id="__span-11-47"><a id="__codelineno-11-47" name="__codelineno-11-47"></a><span class="w">    </span><span class="nv">SURF_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">FREESURFER_PATH</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">SUBJ</span><span class="si">}</span><span class="s2">/surf"</span>
-</span><span id="__span-11-48"><a id="__codelineno-11-48" name="__codelineno-11-48"></a>
-</span><span id="__span-11-49"><a id="__codelineno-11-49" name="__codelineno-11-49"></a><span class="w">    </span><span class="c1"># Check if the subject directory exists</span>
-</span><span id="__span-11-50"><a id="__codelineno-11-50" name="__codelineno-11-50"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>!<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$SURF_PATH</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-11-51"><a id="__codelineno-11-51" name="__codelineno-11-51"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"⚠️ Warning: Subject directory not found for </span><span class="nv">$SUBJ</span><span class="s2">. Skipping..."</span>
-</span><span id="__span-11-52"><a id="__codelineno-11-52" name="__codelineno-11-52"></a><span class="w">        </span><span class="k">continue</span>
-</span><span id="__span-11-53"><a id="__codelineno-11-53" name="__codelineno-11-53"></a><span class="w">    </span><span class="k">fi</span>
-</span><span id="__span-11-54"><a id="__codelineno-11-54" name="__codelineno-11-54"></a>
-</span><span id="__span-11-55"><a id="__codelineno-11-55" name="__codelineno-11-55"></a><span class="w">    </span><span class="c1"># Loop over each broken file type</span>
-</span><span id="__span-11-56"><a id="__codelineno-11-56" name="__codelineno-11-56"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span>BROKEN_FILE<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="p">!FILE_MAP[@]</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span id="__span-11-57"><a id="__codelineno-11-57" name="__codelineno-11-57"></a><span class="w">        </span><span class="nv">TARGET_FILE</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">FILE_MAP</span><span class="p">[</span><span class="nv">$BROKEN_FILE</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="__span-11-58"><a id="__codelineno-11-58" name="__codelineno-11-58"></a><span class="w">        </span><span class="nv">BROKEN_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SURF_PATH</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">BROKEN_FILE</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="__span-11-59"><a id="__codelineno-11-59" name="__codelineno-11-59"></a><span class="w">        </span><span class="nv">TARGET_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SURF_PATH</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">TARGET_FILE</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="__span-11-60"><a id="__codelineno-11-60" name="__codelineno-11-60"></a>
-</span><span id="__span-11-61"><a id="__codelineno-11-61" name="__codelineno-11-61"></a><span class="w">        </span><span class="c1"># Check if the broken file exists and is empty</span>
-</span><span id="__span-11-62"><a id="__codelineno-11-62" name="__codelineno-11-62"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$BROKEN_PATH</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>!<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$BROKEN_PATH</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-11-63"><a id="__codelineno-11-63" name="__codelineno-11-63"></a><span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"🛠 Fixing </span><span class="nv">$BROKEN_FILE</span><span class="s2"> for </span><span class="nv">$SUBJ</span><span class="s2">..."</span>
-</span><span id="__span-11-64"><a id="__codelineno-11-64" name="__codelineno-11-64"></a>
-</span><span id="__span-11-65"><a id="__codelineno-11-65" name="__codelineno-11-65"></a><span class="w">            </span><span class="c1"># Check if the corresponding target file exists before creating the link</span>
-</span><span id="__span-11-66"><a id="__codelineno-11-66" name="__codelineno-11-66"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$TARGET_PATH</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-11-67"><a id="__codelineno-11-67" name="__codelineno-11-67"></a><span class="w">                </span>ln<span class="w"> </span>-sf<span class="w"> </span><span class="s2">"</span><span class="nv">$TARGET_PATH</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$BROKEN_PATH</span><span class="s2">"</span>
-</span><span id="__span-11-68"><a id="__codelineno-11-68" name="__codelineno-11-68"></a><span class="w">                </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"✔ Created symbolic link: </span><span class="nv">$BROKEN_FILE</span><span class="s2"> → </span><span class="nv">$TARGET_FILE</span><span class="s2">"</span>
-</span><span id="__span-11-69"><a id="__codelineno-11-69" name="__codelineno-11-69"></a><span class="w">            </span><span class="k">else</span>
-</span><span id="__span-11-70"><a id="__codelineno-11-70" name="__codelineno-11-70"></a><span class="w">                </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"⚠️ Warning: </span><span class="nv">$TARGET_FILE</span><span class="s2"> not found for </span><span class="nv">$SUBJ</span><span class="s2">. Cannot create link."</span>
-</span><span id="__span-11-71"><a id="__codelineno-11-71" name="__codelineno-11-71"></a><span class="w">            </span><span class="k">fi</span>
-</span><span id="__span-11-72"><a id="__codelineno-11-72" name="__codelineno-11-72"></a><span class="w">        </span><span class="k">else</span>
-</span><span id="__span-11-73"><a id="__codelineno-11-73" name="__codelineno-11-73"></a><span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"✅ </span><span class="nv">$BROKEN_FILE</span><span class="s2"> for </span><span class="nv">$SUBJ</span><span class="s2"> is fine. No action needed."</span>
-</span><span id="__span-11-74"><a id="__codelineno-11-74" name="__codelineno-11-74"></a><span class="w">        </span><span class="k">fi</span>
-</span><span id="__span-11-75"><a id="__codelineno-11-75" name="__codelineno-11-75"></a><span class="w">    </span><span class="k">done</span>
-</span><span id="__span-11-76"><a id="__codelineno-11-76" name="__codelineno-11-76"></a>
-</span><span id="__span-11-77"><a id="__codelineno-11-77" name="__codelineno-11-77"></a><span class="k">done</span>
-</span><span id="__span-11-78"><a id="__codelineno-11-78" name="__codelineno-11-78"></a>
-</span><span id="__span-11-79"><a id="__codelineno-11-79" name="__codelineno-11-79"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"✅ Done."</span>
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-13-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-13-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-13-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-13-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-13-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-13-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-13-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-13-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-13-10">10</a></span>
+<span class="normal"><a href="#__codelineno-13-11">11</a></span>
+<span class="normal"><a href="#__codelineno-13-12">12</a></span>
+<span class="normal"><a href="#__codelineno-13-13">13</a></span>
+<span class="normal"><a href="#__codelineno-13-14">14</a></span>
+<span class="normal"><a href="#__codelineno-13-15">15</a></span>
+<span class="normal"><a href="#__codelineno-13-16">16</a></span>
+<span class="normal"><a href="#__codelineno-13-17">17</a></span>
+<span class="normal"><a href="#__codelineno-13-18">18</a></span>
+<span class="normal"><a href="#__codelineno-13-19">19</a></span>
+<span class="normal"><a href="#__codelineno-13-20">20</a></span>
+<span class="normal"><a href="#__codelineno-13-21">21</a></span>
+<span class="normal"><a href="#__codelineno-13-22">22</a></span>
+<span class="normal"><a href="#__codelineno-13-23">23</a></span>
+<span class="normal"><a href="#__codelineno-13-24">24</a></span>
+<span class="normal"><a href="#__codelineno-13-25">25</a></span>
+<span class="normal"><a href="#__codelineno-13-26">26</a></span>
+<span class="normal"><a href="#__codelineno-13-27">27</a></span>
+<span class="normal"><a href="#__codelineno-13-28">28</a></span>
+<span class="normal"><a href="#__codelineno-13-29">29</a></span>
+<span class="normal"><a href="#__codelineno-13-30">30</a></span>
+<span class="normal"><a href="#__codelineno-13-31">31</a></span>
+<span class="normal"><a href="#__codelineno-13-32">32</a></span>
+<span class="normal"><a href="#__codelineno-13-33">33</a></span>
+<span class="normal"><a href="#__codelineno-13-34">34</a></span>
+<span class="normal"><a href="#__codelineno-13-35">35</a></span>
+<span class="normal"><a href="#__codelineno-13-36">36</a></span>
+<span class="normal"><a href="#__codelineno-13-37">37</a></span>
+<span class="normal"><a href="#__codelineno-13-38">38</a></span>
+<span class="normal"><a href="#__codelineno-13-39">39</a></span>
+<span class="normal"><a href="#__codelineno-13-40">40</a></span>
+<span class="normal"><a href="#__codelineno-13-41">41</a></span>
+<span class="normal"><a href="#__codelineno-13-42">42</a></span>
+<span class="normal"><a href="#__codelineno-13-43">43</a></span>
+<span class="normal"><a href="#__codelineno-13-44">44</a></span>
+<span class="normal"><a href="#__codelineno-13-45">45</a></span>
+<span class="normal"><a href="#__codelineno-13-46">46</a></span>
+<span class="normal"><a href="#__codelineno-13-47">47</a></span>
+<span class="normal"><a href="#__codelineno-13-48">48</a></span>
+<span class="normal"><a href="#__codelineno-13-49">49</a></span>
+<span class="normal"><a href="#__codelineno-13-50">50</a></span>
+<span class="normal"><a href="#__codelineno-13-51">51</a></span>
+<span class="normal"><a href="#__codelineno-13-52">52</a></span>
+<span class="normal"><a href="#__codelineno-13-53">53</a></span>
+<span class="normal"><a href="#__codelineno-13-54">54</a></span>
+<span class="normal"><a href="#__codelineno-13-55">55</a></span>
+<span class="normal"><a href="#__codelineno-13-56">56</a></span>
+<span class="normal"><a href="#__codelineno-13-57">57</a></span>
+<span class="normal"><a href="#__codelineno-13-58">58</a></span>
+<span class="normal"><a href="#__codelineno-13-59">59</a></span>
+<span class="normal"><a href="#__codelineno-13-60">60</a></span>
+<span class="normal"><a href="#__codelineno-13-61">61</a></span>
+<span class="normal"><a href="#__codelineno-13-62">62</a></span>
+<span class="normal"><a href="#__codelineno-13-63">63</a></span>
+<span class="normal"><a href="#__codelineno-13-64">64</a></span>
+<span class="normal"><a href="#__codelineno-13-65">65</a></span>
+<span class="normal"><a href="#__codelineno-13-66">66</a></span>
+<span class="normal"><a href="#__codelineno-13-67">67</a></span>
+<span class="normal"><a href="#__codelineno-13-68">68</a></span>
+<span class="normal"><a href="#__codelineno-13-69">69</a></span>
+<span class="normal"><a href="#__codelineno-13-70">70</a></span>
+<span class="normal"><a href="#__codelineno-13-71">71</a></span>
+<span class="normal"><a href="#__codelineno-13-72">72</a></span>
+<span class="normal"><a href="#__codelineno-13-73">73</a></span>
+<span class="normal"><a href="#__codelineno-13-74">74</a></span>
+<span class="normal"><a href="#__codelineno-13-75">75</a></span>
+<span class="normal"><a href="#__codelineno-13-76">76</a></span>
+<span class="normal"><a href="#__codelineno-13-77">77</a></span>
+<span class="normal"><a href="#__codelineno-13-78">78</a></span>
+<span class="normal"><a href="#__codelineno-13-79">79</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3"></a><span class="c1"># ==============================================================================</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4"></a><span class="c1"># Fix Broken Files in FreeSurfer Directories</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5"></a><span class="c1">#</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6"></a><span class="c1"># This script checks for specific broken or empty files in a FreeSurfer directory.</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7"></a><span class="c1"># If a broken file is found, it creates a symbolic link to its corresponding</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8"></a><span class="c1"># original file.</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9"></a><span class="c1">#</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10"></a><span class="c1"># Usage:</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11"></a><span class="c1">#   ./fix_freesurfer_links.sh         # Process all subjects in $FREESURFER_PATH</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12"></a><span class="c1">#   ./fix_freesurfer_links.sh sub-01  # Process only the given subject(s)</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13"></a><span class="c1">#</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14"></a><span class="c1"># Requirements:</span>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15"></a><span class="c1">#   - The environment variable $FREESURFER_PATH must be set and point to the </span>
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16"></a><span class="c1">#     directory containing the subject folders.</span>
+</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17"></a><span class="c1">#   - FreeSurfer outputs must exist for the fix to work.</span>
+</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18"></a><span class="c1"># ==============================================================================</span>
+</span><span id="__span-13-19"><a id="__codelineno-13-19" name="__codelineno-13-19"></a>
+</span><span id="__span-13-20"><a id="__codelineno-13-20" name="__codelineno-13-20"></a><span class="c1"># Check if FREESURFER_PATH is set</span>
+</span><span id="__span-13-21"><a id="__codelineno-13-21" name="__codelineno-13-21"></a><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$FREESURFER_PATH</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-13-22"><a id="__codelineno-13-22" name="__codelineno-13-22"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"❌ Error: FREESURFER_PATH is not set. Please export FREESURFER_PATH first."</span>
+</span><span id="__span-13-23"><a id="__codelineno-13-23" name="__codelineno-13-23"></a><span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-13-24"><a id="__codelineno-13-24" name="__codelineno-13-24"></a><span class="k">fi</span>
+</span><span id="__span-13-25"><a id="__codelineno-13-25" name="__codelineno-13-25"></a>
+</span><span id="__span-13-26"><a id="__codelineno-13-26" name="__codelineno-13-26"></a><span class="c1"># If no subject is provided, process all subjects in the FreeSurfer directory</span>
+</span><span id="__span-13-27"><a id="__codelineno-13-27" name="__codelineno-13-27"></a><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-13-28"><a id="__codelineno-13-28" name="__codelineno-13-28"></a><span class="w">    </span><span class="nv">SUBJS</span><span class="o">=(</span><span class="k">$(</span>ls<span class="w"> </span><span class="s2">"</span><span class="nv">$FREESURFER_PATH</span><span class="s2">"</span><span class="k">)</span><span class="o">)</span><span class="w">  </span><span class="c1"># Get all subjects in the directory</span>
+</span><span id="__span-13-29"><a id="__codelineno-13-29" name="__codelineno-13-29"></a><span class="k">else</span>
+</span><span id="__span-13-30"><a id="__codelineno-13-30" name="__codelineno-13-30"></a><span class="w">    </span><span class="nv">SUBJS</span><span class="o">=(</span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span><span class="o">)</span><span class="w">  </span><span class="c1"># Use provided subjects</span>
+</span><span id="__span-13-31"><a id="__codelineno-13-31" name="__codelineno-13-31"></a><span class="k">fi</span>
+</span><span id="__span-13-32"><a id="__codelineno-13-32" name="__codelineno-13-32"></a>
+</span><span id="__span-13-33"><a id="__codelineno-13-33" name="__codelineno-13-33"></a><span class="c1"># Define file mappings: (broken file → target file)</span>
+</span><span id="__span-13-34"><a id="__codelineno-13-34" name="__codelineno-13-34"></a><span class="nb">declare</span><span class="w"> </span>-A<span class="w"> </span><span class="nv">FILE_MAP</span><span class="o">=(</span>
+</span><span id="__span-13-35"><a id="__codelineno-13-35" name="__codelineno-13-35"></a><span class="w">    </span><span class="o">[</span><span class="s2">"lh.fsaverage.sphere.reg"</span><span class="o">]=</span><span class="s2">"lh.sphere.reg"</span>
+</span><span id="__span-13-36"><a id="__codelineno-13-36" name="__codelineno-13-36"></a><span class="w">    </span><span class="o">[</span><span class="s2">"rh.fsaverage.sphere.reg"</span><span class="o">]=</span><span class="s2">"rh.sphere.reg"</span>
+</span><span id="__span-13-37"><a id="__codelineno-13-37" name="__codelineno-13-37"></a><span class="w">    </span><span class="o">[</span><span class="s2">"lh.pial"</span><span class="o">]=</span><span class="s2">"lh.pial.T1"</span>
+</span><span id="__span-13-38"><a id="__codelineno-13-38" name="__codelineno-13-38"></a><span class="w">    </span><span class="o">[</span><span class="s2">"rh.pial"</span><span class="o">]=</span><span class="s2">"rh.pial.T1"</span>
+</span><span id="__span-13-39"><a id="__codelineno-13-39" name="__codelineno-13-39"></a><span class="w">    </span><span class="o">[</span><span class="s2">"lh.white.K"</span><span class="o">]=</span><span class="s2">"lh.white.preaparc.K"</span>
+</span><span id="__span-13-40"><a id="__codelineno-13-40" name="__codelineno-13-40"></a><span class="w">    </span><span class="o">[</span><span class="s2">"rh.white.K"</span><span class="o">]=</span><span class="s2">"rh.white.preaparc.K"</span>
+</span><span id="__span-13-41"><a id="__codelineno-13-41" name="__codelineno-13-41"></a><span class="w">    </span><span class="o">[</span><span class="s2">"lh.white.H"</span><span class="o">]=</span><span class="s2">"lh.white.preaparc.H"</span>
+</span><span id="__span-13-42"><a id="__codelineno-13-42" name="__codelineno-13-42"></a><span class="w">    </span><span class="o">[</span><span class="s2">"rh.white.H"</span><span class="o">]=</span><span class="s2">"rh.white.preaparc.H"</span>
+</span><span id="__span-13-43"><a id="__codelineno-13-43" name="__codelineno-13-43"></a><span class="o">)</span>
+</span><span id="__span-13-44"><a id="__codelineno-13-44" name="__codelineno-13-44"></a>
+</span><span id="__span-13-45"><a id="__codelineno-13-45" name="__codelineno-13-45"></a><span class="c1"># Loop over subjects</span>
+</span><span id="__span-13-46"><a id="__codelineno-13-46" name="__codelineno-13-46"></a><span class="k">for</span><span class="w"> </span>SUBJ<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SUBJS</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-13-47"><a id="__codelineno-13-47" name="__codelineno-13-47"></a><span class="w">    </span><span class="nv">SURF_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">FREESURFER_PATH</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">SUBJ</span><span class="si">}</span><span class="s2">/surf"</span>
+</span><span id="__span-13-48"><a id="__codelineno-13-48" name="__codelineno-13-48"></a>
+</span><span id="__span-13-49"><a id="__codelineno-13-49" name="__codelineno-13-49"></a><span class="w">    </span><span class="c1"># Check if the subject directory exists</span>
+</span><span id="__span-13-50"><a id="__codelineno-13-50" name="__codelineno-13-50"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>!<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$SURF_PATH</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-13-51"><a id="__codelineno-13-51" name="__codelineno-13-51"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"⚠️ Warning: Subject directory not found for </span><span class="nv">$SUBJ</span><span class="s2">. Skipping..."</span>
+</span><span id="__span-13-52"><a id="__codelineno-13-52" name="__codelineno-13-52"></a><span class="w">        </span><span class="k">continue</span>
+</span><span id="__span-13-53"><a id="__codelineno-13-53" name="__codelineno-13-53"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-13-54"><a id="__codelineno-13-54" name="__codelineno-13-54"></a>
+</span><span id="__span-13-55"><a id="__codelineno-13-55" name="__codelineno-13-55"></a><span class="w">    </span><span class="c1"># Loop over each broken file type</span>
+</span><span id="__span-13-56"><a id="__codelineno-13-56" name="__codelineno-13-56"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span>BROKEN_FILE<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="p">!FILE_MAP[@]</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-13-57"><a id="__codelineno-13-57" name="__codelineno-13-57"></a><span class="w">        </span><span class="nv">TARGET_FILE</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">FILE_MAP</span><span class="p">[</span><span class="nv">$BROKEN_FILE</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-13-58"><a id="__codelineno-13-58" name="__codelineno-13-58"></a><span class="w">        </span><span class="nv">BROKEN_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SURF_PATH</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">BROKEN_FILE</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-13-59"><a id="__codelineno-13-59" name="__codelineno-13-59"></a><span class="w">        </span><span class="nv">TARGET_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SURF_PATH</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">TARGET_FILE</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-13-60"><a id="__codelineno-13-60" name="__codelineno-13-60"></a>
+</span><span id="__span-13-61"><a id="__codelineno-13-61" name="__codelineno-13-61"></a><span class="w">        </span><span class="c1"># Check if the broken file exists and is empty</span>
+</span><span id="__span-13-62"><a id="__codelineno-13-62" name="__codelineno-13-62"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$BROKEN_PATH</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>!<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$BROKEN_PATH</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-13-63"><a id="__codelineno-13-63" name="__codelineno-13-63"></a><span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"🛠 Fixing </span><span class="nv">$BROKEN_FILE</span><span class="s2"> for </span><span class="nv">$SUBJ</span><span class="s2">..."</span>
+</span><span id="__span-13-64"><a id="__codelineno-13-64" name="__codelineno-13-64"></a>
+</span><span id="__span-13-65"><a id="__codelineno-13-65" name="__codelineno-13-65"></a><span class="w">            </span><span class="c1"># Check if the corresponding target file exists before creating the link</span>
+</span><span id="__span-13-66"><a id="__codelineno-13-66" name="__codelineno-13-66"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$TARGET_PATH</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-13-67"><a id="__codelineno-13-67" name="__codelineno-13-67"></a><span class="w">                </span>ln<span class="w"> </span>-sf<span class="w"> </span><span class="s2">"</span><span class="nv">$TARGET_PATH</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$BROKEN_PATH</span><span class="s2">"</span>
+</span><span id="__span-13-68"><a id="__codelineno-13-68" name="__codelineno-13-68"></a><span class="w">                </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"✔ Created symbolic link: </span><span class="nv">$BROKEN_FILE</span><span class="s2"> → </span><span class="nv">$TARGET_FILE</span><span class="s2">"</span>
+</span><span id="__span-13-69"><a id="__codelineno-13-69" name="__codelineno-13-69"></a><span class="w">            </span><span class="k">else</span>
+</span><span id="__span-13-70"><a id="__codelineno-13-70" name="__codelineno-13-70"></a><span class="w">                </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"⚠️ Warning: </span><span class="nv">$TARGET_FILE</span><span class="s2"> not found for </span><span class="nv">$SUBJ</span><span class="s2">. Cannot create link."</span>
+</span><span id="__span-13-71"><a id="__codelineno-13-71" name="__codelineno-13-71"></a><span class="w">            </span><span class="k">fi</span>
+</span><span id="__span-13-72"><a id="__codelineno-13-72" name="__codelineno-13-72"></a><span class="w">        </span><span class="k">else</span>
+</span><span id="__span-13-73"><a id="__codelineno-13-73" name="__codelineno-13-73"></a><span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"✅ </span><span class="nv">$BROKEN_FILE</span><span class="s2"> for </span><span class="nv">$SUBJ</span><span class="s2"> is fine. No action needed."</span>
+</span><span id="__span-13-74"><a id="__codelineno-13-74" name="__codelineno-13-74"></a><span class="w">        </span><span class="k">fi</span>
+</span><span id="__span-13-75"><a id="__codelineno-13-75" name="__codelineno-13-75"></a><span class="w">    </span><span class="k">done</span>
+</span><span id="__span-13-76"><a id="__codelineno-13-76" name="__codelineno-13-76"></a>
+</span><span id="__span-13-77"><a id="__codelineno-13-77" name="__codelineno-13-77"></a><span class="k">done</span>
+</span><span id="__span-13-78"><a id="__codelineno-13-78" name="__codelineno-13-78"></a>
+</span><span id="__span-13-79"><a id="__codelineno-13-79" name="__codelineno-13-79"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"✅ Done."</span>
 </span></code></pre></div></td></tr></tbody></table></div>
 </li>
 </ul>
@@ -4331,7 +4379,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
     
-      <time class="md-source-file__time" datetime="2026-10-15T15:18:15+02:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 15, 2026 15:18:15 CEST">October 15, 2026</span></time>
+      <time class="md-source-file__time" datetime="2026-12-29T14:43:37+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 14:43:37 CET">December 29, 2026</span></time>
     
   </span>
 
@@ -4352,7 +4400,7 @@
         
         
         
-          <a class="md-contributor" href="https://github.com/costantinoai" aria-label="Andrea Costantino, 88% of this page" style="--z: 2" data-name="Andrea Costantino" data-share="87.88%">
+          <a class="md-contributor" href="https://github.com/costantinoai" aria-label="Andrea Costantino, 89% of this page" style="--z: 2" data-name="Andrea Costantino" data-share="88.98%">
         
             <span class="md-contributor__face">
               
@@ -4361,7 +4409,7 @@
             </span>
             <span class="md-contributor__tip" aria-hidden="true">
               <span class="md-contributor__tip-name">Andrea Costantino</span>
-              <span class="md-contributor__tip-share">88%</span>
+              <span class="md-contributor__tip-share">89%</span>
             </span>
         </a>
       
@@ -4371,7 +4419,7 @@
         
         
         
-          <a class="md-contributor" href="https://github.com/timmaniquet" aria-label="Tim Maniquet, 12% of this page" style="--z: 1" data-name="Tim Maniquet" data-share="12.12%">
+          <a class="md-contributor" href="https://github.com/timmaniquet" aria-label="Tim Maniquet, 11% of this page" style="--z: 1" data-name="Tim Maniquet" data-share="11.02%">
         
             <span class="md-contributor__face">
               
@@ -4380,7 +4428,7 @@
             </span>
             <span class="md-contributor__tip" aria-hidden="true">
               <span class="md-contributor__tip-name">Tim Maniquet</span>
-              <span class="md-contributor__tip-share">12%</span>
+              <span class="md-contributor__tip-share">11%</span>
             </span>
         </a>
       

@@ -3544,6 +3544,69 @@
 </div>
 <hr>
 <h2 id="installing-core-tools">Installing core tools<a class="headerlink" href="#installing-core-tools" title="Permanent link">¶</a></h2>
+<p>Before you install anything, it helps to know what each tool is for:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What you use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Docker Desktop</strong></td>
+<td>Runs fMRIPrep, MRIQC and FastSurfer. Each of them comes as a container: a package with the tool and everything it depends on, so you do not install them one by one.</td>
+</tr>
+<tr>
+<td><strong>WSL</strong> (Windows only)</td>
+<td>A Linux system inside Windows. On most Windows computers Docker Desktop runs its containers on it, and it gives you a Linux terminal for tools that have no Windows version, such as FreeSurfer. It does not replace Docker: WSL is the Linux system, Docker is what runs the containers.</td>
+</tr>
+<tr>
+<td><strong>dcm2niix</strong></td>
+<td>Converts the DICOM files from the scanner to NIfTI.</td>
+</tr>
+<tr>
+<td><strong>Miniconda</strong> (conda)</td>
+<td>Keeps a separate Python installation for each project, for your own analysis scripts.</td>
+</tr>
+<tr>
+<td><strong>MATLAB</strong></td>
+<td>Runs SPM, CoSMoMVPA and MarsBaR.</td>
+</tr>
+</tbody>
+</table>
+<details class="question">
+<summary>Windows: which terminal do I use?</summary>
+<p>After these installations, Windows offers several terminals. Each has its use:</p>
+<table>
+<thead>
+<tr>
+<th>To do this</th>
+<th>Open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use conda and Python, including <code>fmriprep-docker</code> (it is installed with <code>pip</code>)</td>
+<td><strong>Anaconda Prompt</strong>, which comes with Miniconda and starts with conda ready. Activate your environment first.</td>
+</tr>
+<tr>
+<td>Run <code>docker</code> commands and <code>dcm2niix</code></td>
+<td><strong>PowerShell</strong>, with Docker Desktop running</td>
+</tr>
+<tr>
+<td>Use Git</td>
+<td><strong>Git Bash</strong>, or any other terminal once Git is installed</td>
+</tr>
+<tr>
+<td>Use tools that only exist for Linux, such as FreeSurfer</td>
+<td>The <strong>Ubuntu (WSL)</strong> terminal</td>
+</tr>
+</tbody>
+</table>
+<p>You do not need the plain Command Prompt or the Spyder Prompt.</p>
+<p>Long commands on these pages are split over several lines with a <code>\</code> at the end of each line. That works in Git Bash, in WSL, on macOS and on Linux. In PowerShell, put the command on one line, or end the lines with a backtick instead.</p>
+</details>
 <h3 id="docker-desktop">Docker Desktop<a class="headerlink" href="#docker-desktop" title="Permanent link">¶</a></h3>
 <p>Docker is crucial for running containerized applications like fMRIPrep. Although Docker can be installed as a command-line tool, we strongly advise installing the GUI version (Docker Desktop).</p>
 <p>For up-to-date installation info, please consult the Docker Desktop installation pages for <a href="https://docs.docker.com/desktop/install/mac-install/">Mac</a>, <a href="https://docs.docker.com/desktop/install/windows-install/">Windows</a> or <a href="https://docs.docker.com/desktop/install/linux-install/">Linux</a>.</p>
@@ -3726,6 +3789,43 @@
 </div>
 </div>
 </div>
+<details class="info">
+<summary>The options you will need</summary>
+<p>dcm2niix has many options. For our workflow these are enough:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>dcm2niix<span class="w"> </span>-z<span class="w"> </span>n<span class="w"> </span>-b<span class="w"> </span>y<span class="w"> </span>-ba<span class="w"> </span>y<span class="w"> </span>-f<span class="w"> </span>%s_%d<span class="w"> </span>-o<span class="w"> </span>/path/to/sourcedata/sub-01/nifti<span class="w"> </span>/path/to/sourcedata/sub-01/dicom_anon
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-z n</code></td>
+<td>Writes uncompressed <code>.nii</code> files, which SPM needs. With <code>-z y</code> you get <code>.nii.gz</code>.</td>
+</tr>
+<tr>
+<td><code>-b y</code></td>
+<td>Writes a JSON sidecar next to each image. BIDS needs it.</td>
+</tr>
+<tr>
+<td><code>-ba y</code></td>
+<td>Leaves the participant's details out of the sidecar.</td>
+</tr>
+<tr>
+<td><code>-f %s_%d</code></td>
+<td>Names each file after the series number and the series description.</td>
+</tr>
+<tr>
+<td><code>-o</code></td>
+<td>The folder where the converted files go. The last argument is the folder with the DICOM files.</td>
+</tr>
+</tbody>
+</table>
+<p>Run <code>dcm2niix -h</code> to see all of them.</p>
+</details>
 <hr>
 <h3 id="python-and-conda">Python and Conda<a class="headerlink" href="#python-and-conda" title="Permanent link">¶</a></h3>
 <p>We use Conda to manage our Python environment.</p>
@@ -3734,12 +3834,12 @@
 <li>Install <a href="https://docs.conda.io/en/latest/miniconda.html">Miniconda</a></li>
 <li>
 <p>Create and activate the environment:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>fmri_env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.9<span class="w"> </span>spyder<span class="w"> </span>numpy<span class="w"> </span>scipy<span class="w"> </span>matplotlib<span class="w"> </span>nibabel<span class="w"> </span>nilearn<span class="w"> </span>scikit-learn
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>fmri_env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.9<span class="w"> </span>spyder<span class="w"> </span>numpy<span class="w"> </span>scipy<span class="w"> </span>matplotlib<span class="w"> </span>nibabel<span class="w"> </span>nilearn<span class="w"> </span>scikit-learn
 </span></code></pre></div>
 </li>
 <li>
 <p>Activate the environment:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>conda<span class="w"> </span>activate<span class="w"> </span>fmri_env
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>conda<span class="w"> </span>activate<span class="w"> </span>fmri_env
 </span></code></pre></div>
 </li>
 </ol>
@@ -3752,8 +3852,8 @@
 <ol>
 <li>
 <p>Launch Spyder:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>conda<span class="w"> </span>activate<span class="w"> </span>fmri_env
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>spyder
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>conda<span class="w"> </span>activate<span class="w"> </span>fmri_env
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>spyder
 </span></code></pre></div>
 </li>
 <li>
@@ -3778,8 +3878,8 @@
 <li>Unzip to a location of your choice</li>
 <li>Add SPM to MATLAB path:</li>
 </ol>
-<div class="language-matlab highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nb">addpath</span><span class="p">(</span><span class="s">'path/to/spm12'</span><span class="p">)</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="nb">savepath</span>
+<div class="language-matlab highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nb">addpath</span><span class="p">(</span><span class="s">'path/to/spm12'</span><span class="p">)</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="nb">savepath</span>
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Mac installation</p>
@@ -3793,8 +3893,8 @@
 <li>Download from the <a href="http://www.cosmomvpa.org/download.html">official website</a></li>
 <li>Add to MATLAB path:</li>
 </ol>
-<div class="language-matlab highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nb">addpath</span><span class="p">(</span><span class="nb">genpath</span><span class="p">(</span><span class="s">'path/to/CoSMoMVPA'</span><span class="p">))</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="nb">savepath</span>
+<div class="language-matlab highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nb">addpath</span><span class="p">(</span><span class="nb">genpath</span><span class="p">(</span><span class="s">'path/to/CoSMoMVPA'</span><span class="p">))</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="nb">savepath</span>
 </span></code></pre></div>
 </details>
 <details class="deflist">
@@ -3805,8 +3905,8 @@
 <li>Unzip to a location of your choice, such as <code>/home/myhome/marsbar-0.42/</code></li>
 <li>
 <p>Copy the MarsBaR distribution into the SPM directory with:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>mkdir<span class="w"> </span>/path-to-spm/toolbox/marsbar
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>cp<span class="w"> </span>-r<span class="w"> </span>/home/myhome/marsbar-0.42/*<span class="w"> </span>/path-to-spm/toolbox/marsbar
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>mkdir<span class="w"> </span>/path-to-spm/toolbox/marsbar
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>cp<span class="w"> </span>-r<span class="w"> </span>/home/myhome/marsbar-0.42/*<span class="w"> </span>/path-to-spm/toolbox/marsbar
 </span></code></pre></div>
 </li>
 </ol>
@@ -3823,8 +3923,8 @@
 <li>Download from the <a href="https://surfer.nmr.mgh.harvard.edu/fswiki/DownloadAndInstall">official website</a></li>
 <li>
 <p>Set up environment variables:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">FREESURFER_HOME</span><span class="o">=</span>/path/to/freesurfer
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="nb">source</span><span class="w"> </span><span class="nv">$FREESURFER_HOME</span>/SetUpFreeSurfer.sh
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">FREESURFER_HOME</span><span class="o">=</span>/path/to/freesurfer
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="nb">source</span><span class="w"> </span><span class="nv">$FREESURFER_HOME</span>/SetUpFreeSurfer.sh
 </span></code></pre></div>
 </li>
 </ol>
@@ -3870,8 +3970,8 @@
 <li>Download from <a href="https://github.com/ANTsX/ANTs/releases">GitHub</a></li>
 <li>
 <p>Add to system PATH:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ANTSPATH</span><span class="o">=</span>/path/to/ANTs/bin
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$ANTSPATH</span>:<span class="nv">$PATH</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ANTSPATH</span><span class="o">=</span>/path/to/ANTs/bin
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$ANTSPATH</span>:<span class="nv">$PATH</span>
 </span></code></pre></div>
 </li>
 </ol>
@@ -3881,25 +3981,25 @@
 <summary>Docker: WSL2 Configuration Errors on Windows</summary>
 <p><strong>Problem</strong>: Docker fails to start or displays errors related to WSL2.</p>
 <p><strong>Solution</strong>: Ensure WSL2 is properly installed and configured. Open Docker Desktop settings and verify that WSL2 is selected as the backend. Restart Docker Desktop after making changes. If issues persist, run the following command in PowerShell:
-</p><div class="language-powershell highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">wsl</span> <span class="p">-</span><span class="n">-update</span>
+</p><div class="language-powershell highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">wsl</span> <span class="p">-</span><span class="n">-update</span>
 </span></code></pre></div><p></p>
 </details>
 <details class="failure">
 <summary>Docker: Service Issues on Linux</summary>
 <p><strong>Problem</strong>: Docker service fails to start or stops unexpectedly on Linux systems.</p>
 <p><strong>Solution</strong>: Restart the Docker service and check the logs for more details:
-</p><div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>docker
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>docker.service
+</p><div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>docker
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>docker.service
 </span></code></pre></div>
 Ensure Docker is set to start on boot using:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>docker
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>docker
 </span></code></pre></div><p></p>
 </details>
 <details class="failure">
 <summary>MATLAB: Not Recognized in PATH</summary>
 <p><strong>Problem</strong>: MATLAB is not found in the system PATH, leading to command not found errors.</p>
 <p><strong>Solution</strong>: Add the MATLAB installation directory to your system PATH. For a temporary fix, run:
-</p><div class="language-bash highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$PATH</span>:/path/to/matlab/bin
+</p><div class="language-bash highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$PATH</span>:/path/to/matlab/bin
 </span></code></pre></div>
 To make this change permanent, add the above line to your <code>~/.bashrc</code> or <code>~/.zshrc</code> file and restart the terminal.<p></p>
 </details>
@@ -3907,15 +4007,15 @@ To make this change permanent, add the above line to your <code>~/.bashrc</code>
 <summary>SPM: Missing Toolboxes</summary>
 <p><strong>Problem</strong>: Errors occur due to missing SPM toolboxes in MATLAB.</p>
 <p><strong>Solution</strong>: Ensure the required toolboxes (e.g., SPM, CoSMoMVPA, MarsBaR) are installed and added to the MATLAB path. Use the following in MATLAB:
-</p><div class="language-matlab highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="nb">addpath</span><span class="p">(</span><span class="s">'path/to/spm12'</span><span class="p">)</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="nb">savepath</span>
+</p><div class="language-matlab highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="nb">addpath</span><span class="p">(</span><span class="s">'path/to/spm12'</span><span class="p">)</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="nb">savepath</span>
 </span></code></pre></div><p></p>
 </details>
 <details class="failure">
 <summary>FreeSurfer: License Not Found</summary>
 <p><strong>Problem</strong>: FreeSurfer cannot locate the <code>license.txt</code> file, leading to startup errors.</p>
 <p><strong>Solution</strong>: Place the <code>license.txt</code> file in the FreeSurfer home directory and set the path correctly:
-</p><div class="language-bash highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">FS_LICENSE</span><span class="o">=</span>/path/to/license.txt
+</p><div class="language-bash highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">FS_LICENSE</span><span class="o">=</span>/path/to/license.txt
 </span></code></pre></div>
 Add this line to your <code>~/.bashrc</code> or <code>~/.zshrc</code> file to ensure the license path is set on each terminal start.<p></p>
 </details>
@@ -3923,11 +4023,11 @@ Add this line to your <code>~/.bashrc</code> or <code>~/.zshrc</code> file to en
 <summary>Python: Package Conflicts</summary>
 <p><strong>Problem</strong>: Conflicting package versions cause Python environments to break.</p>
 <p><strong>Solution</strong>: Create a new conda environment for each project to avoid conflicts. Use:
-</p><div class="language-bash highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>new_env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.9
-</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>conda<span class="w"> </span>activate<span class="w"> </span>new_env
+</p><div class="language-bash highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>new_env<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.9
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>conda<span class="w"> </span>activate<span class="w"> </span>new_env
 </span></code></pre></div>
 For existing environments, try resolving conflicts by specifying package versions during installation:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>conda<span class="w"> </span>install<span class="w"> </span><span class="nv">package_name</span><span class="o">=</span>version
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>conda<span class="w"> </span>install<span class="w"> </span><span class="nv">package_name</span><span class="o">=</span>version
 </span></code></pre></div><p></p>
 </details>
 <details class="failure">
@@ -3967,7 +4067,7 @@ For existing environments, try resolving conflicts by specifying package version
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
     
-      <time class="md-source-file__time" datetime="2026-12-29T11:59:26+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 11:59:26 CET">December 29, 2026</span></time>
+      <time class="md-source-file__time" datetime="2026-12-29T14:43:22+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 14:43:22 CET">December 29, 2026</span></time>
     
   </span>
 
@@ -3988,7 +4088,7 @@ For existing environments, try resolving conflicts by specifying package version
         
         
         
-          <a class="md-contributor" href="https://github.com/costantinoai" aria-label="Andrea Costantino, 97% of this page" style="--z: 3" data-name="Andrea Costantino" data-share="97.13%">
+          <a class="md-contributor" href="https://github.com/costantinoai" aria-label="Andrea Costantino, 97% of this page" style="--z: 3" data-name="Andrea Costantino" data-share="97.34%">
         
             <span class="md-contributor__face">
               
@@ -4007,7 +4107,7 @@ For existing environments, try resolving conflicts by specifying package version
         
         
         
-          <a class="md-contributor" href="https://github.com/simenhagen" aria-label="Simen Hagen, 2% of this page" style="--z: 2" data-name="Simen Hagen" data-share="2.49%">
+          <a class="md-contributor" href="https://github.com/simenhagen" aria-label="Simen Hagen, 2% of this page" style="--z: 2" data-name="Simen Hagen" data-share="2.31%">
         
             <span class="md-contributor__face">
               
@@ -4026,7 +4126,7 @@ For existing environments, try resolving conflicts by specifying package version
         
         
         
-          <a class="md-contributor" href="https://github.com/timmaniquet" aria-label="Tim Maniquet, &lt;1% of this page" style="--z: 1" data-name="Tim Maniquet" data-share="0.38%">
+          <a class="md-contributor" href="https://github.com/timmaniquet" aria-label="Tim Maniquet, &lt;1% of this page" style="--z: 1" data-name="Tim Maniquet" data-share="0.36%">
         
             <span class="md-contributor__face">
               

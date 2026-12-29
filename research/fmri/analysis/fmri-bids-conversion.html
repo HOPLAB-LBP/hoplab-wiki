@@ -3623,6 +3623,10 @@ myproject
 </li>
 </ol>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">MP2RAGE anatomical scans</p>
+<p>If your anatomical scan is an MP2RAGE, the scanner gives you several images and none of them is the T1w image to use. Make it first: see <a href="fmri-prepocessing-qa.html#before-you-start-mp2rage-scans">Before you start: MP2RAGE scans</a>.</p>
+</div>
 <hr>
 <h3 id="7-create-json-sidecar-files">7. Create JSON sidecar files<a class="headerlink" href="#7-create-json-sidecar-files" title="Permanent link">¶</a></h3>
 <pre><code>
@@ -3653,6 +3657,10 @@ myproject
 <li>Open each JSON file and Check that the <code>PhaseEncodingDirection</code> and <code>SliceTiming</code> fields are filled in (They should be automatically completed for the new Siemens scanner when using dicom2nii function in MATLAB, but they were missing in older Philips (MR8) data; see <a href="../fmri-mr8.html#missing-fields-in-json-files">Missing fields in JSON files</a>).</li>
 <li>Copy-paste the updated JSON files to accompany each NIfTI file in the <code>BIDS/sub-xx/func</code> folder: each run should have its accompanying <code>sub-xx_task-{taskname}_run-{runnumber}_bold.json</code> sidecar file.</li>
 </ol>
+<div class="admonition info">
+<p class="admonition-title">MR11 data converted with dcm2niix</p>
+<p>For functional runs from MR11 (Siemens, software version XA61), dcm2niix fills in <code>SliceTiming</code>, <code>PhaseEncodingDirection</code>, <code>TotalReadoutTime</code>, <code>EffectiveEchoSpacing</code> and <code>MultibandAccelerationFactor</code> by itself (checked with version 1.0.20220720), so you have nothing to add by hand. The study comment typed at the console, with the pseudonymised subject and session IDs, is kept in the <code>ImageComments</code> field.</p>
+</div>
 <hr>
 <h3 id="8-create-event-files">8. Create event files<a class="headerlink" href="#8-create-event-files" title="Permanent link">¶</a></h3>
 <pre><code>
@@ -4081,7 +4089,7 @@ myproject
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
     
-      <time class="md-source-file__time" datetime="2026-12-29T11:59:26+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 11:59:26 CET">December 29, 2026</span></time>
+      <time class="md-source-file__time" datetime="2026-12-29T14:43:37+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 14:43:37 CET">December 29, 2026</span></time>
     
   </span>
 
@@ -4102,7 +4110,7 @@ myproject
         
         
         
-          <a class="md-contributor" href="https://github.com/costantinoai" aria-label="Andrea Costantino, 52% of this page" style="--z: 4" data-name="Andrea Costantino" data-share="52.4%">
+          <a class="md-contributor" href="https://github.com/costantinoai" aria-label="Andrea Costantino, 53% of this page" style="--z: 4" data-name="Andrea Costantino" data-share="52.86%">
         
             <span class="md-contributor__face">
               
@@ -4111,7 +4119,7 @@ myproject
             </span>
             <span class="md-contributor__tip" aria-hidden="true">
               <span class="md-contributor__tip-name">Andrea Costantino</span>
-              <span class="md-contributor__tip-share">52%</span>
+              <span class="md-contributor__tip-share">53%</span>
             </span>
         </a>
       
@@ -4121,7 +4129,7 @@ myproject
         
         
         
-          <a class="md-contributor" href="https://github.com/timmaniquet" aria-label="Tim Maniquet, 26% of this page" style="--z: 3" data-name="Tim Maniquet" data-share="26.12%">
+          <a class="md-contributor" href="https://github.com/timmaniquet" aria-label="Tim Maniquet, 26% of this page" style="--z: 3" data-name="Tim Maniquet" data-share="25.86%">
         
             <span class="md-contributor__face">
               
@@ -4140,7 +4148,7 @@ myproject
         
         
         
-          <a class="md-contributor" href="https://github.com/brentpitchford" aria-label="Brent Pitchford, 21% of this page" style="--z: 2" data-name="Brent Pitchford" data-share="21.32%">
+          <a class="md-contributor" href="https://github.com/brentpitchford" aria-label="Brent Pitchford, 21% of this page" style="--z: 2" data-name="Brent Pitchford" data-share="21.11%">
         
             <span class="md-contributor__face">
               
@@ -4159,7 +4167,7 @@ myproject
         
         
         
-          <a class="md-contributor" href="https://github.com/kschevenels" aria-label="Klara Schevenels, &lt;1% of this page" style="--z: 1" data-name="Klara Schevenels" data-share="0.17%">
+          <a class="md-contributor" href="https://github.com/kschevenels" aria-label="Klara Schevenels, &lt;1% of this page" style="--z: 1" data-name="Klara Schevenels" data-share="0.16%">
         
             <span class="md-contributor__face">
               

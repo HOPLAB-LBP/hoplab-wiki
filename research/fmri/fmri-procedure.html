@@ -3598,6 +3598,7 @@
 <li><strong>Informed consent form</strong>: the approved ICF of your study, signed by the participant and by you before the participant enters the controlled area. Keep it safe after the session.</li>
 <li><strong>MRI Safety Checklist</strong> (<a href="https://www.dropbox.com/sh/6hdu5z594ojaxh2/AABZQbnhdwjvfqvxcW6YztQda?e=1&amp;preview=MR+patient+Questionnaire+-+ENGELS.pdf">English version</a>; see also the <a href="https://drive.google.com/drive/folders/1D9eakayRtrxAd25N_rZnzZYHVJTEu2la?usp=sharing">radiology Google Drive folder</a>): filled in by the participant, and by everyone who accompanies them into the controlled area. You can send it in advance to save time. The signed checklist goes into the box in the console room.</li>
 </ul>
+<p>The check-in/check-out form used at MR8 is no longer needed at MR11. If something fails or breaks during your session (for example the screen), e-mail Ron Peeters (<a href="mailto:ronald.peeters@uzleuven.be">ronald.peeters@uzleuven.be</a>).</p>
 <hr>
 <h2 id="before-the-scan">Before the scan<a class="headerlink" href="#before-the-scan" title="Permanent link">¶</a></h2>
 <h3 id="participant-arrival-and-registration">Participant arrival and registration<a class="headerlink" href="#participant-arrival-and-registration" title="Permanent link">¶</a></h3>
@@ -3686,7 +3687,7 @@
 </ul>
 </li>
 <li>
-<p>Select the patient orientation.</p>
+<p>Select the patient orientation: <em>Head First-Supine</em> (the participant lies on their back and goes in head first).</p>
 </li>
 <li>Check all examination information again. Errors here send your data to the wrong place in XNAT or break the de-identification.</li>
 </ol>
@@ -3697,7 +3698,7 @@
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Subject:PIL001 Session:PIL001_MR1
 </span></code></pre></div>
 <p>For a phantom run (for example to test the trigger), click <em>New examination</em> and fill in the details by hand (pseudo data for a phantom). For the scanning, use one of the phantom bottles in the fMRI lab. Before you start, switch off the data transfer: right-click the run, choose <em>Edit properties</em> and disable <em>PACS</em>.</p>
-<p>If a booked participant is missing from the list, call the MR2 desk (internal 45351) or go there: the receptionist then takes the participant's order out by hand and loads it again.</p>
+<p>If a booked participant is missing from the list, refresh the list first. If they are still missing, call the registrations desk (<em>desk inschrijvingen</em>, internal 43661).</p>
 </details>
 <hr>
 <h2 id="getting-the-participant-ready">Getting the participant ready<a class="headerlink" href="#getting-the-participant-ready" title="Permanent link">¶</a></h2>
@@ -3749,6 +3750,7 @@
 <li><strong>Talk to the participant</strong>: press the intercom button to talk, release it to listen. Set the volume to maximum. Ask whether they are OK and can hear you, and tell them the scans will start.</li>
 <li><strong>Lights</strong>: use the <em>in-room settings</em> at the bottom left of the console to switch off the scanner lights. For fMRI, keep the <strong>same light settings throughout the whole study</strong> (outer circle on the scanner, lights in the bore).</li>
 <li><strong>Test the buttons</strong> again: ask the participant to press each button and check the responses in your script.</li>
+<li><strong>Eye tracking</strong>: if your study records eye movements, find the eye, then calibrate and validate the tracker before the first scan. The steps, from positioning the participant in the coil onwards, are in <a href="fmri-eyetracking.html">Eye tracking during fMRI</a>.</li>
 </ul>
 <h3 id="run-your-sequences">Run your sequences<a class="headerlink" href="#run-your-sequences" title="Permanent link">¶</a></h3>
 <p>Your protocol is set up with Ron Peeters when you prepare the study. The lab's standard fMRI protocol at MR11 will be documented here. The exam cards of lab studies that started before June 2026 were transferred to MR11 in May 2026; if your study continues one of them, ask Ron for the MR11 version. In general:</p>
@@ -3825,7 +3827,7 @@
 <figcaption>Checking motion on the MR11 console: the head icon at the top left of the image box (left) opens a menu with Movie (right).</figcaption>
 </figure>
 <h3 id="anatomical-scan">Anatomical scan<a class="headerlink" href="#anatomical-scan" title="Permanent link">¶</a></h3>
-<p>Schedule the anatomical scan at the end of the session or between functional runs (as a break). During the anatomical run, participants can close their eyes or watch a video on the in-room screen.</p>
+<p>Schedule the anatomical scan at the end of the session or between functional runs (as a break). During the anatomical run, participants can close their eyes or watch a video on the in-room screen. If the anatomical scan is an MP2RAGE, its images need one extra step before preprocessing: see <a href="analysis/fmri-prepocessing-qa.html#before-you-start-mp2rage-scans">Before you start: MP2RAGE scans</a>.</p>
 <hr>
 <h2 id="getting-your-data-xnat">Getting your data (XNAT)<a class="headerlink" href="#getting-your-data-xnat" title="Permanent link">¶</a></h2>
 <p>MR11 sends all images <strong>automatically</strong> to the radiology research image server RADXNAT (<a href="https://prdaradxnat01.uz.kuleuven.ac.be/">prdaradxnat01.uz.kuleuven.ac.be</a>). There is no export to USB at the console.</p>
@@ -3956,7 +3958,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
     
-      <time class="md-source-file__time" datetime="2026-12-29T11:59:26+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 11:59:26 CET">December 29, 2026</span></time>
+      <time class="md-source-file__time" datetime="2026-12-29T14:43:37+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 14:43:37 CET">December 29, 2026</span></time>
     
   </span>
 
