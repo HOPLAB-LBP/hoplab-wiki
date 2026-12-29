@@ -97,7 +97,6 @@ __TODO__: [Matilda] Which DuoMAG stimulator do we have? Paired pulses through on
 __TODO__: [Matilda] Your coil text says "reversed windings" and "Anderson connector"; neither appears in the Deymed documents (they list a separate 70BF-LQC-R and placebo 70BFP coils). Please check against the coil. (Not asked yet.)
 __TODO__: [Matilda] EMG amplifier and software (Brainsight EMG pod or a separate system?), electrode placement. (Not asked yet.)
 __TODO__: [Matilda] Start-up order: the steps above follow the Brainsight manual; is that how you do it, and where does the stimulator go in the order? Brainsight generation (Gen-1 or Gen-2)? (Not asked yet.)
-__TODO__: [Matilda] The Brainsight manual (p. 24) says the I/O box and camera can stay on indefinitely; your protocol says to switch them off at the end of the day. The page keeps your rule. OK? (Not asked yet.)
 __TODO__: [Matilda] The PSI floor plan boxes rooms 00.57 and 00.62: what is 00.62 used for? OK to publish the floor plan here? (Not asked yet.)
 __TODO__: [Matilda] Picture of the TMS room (overview, with the participant chair and where the camera stands). (Pictures asked by Andrea by e-mail, 2026-10-02; none in the shared folder yet.)
 __TODO__: [Matilda] Picture of the DuoMAG stimulator (front panel). (Pictures asked by Andrea by e-mail, 2026-10-02; none in the shared folder yet.)

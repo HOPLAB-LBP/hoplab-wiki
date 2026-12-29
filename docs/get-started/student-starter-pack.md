@@ -117,11 +117,11 @@ This section contains some foundational papers to give you some background on th
 
      Some recent publications from the lab to give you a feel for our current research directions. For the full list, see the [Hoplab publications page](https://www.hoplab.be/publications/).
 
-     - [Maniquet, Fang, Ratan Murty & Op de Beeck 2026](https://doi.org/10.1101/2026) — Can category-selective cortex predict categorisation behaviour? (*bioRxiv*)
-     - [Maniquet, Op de Beeck & Costantino 2025](https://doi.org/10.1038/s41598-025) — Recurrent issues with deep neural network models of visual recognition. (*Scientific Reports*)
-     - [Leys, Chen, von Leupoldt, Ritchie & Op de Beeck 2025](https://doi.org/10.1167/jov.25) — Representational dynamics of the main dimensions of object space. (*Journal of Vision*)
-     - [Bougou et al. 2024](https://doi.org/10.1038/s41467-024) — Neuronal tuning and population representations of shape and category in human visual cortex. (*Nature Communications*)
-     - [Garcia Ramirez et al. 2024](https://doi.org/10.1073/pnas.2024) — Intracortical recordings reveal neuronal selectivity for bodies in human visual cortex. (*PNAS*)
+     - [Maniquet, Fang, Ratan Murty & Op de Beeck 2026](https://doi.org/10.1162/jocn.a.2629) — Can category-selective cortex predict categorization behavior? (*Journal of Cognitive Neuroscience*)
+     - [Maniquet, Op de Beeck & Costantino 2025](https://doi.org/10.1038/s41598-025-20245-w) — Recurrent issues with deep neural network models of visual recognition. (*Scientific Reports*)
+     - [Leys, Chen, von Leupoldt, Ritchie & Op de Beeck 2025](https://doi.org/10.1167/jov.25.13.2) — Representational dynamics of the main dimensions of object space. (*Journal of Vision*)
+     - [Bougou et al. 2024](https://doi.org/10.1038/s41467-024-49078-3) — Neuronal tuning and population representations of shape and category in human visual cortex. (*Nature Communications*)
+     - [Garcia Ramirez et al. 2024](https://doi.org/10.1073/pnas.2408871121) — Intracortical recordings reveal the neuronal selectivity for bodies and body parts in the human visual cortex. (*PNAS*)
 
 === "Lectures"
 
@@ -151,7 +151,6 @@ KU Leuven and external organisations offer a wide range of training for research
 
     - **[Doctoral School Transferable Skills](https://ppw.kuleuven.be/en/research/doctoral-programme/doctoral-training/stam-doctoral-training)**: Wide range of workshops on communication, leadership, project management, and career planning.
     - **[The Floor is Yours](https://thefloorisyours.be/en/)**: Coaching and workshops on presenting your research and telling your story (also listed in [Outreach](../outreach.md)).
-    - **[ImagineX](https://admin.kuleuven.be/rd/imaginex)**: KU Leuven's innovation programme for researchers interested in entrepreneurship or knowledge transfer.
 
 === "Programming & data science"
 
@@ -172,10 +171,12 @@ KU Leuven and external organisations offer a wide range of training for research
 === "HPC usage"
 
     - **[VSC documentation](https://docs.vscentrum.be/)**: Comprehensive guides on using the Vlaams Supercomputer Centrum infrastructure.
-    - **[Genius quick-start](https://docs.vscentrum.be/en/latest/leuven/genius_quick_start.html)**: Getting started on KU Leuven's Genius cluster.
+    - **[wICE quick start guide](https://docs.vscentrum.be/leuven/wice_quick_start.html)**: Getting started on KU Leuven's wICE cluster.
     - The HPC team regularly hosts intro sessions — check the [VSC training page](https://www.vscentrum.be/training) for upcoming dates.
 
+<!-- cspell:ignore behavior -->
+
 <!--
-__TODO__: Verify and expand the Training Opportunities section above. Check that all links are current, confirm that the listed programmes are still recommended by the lab, and add any missing training resources (e.g., faculty-specific workshops, summer schools).
-__TODO__: Verify the Recent Lab Publications tab. Confirm that the listed papers are correct (titles, authors, DOIs, journals) and add any missing recent publications. Remove any entries that are not yet publicly available.
+__TODO__: Confirm that the training programmes listed above are still the ones the lab recommends, and add any missing resources (e.g., faculty-specific workshops, summer schools). (Links checked 2026-12-29.)
+__TODO__: Add any missing recent lab publications to the Recent Lab Publications tab. (The five entries were checked against their DOI records on 2026-12-29.)
 -->
