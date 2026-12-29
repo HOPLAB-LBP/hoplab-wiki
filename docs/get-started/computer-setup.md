@@ -147,7 +147,7 @@ Beyond the lab essentials listed above, here are tools commonly used for researc
     For an overview of research software and tools used specifically within the **Faculty of Psychology and Educational Sciences (PPW)**, see the [PPW Research Infrastructure Teams channel](https://teams.microsoft.com/l/entity/0d820ecd-def2-4297-adad-78056cde7c78/_djb2_msteams_prefix_3935117037?context=%7B%22channelId%22%3A%2219%3A5b7757aa9d98480a9c2915a7c9c9b613%40thread.tacv2%22%7D&tenantId=3973589b-9e40-4eb5-800e-b0b6383d1621).
 
 !!! tip
-    Zotero storage under a free account is limited to 300 MB. Instead of turning over to a subscription you can save PDF's to your own OneDrive/Sharepoint while still keeping the references in Zotero connected. To do so, follow the instructions [here](https://onderzoektips.ugent.be/en/tips/00002290/)
+    Zotero storage under a free account is limited to 300 MB. Instead of turning over to a subscription you can save PDFs to your own OneDrive/Sharepoint while still keeping the references in Zotero connected. To do so, follow the instructions [here](https://onderzoektips.ugent.be/en/tips/00002290/)
 
 ## Email forwarding for PhD students
 
