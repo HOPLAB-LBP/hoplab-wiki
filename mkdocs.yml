@@ -81,6 +81,7 @@ nav:
       - Data acquisition: research/eeg/eeg-acquisition.md
       - EEG data preprocessing: research/eeg/analysis/eeg-preprocessing.md
       - EEG data analysis: research/eeg/eeg-analysis.md
+      - EEG troubleshooting: research/eeg/eeg-troubleshooting.md
     - TMS:
       - research/tms/index.md
       - First steps in TMS: research/tms/tms-get-started.md

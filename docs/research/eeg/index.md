@@ -44,6 +44,14 @@ If you are just starting out, it might be worthwhile to check out the NeuroSPACE
 
     [:octicons-arrow-right-24: Start analysing](eeg-analysis.md)
 
+- :octicons-tools-24:{ .lg .middle } __EEG troubleshooting__
+
+    ---
+
+    Overview of common issues in EEG setup, acquisition, and data processing.
+
+    [:octicons-arrow-right-24: Help!](eeg-troubleshooting.md)
+
 </div>
 
 <!--
@@ -63,9 +71,6 @@ screen resolution, response box setup, and config file structure.
 
 __TODO__: [Lab setup] Document correct PsychoPy settings for EEG, including timing delays
 and trigger configuration.
-
-__TODO__: [Lab setup] Add a troubleshooting section for common errors (e.g., triggers not
-registering, USB serial connection failures, timing drift).
 
 __TODO__: [Task page] Create and link a PsychoPy EEG task template implementing triggers,
 photocell, and timing best practices.
