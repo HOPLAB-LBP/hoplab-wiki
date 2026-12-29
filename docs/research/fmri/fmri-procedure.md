@@ -318,7 +318,7 @@ The movie plays slowly, and we have not found yet how to speed it up, but it giv
 
 ### Anatomical scan
 
-Schedule the anatomical scan at the end of the session or between functional runs (as a break). During the anatomical run, participants can close their eyes or watch a video on the in-room screen.
+Schedule the anatomical scan at the end of the session or between functional runs (as a break). During the anatomical run, participants can close their eyes or watch a video on the in-room screen. If the anatomical scan is an MP2RAGE, its images need one extra step before preprocessing: see [Before you start: MP2RAGE scans](analysis/fmri-prepocessing-qa.md#before-you-start-mp2rage-scans).
 
 ---
 
