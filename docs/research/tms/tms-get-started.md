@@ -42,11 +42,11 @@ The effects of single pulses are short-lived. Repetitive TMS (rTMS) gives trains
 
 ## What to read first
 
-These are the two main overview references I recommend for starting out with TMS. They cover a range of topics and methods from a beginner level.
+Two overview references for starting out with TMS. They cover a range of topics and methods from a beginner level.
 
 <div class="steps-list" markdown>
 
-1. [Edwards et al., 2024: A Practical Manual for Transcranial Magnetic Stimulation](https://link.springer.com/content/pdf/10.1007/978-3-031-62304-2.pdf). Gold standard with most up-to-date info. Not open access; look for it through KU Leuven Libraries.
+1. [Edwards et al., 2024: A Practical Manual for Transcranial Magnetic Stimulation](https://doi.org/10.1007/978-3-031-62304-2). Gold standard with most up-to-date info. Not open access; look for it through KU Leuven Libraries.
 
     ??? info "Chapters"
 
@@ -111,6 +111,4 @@ __TODO__: [Matilda] Is the TMS room shared with other labs? (Not asked yet.)
 __TODO__: [Hans] Confirm that the lab uses only single- and paired-pulse TMS and no rTMS, as this page and Lab and equipment say. (Not asked yet.)
 __TODO__: [Hans] Add the S-number of the lab's TMS ethics protocol and which kinds of study it covers, so new studies know whether they fit under it. (Not asked yet.)
 __TODO__: [Klara] Who approves Calira access requests for PSI 00.57 TMS Room, and how long does approval usually take? (Not asked yet.)
-__TODO__: [Matilda] "These are the two main overview references I recommend" is in the first person; keep, or name you ("Matilda recommends")? In Key Resources it sits after the safety papers; here it is read as introducing Edwards 2024 and Rotenberg 2014. Correct? (Not asked yet.)
-__TODO__: [Matilda] The Edwards et al. (2024) link in Key Resources points to the full-book PDF, which is paywalled; this page links the book's landing page instead. Is there a lab copy? (Not asked yet.)
 -->
