@@ -13,14 +13,14 @@
         <link rel="prev" href="fmri-mvpa-python.html">
       
       
-        <link rel="next" href="fmri-andrea-workflow.html">
+        <link rel="next" href="fmri-nimare.html">
       
       
         
       
       
       <link rel="icon" href="../../../assets/hoplab_favicon_white.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -58,7 +58,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/visual-angle.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -67,7 +67,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){return;function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-71T36SYGT2"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-71T36SYGT2",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-71T36SYGT2",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){return;function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-71T36SYGT2"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-71T36SYGT2",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-71T36SYGT2",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
   
@@ -103,7 +103,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#multi-variate-analysis-mvparsa-with-cosmomvpa" class="md-skip">
+        <a href="#multivariate-analysis-matlab" class="md-skip">
           Skip to content
         </a>
       
@@ -452,6 +452,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -511,42 +515,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../get-started/useful-links.html" class="md-nav__link">
+      <a href="../../rdm/onboarding.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Useful links
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../get-started/mailing-lists.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Mailing lists
+    Onboarding checklist
   
 
     
@@ -623,6 +599,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../get-started/mailing-lists.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mailing lists and channels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/lab-meetings.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab meetings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../get-started/admin-procedures.html" class="md-nav__link">
         
   
@@ -659,6 +691,34 @@
     
   
     Student starter pack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/useful-links.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Useful links
   
 
     
@@ -792,8 +852,6 @@
       
         
       
-        
-      
     
     
     
@@ -844,34 +902,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../rdm/onboarding.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Onboarding checklist
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
               
@@ -944,7 +974,7 @@
   <span class="md-ellipsis">
     
   
-    ManGO for active data
+    ManGO for active research data
   
 
     
@@ -1133,7 +1163,7 @@
   <span class="md-ellipsis">
     
   
-    EC onderzoek
+    EC onderzoek: fMRI, TMS, patients
   
 
     
@@ -1161,7 +1191,7 @@
   <span class="md-ellipsis">
     
   
-    SMEC
+    SMEC: behaviour, EEG
   
 
     
@@ -1526,34 +1556,6 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../behaviour/bh-participants.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Find participants
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
     
     
       
@@ -1580,7 +1582,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_3">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2">
         
           
           <div class="md-nav__link md-nav__container">
@@ -1602,14 +1604,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_6_3" id="__nav_3_6_3_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_3_6_2" id="__nav_3_6_2_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1635,35 +1637,7 @@
   <span class="md-ellipsis">
     
   
-    Online Experiments (jsPsych)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../behaviour/experimental-setup/pavlovia-psychopy.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Online Experiments (PsychoPy)
+    Online experiments with jsPsych
   
 
     
@@ -1712,6 +1686,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../behaviour/experimental-setup/pavlovia-psychopy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Online experiments with PsychoPy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../behaviour/experimental-setup/bh-onsite.html" class="md-nav__link">
         
   
@@ -1719,7 +1721,7 @@
   <span class="md-ellipsis">
     
   
-    On-site Experiments
+    On-site experiments
   
 
     
@@ -1756,6 +1758,34 @@
     
   
     Behavioural tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../behaviour/bh-participants.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Find participants
   
 
     
@@ -1874,7 +1904,7 @@
   <span class="md-ellipsis">
     
   
-    First steps
+    First steps in fMRI
   
 
     
@@ -1986,7 +2016,7 @@
   <span class="md-ellipsis">
     
   
-    Eye tracking
+    Eye tracking during fMRI
   
 
     
@@ -2156,6 +2186,34 @@
   
   
     <li class="md-nav__item">
+      <a href="fmri-andrea-workflow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    fMRI workflow example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="fmri-general.html" class="md-nav__link">
         
   
@@ -2163,7 +2221,7 @@
   <span class="md-ellipsis">
     
   
-    0. General information
+    0. Organise your project folder
   
 
     
@@ -2247,7 +2305,7 @@
   <span class="md-ellipsis">
     
   
-    2b. Anonymization for sharing
+    2b. Pseudonymisation for sharing
   
 
     
@@ -2275,7 +2333,35 @@
   <span class="md-ellipsis">
     
   
-    3. Pre-processing and QA
+    3. Pre-processing and quality assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="fmri-hpc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3b. fMRIPrep on the HPC
   
 
     
@@ -2303,7 +2389,7 @@
   <span class="md-ellipsis">
     
   
-    4a. First-level analysis - GUI
+    4a. GLM in SPM - GUI
   
 
     
@@ -2331,7 +2417,7 @@
   <span class="md-ellipsis">
     
   
-    4b. First-level analysis - Scripting
+    4b. GLM in SPM - scripting
   
 
     
@@ -2490,10 +2576,76 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#code" class="md-nav__link">
+  <a href="#1-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Code
+        1. Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-optional-loading-real-data-from-spm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. (Optional) Loading Real Data from SPM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-synthetic-data-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Synthetic Data Generation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-inspecting-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Inspecting the Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-mvpa-classification-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. MVPA: Classification Analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-representational-dissimilarity-matrices-rdms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Representational Dissimilarity Matrices (RDMs)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-rsa-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. RSA Regression
       
     </span>
   </a>
@@ -2538,34 +2690,6 @@
   
   
     <li class="md-nav__item">
-      <a href="fmri-andrea-workflow.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    fMRI workflow example
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="fmri-nimare.html" class="md-nav__link">
         
   
@@ -2574,34 +2698,6 @@
     
   
     Meta-analysis with NiMARE
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="fmri-hpc.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    fMRIprep on HPC
   
 
     
@@ -2711,6 +2807,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../eeg/eeg-task.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparing an EEG task
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../eeg/eeg-acquisition.html" class="md-nav__link">
         
   
@@ -2739,14 +2863,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../eeg/eeg-task.html" class="md-nav__link">
+      <a href="../../eeg/analysis/eeg-preprocessing.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Creating EEG tasks
+    EEG data preprocessing
   
 
     
@@ -2775,34 +2899,6 @@
     
   
     EEG data analysis
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../eeg/analysis/eeg-preprocessing.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    EEG data preprocessing
   
 
     
@@ -2911,7 +3007,7 @@
   <span class="md-ellipsis">
     
   
-    First steps
+    First steps in TMS
   
 
     
@@ -3062,7 +3158,7 @@
   <span class="md-ellipsis">
     
   
-    Neural Networks
+    Neural networks
   
 
     
@@ -3084,7 +3180,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Neural Networks
+    Neural networks
   
 
           </label>
@@ -3134,7 +3230,7 @@
   <span class="md-ellipsis">
     
   
-    Train or fine-tune
+    Train or fine-tune a model
   
 
     
@@ -3190,7 +3286,7 @@
   <span class="md-ellipsis">
     
   
-    Compare with a model
+    Test hypotheses about the layers
   
 
     
@@ -3532,10 +3628,76 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#code" class="md-nav__link">
+  <a href="#1-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Code
+        1. Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-optional-loading-real-data-from-spm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. (Optional) Loading Real Data from SPM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-synthetic-data-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Synthetic Data Generation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-inspecting-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Inspecting the Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-mvpa-classification-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. MVPA: Classification Analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-representational-dissimilarity-matrices-rdms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Representational Dissimilarity Matrices (RDMs)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-rsa-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. RSA Regression
       
     </span>
   </a>
@@ -3589,46 +3751,63 @@
   
 
 
-<h1 id="multi-variate-analysis-mvparsa-with-cosmomvpa">Multi-variate analysis (MVPA/RSA) with CoSMoMVPA<a class="headerlink" href="#multi-variate-analysis-mvparsa-with-cosmomvpa" title="Permanent link">¶</a></h1>
+<h1 id="multivariate-analysis-matlab">Multivariate analysis - MATLAB<a class="headerlink" href="#multivariate-analysis-matlab" title="Permanent link">¶</a></h1>
+<div class="timeline">
+<ol>
+<li><a href="fmri-setup-env.html">Set up your environment</a></li>
+<li><a href="fmri-bids-conversion.html"><abbr title="Brain Imaging Data Structure">BIDS</abbr> conversion</a></li>
+<li><a href="fmri-prepocessing-qa.html">Pre-processing and quality assessment</a></li>
+<li><a href="fmri-glm.html"><abbr title="General linear model">GLM</abbr> in SPM</a></li>
+<li><a href="fmri-rois.html">Regions of interest</a></li>
+<li><strong>Multivariate analysis</strong> <em>6b. MATLAB</em></li>
+</ol>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">On this page</p>
+<ul>
+<li><strong>You need:</strong> MATLAB with CoSMoMVPA installed, and the files of the <a href="https://github.com/costantinoai/cosmomvpa_tutorial">tutorial repository</a>.</li>
+<li><strong>You get:</strong> decoding and <abbr title="Representational similarity analysis">RSA</abbr> with CoSMoMVPA, step by step, on synthetic data for two regions (V1 and IT).</li>
+<li><strong>Skip this page</strong> if you work in Python: the <a href="fmri-mvpa-python.html">Python page</a> runs both analyses on the output of an SPM <abbr title="General linear model">GLM</abbr>.</li>
+</ul>
+</div>
 <div class="admonition tip">
-<p class="admonition-title">We suggest Python for RSA</p>
-<p>This page shows the MATLAB route with CoSMoMVPA. For RSA we suggest the <a href="fmri-mvpa-python.html">Python tutorial</a> with <a href="https://rsatoolbox.readthedocs.io/">rsatoolbox</a>: it handles many details of RSA that are easy to get wrong, such as cross-validated distances, noise normalisation, the noise ceiling and model comparison.</p>
+<p class="admonition-title">We suggest Python for <abbr title="Representational similarity analysis">RSA</abbr></p>
+<p>This page shows the MATLAB route with CoSMoMVPA. For <abbr title="Representational similarity analysis">RSA</abbr> we suggest the <a href="fmri-mvpa-python.html">Python tutorial</a> with <a href="https://rsatoolbox.readthedocs.io/">rsatoolbox</a>: it handles many details of <abbr title="Representational similarity analysis">RSA</abbr> that are easy to get wrong, such as cross-validated distances, noise normalisation, the noise ceiling and model comparison.</p>
 </div>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">¶</a></h2>
-<p>This page shows how to use <strong>CoSMoMVPA for Multivariate Pattern Analysis (MVPA) and Representational Similarity Analysis (RSA)</strong> in fMRI research. It assumes that you understand basic fMRI concepts and want to
+<p>This page shows how to use <strong>CoSMoMVPA for Multivariate Pattern Analysis (<abbr title="Multivariate pattern analysis">MVPA</abbr>) and Representational Similarity Analysis (<abbr title="Representational similarity analysis">RSA</abbr>)</strong> in fMRI research. It assumes that you understand basic fMRI concepts and want to
 learn how to go from raw data to advanced analyses that reveal the <a href="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGV4dWl5cmRhaGdycGN1dWlhMDhwdjhtZWRodHI5eWtuc3U2Y2hwbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/lXu72d4iKwqek/giphy.gif">structure of neural representations</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Download full code example</p>
 <p>The full code example, along with all the needed files to run this script, can be found in <a href="https://github.com/costantinoai/cosmomvpa_tutorial">this repository</a> (click on <code>&lt;&gt;Code</code> → <code>Download ZIP</code>). The only pre-requisite is that you have <strong>MATLAB and CoSMoMVPA installed on your system</strong>.</p>
 <p>Some of the code used here (e.g., for plotting or clustering data) is <strong>not shipped with CoSMoMVPA</strong>, and can be found in the <code>utils</code> folder of the repository.</p>
 </div>
-<hr>
 <h3 id="typical-pipeline-for-real-fmri-data">Typical Pipeline for Real fMRI Data<a class="headerlink" href="#typical-pipeline-for-real-fmri-data" title="Permanent link">¶</a></h3>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/fmri_mvpa_data_flowchart.png" data-desc-position="bottom"><img alt="pipeline_flowchart" src="../../../assets/fmri_mvpa_data_flowchart.png"></a></p>
 <ol>
 <li><strong>Data Acquisition</strong>: Collect fMRI data as participants perform tasks or view stimuli from different categories.</li>
-<li><strong>BIDS Conversion</strong>: Convert raw data into the Brain Imaging Data Structure (BIDS) format. This standardization makes subsequent preprocessing and analysis much easier.</li>
-<li><strong>Preprocessing (fMRIPrep)</strong>: Use minimal preprocessing to preserve fine-grained voxel-level patterns. fMRIPrep performs standardized alignment and normalization without over-smoothing or aggressive denoising, both of which can destroy subtle patterns critical for MVPA.</li>
-<li><strong>GLM Estimation (SPM)</strong>:<ul>
+<li><strong><a href="fmri-bids-conversion.html"><abbr title="Brain Imaging Data Structure">BIDS</abbr> Conversion</a></strong>: Convert raw data into the Brain Imaging Data Structure (<abbr title="Brain Imaging Data Structure">BIDS</abbr>) format. This standardization makes subsequent preprocessing and analysis much easier.</li>
+<li><strong><a href="fmri-prepocessing-qa.html">Preprocessing (fMRIPrep)</a></strong>: Use minimal preprocessing to preserve fine-grained voxel-level patterns. fMRIPrep performs standardized alignment and normalization without over-smoothing or aggressive denoising, both of which can destroy subtle patterns critical for <abbr title="Multivariate pattern analysis">MVPA</abbr>.</li>
+<li><strong><a href="fmri-glm.html"><abbr title="General linear model">GLM</abbr> Estimation (SPM)</a></strong>:<ul>
 <li><strong>Beta images</strong>: One per condition (category) and run.</li>
 <li><strong>SPM.mat</strong>: Contains the experiment design and regression coefficients.</li>
 </ul>
 </li>
-<li><strong>Defining Regions of Interest (ROIs)</strong>:<ul>
-<li>Use anatomical or functional Regions of Interest (ROI) masks to focus on specific brain regions.</li>
-<li>Linear classifiers struggle with high-dimensional data — particularly when the number of features (voxels) are significantly higher than the number of observations (beta images), which is often the case with fMRI data. Therefore, restricting MVPA analyses to smaller ROIs is generally a good practice.</li>
+<li><strong><a href="fmri-rois.html">Defining Regions of Interest (ROIs)</a></strong>:<ul>
+<li>Use anatomical or functional Regions of Interest (<abbr title="Region of interest">ROI</abbr>) masks to focus on specific brain regions.</li>
+<li>Linear classifiers struggle with high-dimensional data — particularly when the number of features (voxels) are significantly higher than the number of observations (beta images), which is often the case with fMRI data. Therefore, restricting <abbr title="Multivariate pattern analysis">MVPA</abbr> analyses to smaller ROIs is generally a good practice.</li>
 </ul>
 </li>
 </ol>
 <hr>
 <h2 id="purpose-of-this-tutorial">Purpose of This Tutorial<a class="headerlink" href="#purpose-of-this-tutorial" title="Permanent link">¶</a></h2>
-<p>In this example, we will investigate the representational structure of <strong>simulated synthetic data</strong>. We will illustrate the (few) steps required to perform a multi-variate analysis on post GLM data (i.e., beta images produces by SPM).</p>
+<p>In this example, we will investigate the representational structure of <strong>simulated synthetic data</strong>. We will illustrate the (few) steps required to perform a multi-variate analysis on post <abbr title="General linear model">GLM</abbr> data (i.e., beta images produces by SPM).</p>
 <p>The goal is to investigate the <strong>representational geometry</strong> of two ROIs, V1 and IT, to determine what properties of the stimuli are represented in these areas.</p>
 <h3 id="what-we-will-do">What we will do<a class="headerlink" href="#what-we-will-do" title="Permanent link">¶</a></h3>
 <ol>
 <li>Generate synthetic fMRI-like data simulating responses in IT or V1.</li>
-<li>Perform <strong>MVPA (decoding)</strong> to see if the ROI can distinguish between multiple categories above chance.</li>
-<li>Conduct <strong>RSA</strong> to compare the observed representational geometry with theoretical model RDMs, revealing whether perceptual or categorical features dominate the neural patterns.</li>
+<li>Perform <strong><abbr title="Multivariate pattern analysis">MVPA</abbr> (decoding)</strong> to see if the <abbr title="Region of interest">ROI</abbr> can distinguish between multiple categories above chance.</li>
+<li>Conduct <strong><abbr title="Representational similarity analysis">RSA</abbr></strong> to compare the observed representational geometry with theoretical model RDMs, revealing whether perceptual or categorical features dominate the neural patterns.</li>
 </ol>
 <h3 id="data-structure-synthetic">Data Structure (Synthetic)<a class="headerlink" href="#data-structure-synthetic" title="Permanent link">¶</a></h3>
 <ul>
@@ -3637,19 +3816,17 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
 <li><strong>Categories</strong> (8 total): Human face, Human body, Animal face, Animal body, Natural round object, Natural spiky object, Artificial round object, Artificial spiky object</li>
 </ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/fmri_mvpa_categories_pretty.png" data-desc-position="bottom"><img alt="flowchart" src="../../../assets/fmri_mvpa_categories_pretty.png"></a></p>
-<hr>
 <h3 id="hypothesis">Hypothesis<a class="headerlink" href="#hypothesis" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>V1</strong>: Similarities are based on low-level perceptual features (e.g., round vs. spiky).</li>
 <li><strong>IT</strong>: Similarities are based on higher-level conceptual distinctions (e.g., human vs. animal, animate vs. inanimate, natural vs. artificial).</li>
 </ul>
 <hr>
-<h2 id="code">Code<a class="headerlink" href="#code" title="Permanent link">¶</a></h2>
-<h3 id="1-setup">1. Setup<a class="headerlink" href="#1-setup" title="Permanent link">¶</a></h3>
+<h2 id="1-setup">1. Setup<a class="headerlink" href="#1-setup" title="Permanent link">¶</a></h2>
 <p>We set up the MATLAB environment, ensuring reproducibility and proper paths.</p>
 <div class="language-matlab highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c">% Clear workspace, close figures, and reset command window</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">clear</span><span class="w"> </span><span class="nb">all</span><span class="p">;</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">close</span><span class="w"> </span><span class="s">all</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">close</span><span class="w"> </span><span class="nb">all</span><span class="p">;</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">clc</span><span class="p">;</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c">% Set random seed for reproducibility</span>
@@ -3661,16 +3838,26 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">outDir</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">fullfile</span><span class="p">(</span><span class="nb">pwd</span><span class="p">,</span><span class="w"> </span><span class="s">"results"</span><span class="p">);</span>
 </span></code></pre></div>
 <hr>
-<h3 id="2-optional-loading-real-data-from-spm">2. (Optional) Loading Real Data from SPM<a class="headerlink" href="#2-optional-loading-real-data-from-spm" title="Permanent link">¶</a></h3>
-<p>If we had real data, after preprocessing and GLM estimation, we could load it like this:</p>
+<h2 id="2-optional-loading-real-data-from-spm">2. (Optional) Loading Real Data from SPM<a class="headerlink" href="#2-optional-loading-real-data-from-spm" title="Permanent link">¶</a></h2>
+<p>If we had real data, after preprocessing and <abbr title="General linear model">GLM</abbr> estimation, we could load it like this:</p>
 <div class="language-matlab highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c">% Example (not run here):</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">spm_path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">'path_to_SPM.mat'</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">spm_path</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">'path_to_SPM.mat'</span><span class="p">;</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">mask_path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">'path_to_ROI_mask.nii'</span><span class="p">;</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">ds</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">cosmo_fmri_dataset</span><span class="p">(</span><span class="n">spm_path</span><span class="p">,</span><span class="w"> </span><span class="s">'mask'</span><span class="p">,</span><span class="w"> </span><span class="n">mask_path</span><span class="p">);</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c">% Loads one beta per condition and run. The run of each beta goes to ds.sa.chunks,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c">% the name of its regressor to ds.sa.labels.</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">ds</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">cosmo_fmri_dataset</span><span class="p">(</span><span class="n">spm_path</span><span class="p">,</span><span class="w"> </span><span class="s">'mask'</span><span class="p">,</span><span class="w"> </span><span class="n">mask_path</span><span class="p">);</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">ds</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">cosmo_remove_useless_data</span><span class="p">(</span><span class="n">ds</span><span class="p">);</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c">% Targets are not set for you: give every condition a number, taken from its name.</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c">% SPM names look like 'Sn(1) face*bf(1)'.</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">names</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">regexprep</span><span class="p">(</span><span class="n">ds</span><span class="p">.</span><span class="n">sa</span><span class="p">.</span><span class="n">labels</span><span class="p">,</span><span class="w"> </span><span class="s">'^Sn\(\d+\) |\*bf\(1\)$'</span><span class="p">,</span><span class="w"> </span><span class="s">''</span><span class="p">);</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="p">[</span><span class="o">~</span><span class="p">,</span><span class="w"> </span><span class="o">~</span><span class="p">,</span><span class="w"> </span><span class="n">ds</span><span class="p">.</span><span class="n">sa</span><span class="p">.</span><span class="n">targets</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">unique</span><span class="p">(</span><span class="n">names</span><span class="p">);</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">cosmo_check_dataset</span><span class="p">(</span><span class="n">ds</span><span class="p">);</span>
 </span></code></pre></div>
 <p>For this tutorial, we are skipping this step because we use synthetic data.</p>
 <hr>
-<h3 id="3-synthetic-data-generation">3. Synthetic Data Generation<a class="headerlink" href="#3-synthetic-data-generation" title="Permanent link">¶</a></h3>
+<h2 id="3-synthetic-data-generation">3. Synthetic Data Generation<a class="headerlink" href="#3-synthetic-data-generation" title="Permanent link">¶</a></h2>
 <p>We generate synthetic data that mimics patterns in IT or V1. You can switch <code>roiName</code> between <code>"V1"</code> and <code>"IT"</code>.</p>
 <div class="language-matlab highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c">% Parameters for synthetic data generation</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">numCategories</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
@@ -3690,7 +3877,7 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
 </span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="n">numRepetitions</span><span class="p">,</span><span class="w"> </span><span class="n">sigma</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">,</span><span class="w"> </span><span class="n">roiName</span><span class="p">,</span><span class="w"> </span><span class="nb">size</span><span class="p">);</span>
 </span></code></pre></div>
 <hr>
-<h3 id="4-inspecting-the-data">4. Inspecting the Data<a class="headerlink" href="#4-inspecting-the-data" title="Permanent link">¶</a></h3>
+<h2 id="4-inspecting-the-data">4. Inspecting the Data<a class="headerlink" href="#4-inspecting-the-data" title="Permanent link">¶</a></h2>
 <p>Before proceeding, inspect the generated dataset:</p>
 <ul>
 <li><strong>Target-to-Label Mapping</strong>: Understand which category corresponds to which integer label.</li>
@@ -3706,17 +3893,17 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/fmri_mvpa_IT_Activation_Heatmap.png" data-desc-position="bottom"><img alt="activation heatmap" src="../../../assets/fmri_mvpa_IT_Activation_Heatmap.png"></a></p>
 <hr>
-<h3 id="5-mvpa-classification-analysis">5. MVPA: Classification Analysis<a class="headerlink" href="#5-mvpa-classification-analysis" title="Permanent link">¶</a></h3>
+<h2 id="5-mvpa-classification-analysis">5. <abbr title="Multivariate pattern analysis">MVPA</abbr>: Classification Analysis<a class="headerlink" href="#5-mvpa-classification-analysis" title="Permanent link">¶</a></h2>
 <p>We use a simple Linear Discriminant Analysis (<strong>LDA</strong>) classifier with cross-validation to decode category information.</p>
-<p>The central idea is that <strong>if differences between categories are present, the classifier will be able to pick that signal up</strong>. When we use an MVPA classifier to brain data, we are testing whether the neural patterns (represented as voxel activity) for different categories contain distinct, systematic differences. If the brain region being analyzed encodes information about the categories in its activity patterns, the classifier will achieve accuracy above chance.</p>
+<p>The central idea is that <strong>if differences between categories are present, the classifier will be able to pick that signal up</strong>. When we use an <abbr title="Multivariate pattern analysis">MVPA</abbr> classifier to brain data, we are testing whether the neural patterns (represented as voxel activity) for different categories contain distinct, systematic differences. If the brain region being analysed encodes information about the categories in its activity patterns, the classifier will achieve accuracy above chance.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/fmri_mvpa_brain_patterns_svm.png" data-desc-position="bottom"><img alt="brain pattern svm" src="../../../assets/fmri_mvpa_brain_patterns_svm.png"></a></p>
 <p>In other words, the classifier looks at the activity from multiple voxels and tries to <strong>find consistent differences between patterns</strong> for different categories (e.g., cats vs. dogs). If those patterns are different enough, the classifier can "learn" to predict the category based on the brain activity by identifying separable representations in a high-dimensional space of neural activity.</p>
-<p>This works because the brain encodes information about what we see in these patterns—like a unique "signature" for each category. If the classifier succeeds, it shows that the brain region we're analyzing contains information relevant to distinguishing those categories.</p>
-<h4 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">¶</a></h4>
+<p>This works because the brain encodes information about what we see in these patterns—like a unique "signature" for each category. If the classifier succeeds, it shows that the brain region we're analysing contains information relevant to distinguishing those categories.</p>
+<h3 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">¶</a></h3>
 <ol>
 <li><strong>Partitioning</strong>: Divide the data into folds based on runs (e.g., leave-one-run-out).</li>
 <li><strong>Training &amp; Testing</strong>: Train on some runs, test on another run.</li>
-<li><strong>Evaluate Accuracy</strong>: Compare accuracy to chance (⅛ = 12.5%).</li>
+<li><strong>Evaluate Accuracy</strong>: Compare accuracy to chance (⅛ = 12.5%). Each class is one condition here, so ⅛ is the right chance level. When a class groups several conditions it is not: see <a href="fmri-mvpa-python.html#8-decode-the-properties">step 8 of the Python page</a>.</li>
 </ol>
 <div class="language-matlab highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c">% Define the classifier</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">classifier</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">@</span><span class="n">cosmo_classify_lda</span><span class="p">;</span>
@@ -3741,9 +3928,9 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
 <p>A confusion matrix helps identify which categories are easily distinguishable and which are often confounded.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/fmri_mvpa_IT_Confusion_Matrix.png" data-desc-position="bottom"><img alt="confusion matrix" src="../../../assets/fmri_mvpa_IT_Confusion_Matrix.png"></a></p>
 <hr>
-<h3 id="6-representational-dissimilarity-matrices-rdms">6. Representational Dissimilarity Matrices (RDMs)<a class="headerlink" href="#6-representational-dissimilarity-matrices-rdms" title="Permanent link">¶</a></h3>
+<h2 id="6-representational-dissimilarity-matrices-rdms">6. Representational Dissimilarity Matrices (RDMs)<a class="headerlink" href="#6-representational-dissimilarity-matrices-rdms" title="Permanent link">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/fmri_mvpa_correlation_matrix.png" data-desc-position="bottom"><img alt="correlation matrix" src="../../../assets/fmri_mvpa_correlation_matrix.png"></a></p>
-<p>RSA involves comparing the RDMs from brain data to RDM for our theoretical models. We do this by computing RDMs:</p>
+<p><abbr title="Representational similarity analysis">RSA</abbr> involves comparing the RDMs from brain data to RDM for our theoretical models. We do this by computing RDMs:</p>
 <ol>
 <li><strong>Mean Patterns</strong>: Average the data across runs for each category.</li>
 <li><strong>Compute Distances</strong>: Calculate pairwise distances (1-Correlation) between categories to form an RDM.</li>
@@ -3774,7 +3961,7 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">plot_rdm_full</span><span class="p">(</span><span class="n">rdms</span><span class="p">(</span><span class="mi">3</span><span class="p">).</span><span class="n">dsm</span><span class="p">,</span><span class="w"> </span><span class="n">labelNames</span><span class="p">,</span><span class="w"> </span><span class="n">rdms</span><span class="p">(</span><span class="mi">3</span><span class="p">).</span><span class="n">description</span><span class="p">);</span>
 </span></code></pre></div>
 <hr>
-<h3 id="7-rsa-regression">7. RSA Regression<a class="headerlink" href="#7-rsa-regression" title="Permanent link">¶</a></h3>
+<h2 id="7-rsa-regression">7. <abbr title="Representational similarity analysis">RSA</abbr> Regression<a class="headerlink" href="#7-rsa-regression" title="Permanent link">¶</a></h2>
 <p>We now fit a linear model that predicts the data RDM from these model RDMs.</p>
 <p>The regression coefficients indicate how strongly each model explains the observed data's representational geometry.</p>
 <div class="language-matlab highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c">% Set up RSA regression</span>
@@ -3797,7 +3984,9 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/fmri_mvpa_IT_RSA_regression.png" data-desc-position="bottom"><img alt="regression result" src="../../../assets/fmri_mvpa_IT_RSA_regression.png"></a></p>
 <h2 id="full-code-example-comparison-with-v1">Full code example: comparison with V1<a class="headerlink" href="#full-code-example-comparison-with-v1" title="Permanent link">¶</a></h2>
-<p>Now that we have the full picture, let's re-run our full code, but this time we only see the main results for <strong>the other synthetic ROI: V1</strong>.</p>
+<p>Now that we have the full picture, let's re-run our full code, but this time we only see the main results for <strong>the other synthetic <abbr title="Region of interest">ROI</abbr>: V1</strong>.</p>
+<details class="example">
+<summary>Full code example</summary>
 <div class="language-matlab highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-9-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-9-3"> 3</a></span>
@@ -3897,7 +4086,7 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
 <span class="normal"><a href="#__codelineno-9-97">97</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="c">%% Setup</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="c">% Clear workspace, close figures, and reset command window</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="nb">clear</span><span class="w"> </span><span class="nb">all</span><span class="p">;</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="n">close</span><span class="w"> </span><span class="s">all</span><span class="p">;</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="nb">close</span><span class="w"> </span><span class="nb">all</span><span class="p">;</span>
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5"></a><span class="nb">clc</span><span class="p">;</span>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6"></a>
 </span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7"></a><span class="c">% Set random seed for reproducibility</span>
@@ -3990,8 +4179,9 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
 </span><span id="__span-9-94"><a id="__codelineno-9-94" name="__codelineno-9-94"></a><span class="n">labels</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">dsMean</span><span class="p">.</span><span class="n">sa</span><span class="p">.</span><span class="n">labels</span><span class="p">;</span>
 </span><span id="__span-9-95"><a id="__codelineno-9-95" name="__codelineno-9-95"></a>
 </span><span id="__span-9-96"><a id="__codelineno-9-96" name="__codelineno-9-96"></a><span class="c">% Plot results: observed RDM, model RDMs, and regression coefficients</span>
-</span><span id="__span-9-97"><a id="__codelineno-9-97" name="__codelineno-9-97"></a><span class="n">plot_rdms_and_coefficients</span><span class="p">(</span><span class="n">dataRdm</span><span class="p">,</span><span class="w"> </span><span class="n">rdms</span><span class="p">,</span><span class="w"> </span><span class="n">labels</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">samples</span><span class="p">,</span><span class="w"> </span><span class="n">roiName</span><span class="p">,</span><span class="w"> </span><span class="n">o</span>
+</span><span id="__span-9-97"><a id="__codelineno-9-97" name="__codelineno-9-97"></a><span class="n">plot_rdms_and_coefficients</span><span class="p">(</span><span class="n">dataRdm</span><span class="p">,</span><span class="w"> </span><span class="n">rdms</span><span class="p">,</span><span class="w"> </span><span class="n">labels</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">samples</span><span class="p">,</span><span class="w"> </span><span class="n">roiName</span><span class="p">,</span><span class="w"> </span><span class="n">outDir</span><span class="p">);</span>
 </span></code></pre></div></td></tr></tbody></table></div>
+</details>
 <p>And the results:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/fmri_mvpa_V1_Activation_Heatmap.png" data-desc-position="bottom"><img alt="V1 activations" src="../../../assets/fmri_mvpa_V1_Activation_Heatmap.png"></a>
 <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/fmri_mvpa_V1_Confusion_Matrix.png" data-desc-position="bottom"><img alt="V1 confusion matrix" src="../../../assets/fmri_mvpa_V1_Confusion_Matrix.png"></a>
@@ -4001,9 +4191,9 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
 <h2 id="conclusion">Conclusion<a class="headerlink" href="#conclusion" title="Permanent link">¶</a></h2>
 <p><strong>What we learned</strong>:</p>
 <ul>
-<li>How to <strong>structure and preprocess fMRI data</strong> (BIDS, fMRIPrep, SPM) for MVPA and RSA.</li>
-<li>How to decode category information using <strong>MVPA</strong>.</li>
-<li>How to <strong>apply RSA</strong> to compare observed brain patterns to theoretical representational models.</li>
+<li>How to <strong>structure and preprocess fMRI data</strong> (<abbr title="Brain Imaging Data Structure">BIDS</abbr>, fMRIPrep, SPM) for <abbr title="Multivariate pattern analysis">MVPA</abbr> and <abbr title="Representational similarity analysis">RSA</abbr>.</li>
+<li>How to decode category information using <strong><abbr title="Multivariate pattern analysis">MVPA</abbr></strong>.</li>
+<li>How to <strong>apply <abbr title="Representational similarity analysis">RSA</abbr></strong> to compare observed brain patterns to theoretical representational models.</li>
 </ul>
 
 
@@ -4030,7 +4220,7 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
     
-      <time class="md-source-file__time" datetime="2026-10-08T07:59:24+02:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 8, 2026 07:59:24 CEST">October 8, 2026</span></time>
+      <time class="md-source-file__time" datetime="2026-12-29T15:20:44+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 15:20:44 CET">December 29, 2026</span></time>
     
   </span>
 
@@ -4169,13 +4359,13 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
         
         
           
-          <a href="fmri-andrea-workflow.html" class="md-footer__link md-footer__link--next" aria-label="Next: fMRI workflow example">
+          <a href="fmri-nimare.html" class="md-footer__link md-footer__link--next" aria-label="Next: Meta-analysis with NiMARE">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                fMRI workflow example
+                Meta-analysis with NiMARE
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -4287,19 +4477,21 @@ learn how to go from raw data to advanced analyses that reveal the <a href="http
           </form>
         </aside>
       </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "content.code.select", "content.action.edit", "navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "search.share", "navigation.indexes", "navigation.footer"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "content.tooltips", "content.code.select", "content.action.edit", "navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.highlight", "search.suggest", "search.share", "navigation.indexes", "navigation.footer"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
       
         <script src="../../../javascripts/details.js"></script>
+      
+        <script src="../../../javascripts/checklist.js"></script>
       
         <script src="../../../javascripts/yes-no-table.js"></script>
       
