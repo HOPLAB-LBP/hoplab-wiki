@@ -3547,7 +3547,7 @@
 <li><strong>Skip this page</strong> if you already know SPM: <a href="fmri-glm-script.html"><abbr title="General linear model">GLM</abbr> in SPM - scripting</a> runs the same steps from a script.</li>
 </ul>
 </div>
-<p>Your goal now is to model the BOLD activity with a General Linear Model (<abbr title="General linear model">GLM</abbr>), in order to obtain the beta values on which to apply further analyses.</p>
+<p>Your goal now is to model the <abbr title="Blood-oxygen-level-dependent">BOLD</abbr> activity with a General Linear Model (<abbr title="General linear model">GLM</abbr>), in order to obtain the beta values on which to apply further analyses.</p>
 <p>You should start here if you are not yet familiar with SPM and what it does. Before scripting your analysis pipeline, take your time to understand the different steps taken by SPM and what they do. Once you're confident with it, move ahead and write your analysis in code (see <a href="fmri-glm-script.html"><abbr title="General linear model">GLM</abbr> in SPM - scripting</a>).</p>
 <p>In this section, we will use the <a href="https://www.fil.ion.ucl.ac.uk/spm/">Statistical Parametric Mapping</a> (SPM) package to construct the <abbr title="General linear model">GLM</abbr>. Here’s an overview of the steps:</p>
 <ol>
@@ -3565,7 +3565,7 @@
 <li><strong>smoothing</strong> (mostly for localizer runs).</li>
 </ol>
 <p>The suggested way of proceeding is to create a <a href="#before-glm-after-preprocessing"><code>temp/temp_spm</code> folder</a> in your project folder where to store a <code>gunzipped</code> output folder and a <code>smoothed</code> output folder.</p>
-<h3 id="decompressing-nifti-files">Decompressing NIfTI Files<a class="headerlink" href="#decompressing-nifti-files" title="Permanent link">¶</a></h3>
+<h3 id="decompressing-nifti-files">Decompressing <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> Files<a class="headerlink" href="#decompressing-nifti-files" title="Permanent link">¶</a></h3>
 <p>SPM cannot process <code>.nii.gz</code> files directly, so we first need to decompress them:</p>
 <div class="steps-list">
 <ol>
@@ -3611,7 +3611,7 @@
 </div>
 <hr>
 <h2 id="step-2-design-matrix-setup">Step 2: Design Matrix Setup<a class="headerlink" href="#step-2-design-matrix-setup" title="Permanent link">¶</a></h2>
-<p>To run a <abbr title="General linear model">GLM</abbr>, you need to create a design matrix that links the timing of experimental conditions to the observed BOLD response. The design matrix is specified in SPM’s <code>Specify 1st level</code> interface. While this can be done manually for simpler designs, for complex designs with many conditions, it’s more efficient to use externally generated <strong>onset time</strong> and <strong>confounds</strong> files.</p>
+<p>To run a <abbr title="General linear model">GLM</abbr>, you need to create a design matrix that links the timing of experimental conditions to the observed <abbr title="Blood-oxygen-level-dependent">BOLD</abbr> response. The design matrix is specified in SPM’s <code>Specify 1st level</code> interface. While this can be done manually for simpler designs, for complex designs with many conditions, it’s more efficient to use externally generated <strong>onset time</strong> and <strong>confounds</strong> files.</p>
 <div class="admonition note">
 <p class="admonition-title"><abbr title="Brain Imaging Data Structure">BIDS</abbr>-Compliant Naming</p>
 <p>Ensure the files are saved with names that include:</p>
@@ -4231,7 +4231,7 @@ This weights <code>Faces</code> positively and <code>Objects</code> negatively, 
 </tr>
 </tbody>
 </table>
-<p>fMRIPrep can output BOLD data projected onto fsaverage or individual surfaces (in GIFTI <code>.gii</code> format), which can then be used for surface-based group analysis. For cross-space transformations (e.g., MNI volume to fsaverage surface), see <a href="https://netneurolab.github.io/neuromaps/">neuromaps</a>.</p>
+<p>fMRIPrep can output <abbr title="Blood-oxygen-level-dependent">BOLD</abbr> data projected onto fsaverage or individual surfaces (in GIFTI <code>.gii</code> format), which can then be used for surface-based group analysis. For cross-space transformations (e.g., MNI volume to fsaverage surface), see <a href="https://netneurolab.github.io/neuromaps/">neuromaps</a>.</p>
 <p>For more details:</p>
 <ul>
 <li><a href="https://nilearn.github.io/stable/auto_examples/index.html#plotting">nilearn plotting gallery</a></li>

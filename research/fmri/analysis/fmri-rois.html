@@ -3521,7 +3521,7 @@
 <p class="admonition-title">On this page</p>
 <ul>
 <li><strong>You need:</strong> MATLAB with SPM and the MarsBaR toolbox. For functional ROIs you also need a first-level <abbr title="General linear model">GLM</abbr> with a contrast for the region.</li>
-<li><strong>You get:</strong> <abbr title="Region of interest">ROI</abbr> masks as NIfTI files, made in one of three ways: spheres around MNI coordinates, parcels of an atlas, or a mask intersected with each participant's activation.</li>
+<li><strong>You get:</strong> <abbr title="Region of interest">ROI</abbr> masks as <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> files, made in one of three ways: spheres around MNI coordinates, parcels of an atlas, or a mask intersected with each participant's activation.</li>
 <li><strong>Next:</strong> the masks are the input of the multivariate analyses, in <a href="fmri-mvpa-python.html">Python</a> or <a href="fmri-mvpa.html">MATLAB</a>.</li>
 </ul>
 </div>
@@ -3564,7 +3564,7 @@
 </details>
 <details class="steps" open="open">
 <summary>Save the <abbr title="Region of interest">ROI</abbr></summary>
-<p>MarsBaR saves ROIs in its own <code>.mat</code> format. To convert to NIfTI for use in other tools:</p>
+<p>MarsBaR saves ROIs in its own <code>.mat</code> format. To convert to <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> for use in other tools:</p>
 <ul>
 <li>Go to <strong><abbr title="Region of interest">ROI</abbr> definition &gt; Export</strong> (or <strong><abbr title="Region of interest">ROI</abbr> definition &gt; Save as image</strong>).</li>
 <li>Select the <abbr title="Region of interest">ROI</abbr> <code>.mat</code> file and choose an output <code>.nii</code> filename.</li>
@@ -3576,7 +3576,7 @@
 <p>You can create multiple ROIs in sequence by repeating steps 2–7. For bilateral ROIs, create one <abbr title="Region of interest">ROI</abbr> per hemisphere using mirrored X coordinates (e.g., <code>[-42 -54 -18]</code> and <code>[42 -54 -18]</code>).</p>
 </div>
 <h3 id="example-creating-spherical-rois-with-a-script">Example: Creating Spherical ROIs with a Script<a class="headerlink" href="#example-creating-spherical-rois-with-a-script" title="Permanent link">¶</a></h3>
-<p>Below is an example MATLAB script designed to create bilateral ROIs. This script leverages <strong>MarsBaR</strong> and <strong>SPM</strong> to generate spherical ROIs around given MNI coordinates. The ROIs are saved as NIfTI files, which can be further used in analyses such as <strong>multivariate decoding</strong>.</p>
+<p>Below is an example MATLAB script designed to create bilateral ROIs. This script leverages <strong>MarsBaR</strong> and <strong>SPM</strong> to generate spherical ROIs around given MNI coordinates. The ROIs are saved as <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> files, which can be further used in analyses such as <strong>multivariate decoding</strong>.</p>
 <details class="example">
 <summary>Script for Creating Spherical ROIs in MATLAB</summary>
 <div class="language-matlab highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">makeROISpheres.m</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">  1</a></span>
@@ -3923,7 +3923,6 @@
 <li>Maps each label from <code>fsaverage</code> to the subject's native surface using FreeSurfer's <code>mri_label2vol</code> or similar tools.</li>
 <li>Transforms the resulting ROIs into the volumetric spaces used by your analysis (e.g., T1w, MNI).</li>
 </ol>
-<p>See the top of the script file for usage notes. An example implementation can be found in the <a href="https://github.com/costantinoai/chess-expertise-2025">chess-expertise-2025 repository</a>.</p>
 </details>
 <hr>
 <h2 id="atlas-resources-and-functional-databases">Atlas Resources and Functional Databases<a class="headerlink" href="#atlas-resources-and-functional-databases" title="Permanent link">¶</a></h2>
@@ -4045,7 +4044,7 @@
 <details class="steps" open="open">
 <summary>Create an Initial <abbr title="Region of interest">ROI</abbr> Mask</summary>
 <ul>
-<li>First, we create a NIfTI file with values of 1 in the FFA region and 0 elsewhere. This mask can be created either anatomically (using an atlas) or by defining a spherical mask centred on FFA coordinates.</li>
+<li>First, we create a <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> file with values of 1 in the FFA region and 0 elsewhere. This mask can be created either anatomically (using an atlas) or by defining a spherical mask centred on FFA coordinates.</li>
 </ul>
 </details>
 <details class="steps" open="open">
@@ -4091,7 +4090,7 @@
 <li><strong>Thresholding</strong>: Applies a statistical threshold to the contrast map, identifying only voxels with significant activation.</li>
 <li><strong>Intersection</strong>: Intersects these significant voxels with the <abbr title="Region of interest">ROI</abbr> mask to focus on relevant areas within the predefined region.</li>
 <li><strong>Voxel Count Check</strong>: Ensures the resulting <abbr title="Region of interest">ROI</abbr> contains a minimum number of significant voxels (default: 25). If the voxel count is too low, the significance threshold is incrementally relaxed until the minimum count is met.</li>
-<li><strong>Saving Results</strong>: Exports the final <abbr title="Region of interest">ROI</abbr> in both NIfTI (<code>.nii</code>) and MATLAB (<code>.mat</code>) formats, making it ready for further analysis.</li>
+<li><strong>Saving Results</strong>: Exports the final <abbr title="Region of interest">ROI</abbr> in both <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> (<code>.nii</code>) and MATLAB (<code>.mat</code>) formats, making it ready for further analysis.</li>
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Finding Contrast Names in SPM</p>
@@ -5299,7 +5298,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
     
-      <time class="md-source-file__time" datetime="2026-12-29T15:20:44+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 15:20:44 CET">December 29, 2026</span></time>
+      <time class="md-source-file__time" datetime="2026-12-29T16:08:05+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 16:08:05 CET">December 29, 2026</span></time>
     
   </span>
 

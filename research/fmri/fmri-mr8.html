@@ -3474,35 +3474,35 @@
 </div>
 <hr>
 <h2 id="working-with-mr8-data">Working with MR8 data<a class="headerlink" href="#working-with-mr8-data" title="Permanent link">¶</a></h2>
-<p>MR8 was a Philips scanner. Its DICOMs lack some fields that <abbr title="Brain Imaging Data Structure">BIDS</abbr> tools expect, and data were exported by hand at the console (DICOM, NIfTI or PAR/REC). The notes below explain how we handled this.</p>
+<p>MR8 was a Philips scanner. Its DICOMs lack some fields that <abbr title="Brain Imaging Data Structure">BIDS</abbr> tools expect, and data were exported by hand at the console (<abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr>, <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> or PAR/REC). The notes below explain how we handled this.</p>
 <h3 id="how-to-get-images-from-the-scanner">How to Get Images from the Scanner<a class="headerlink" href="#how-to-get-images-from-the-scanner" title="Permanent link">¶</a></h3>
-<p>For optimal <abbr title="Brain Imaging Data Structure">BIDS</abbr> conversion of fMRI data, it is recommended to initially collect <strong>DICOM files</strong> (not NIfTI or PAR/REC) at the scanner. Although this adds an extra conversion step, it ensures accurate conversion into <abbr title="Brain Imaging Data Structure">BIDS</abbr> format. MR8 is gone, so these steps can no longer be followed; they explain why an MR8 dataset can hold DICOM files for one participant and NIfTI files for the others.</p>
+<p>For optimal <abbr title="Brain Imaging Data Structure">BIDS</abbr> conversion of fMRI data, it is recommended to initially collect <strong><abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files</strong> (not <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> or PAR/REC) at the scanner. Although this adds an extra conversion step, it ensures accurate conversion into <abbr title="Brain Imaging Data Structure">BIDS</abbr> format. MR8 is gone, so these steps can no longer be followed; they explain why an MR8 dataset can hold <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files for one participant and <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> files for the others.</p>
 <div class="steps-list">
 <ol>
 <li>
-<p><strong>Initial DICOM Collection</strong>:</p>
+<p><strong>Initial <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> Collection</strong>:</p>
 <ul>
-<li>Collect DICOM files for each modality (e.g., T1 and BOLD) for one subject.</li>
-<li>Convert these DICOM files to NIfTI format using <code>dcm2nii</code>, which will generate JSON sidecar files. Refer to the <a href="analysis/fmri-bids-conversion.html"><abbr title="Brain Imaging Data Structure">BIDS</abbr> conversion guide</a> for more details on the conversion process.</li>
+<li>Collect <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files for each modality (e.g., T1 and <abbr title="Blood-oxygen-level-dependent">BOLD</abbr>) for one subject.</li>
+<li>Convert these <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files to <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> format using <code>dcm2nii</code>, which will generate JSON sidecar files. Refer to the <a href="analysis/fmri-bids-conversion.html"><abbr title="Brain Imaging Data Structure">BIDS</abbr> conversion guide</a> for more details on the conversion process.</li>
 </ul>
 </li>
 <li>
 <p><strong>Template Creation</strong>:</p>
 <ul>
-<li>Rename the JSON files for T1 and BOLD images to <code>sub-xx_T1w.json</code> and <code>sub-xx_task-exp_run-x_bold.json</code>.</li>
+<li>Rename the JSON files for T1 and <abbr title="Blood-oxygen-level-dependent">BOLD</abbr> images to <code>sub-xx_T1w.json</code> and <code>sub-xx_task-exp_run-x_bold.json</code>.</li>
 <li>Move the JSON files into the <code>misc/</code> folder.</li>
 </ul>
 </li>
 <li>
 <p><strong>Subsequent Data Collection</strong>:</p>
 <ul>
-<li>After creating the template JSON files, collect future data directly in NIfTI format to save time. The <code>script01_nifti-to-BIDS.m</code> script will use the JSON templates to populate the <abbr title="Brain Imaging Data Structure">BIDS</abbr> folders, as long as the fMRI sequence remains unchanged. If the sequence changes, generate new templates from the DICOM files.</li>
+<li>After creating the template JSON files, collect future data directly in <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> format to save time. The <code>script01_nifti-to-BIDS.m</code> script will use the JSON templates to populate the <abbr title="Brain Imaging Data Structure">BIDS</abbr> folders, as long as the fMRI sequence remains unchanged. If the sequence changes, generate new templates from the <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files.</li>
 </ul>
 </li>
 </ol>
 </div>
-<h3 id="anonymise-and-convert-the-dicom-files">Anonymise and convert the DICOM files<a class="headerlink" href="#anonymise-and-convert-the-dicom-files" title="Permanent link">¶</a></h3>
-<p>If you have collected DICOM files from the scanner, you need to <strong>anonymise</strong> and <strong>convert</strong> them so that you can use them properly. There are several tools available that can help with this. One recommended option is <a href="https://github.com/xiangruili/dicm2nii"><code>dicm2nii</code></a>, a lightweight and flexible toolbox for handling DICOM-to-NIfTI conversion.</p>
+<h3 id="anonymise-and-convert-the-dicom-files">Anonymise and convert the <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files<a class="headerlink" href="#anonymise-and-convert-the-dicom-files" title="Permanent link">¶</a></h3>
+<p>If you have collected <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files from the scanner, you need to <strong>anonymise</strong> and <strong>convert</strong> them so that you can use them properly. There are several tools available that can help with this. One recommended option is <a href="https://github.com/xiangruili/dicm2nii"><code>dicm2nii</code></a>, a lightweight and flexible toolbox for handling <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr>-to-<abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> conversion.</p>
 <div class="admonition question">
 <p class="admonition-title">Why <code>dicm2nii</code> and not <code>dcm2niix</code>?</p>
 <p>Although <a href="https://github.com/rordenlab/dcm2niix"><code>dcm2niix</code></a> is widely used and robust, especially for modern enhanced DICOMs and vendor-specific edge cases (like Philips), <code>dicm2nii</code> is often suggested.</p>
@@ -3534,19 +3534,19 @@
 </div>
 </li>
 <li>
-<p>Anonymize your DICOM files</p>
+<p>Anonymize your <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files</p>
 <p>Use the <code>anonymize_dicm</code> function. This removes identifying fields and creates a safe copy for conversion:</p>
 <div class="language-matlab highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">anonymize_dicm</span><span class="p">(</span><span class="s">'sub-01/dicom'</span><span class="p">,</span><span class="w"> </span><span class="s">'sub-01/dicom_anon'</span><span class="p">,</span><span class="w"> </span><span class="s">'sub-01'</span><span class="p">)</span>
 </span></code></pre></div>
 <ul>
-<li>First argument = path to <strong>raw DICOM</strong> folder</li>
-<li>Second argument = path to output <strong>anonymized DICOM</strong> folder</li>
+<li>First argument = path to <strong>raw <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr></strong> folder</li>
+<li>Second argument = path to output <strong>anonymized <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr></strong> folder</li>
 <li>Third argument = subject ID string used in metadata fields (optional but recommended)</li>
 </ul>
 <p>This will create <code>dicom_anon</code> and log any changes made.</p>
 </li>
 <li>
-<p>Convert anonymized DICOMs to NIfTI</p>
+<p>Convert anonymized DICOMs to <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr></p>
 <p>Now convert the anonymized files:</p>
 <div class="language-matlab highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">dicm2nii</span><span class="p">(</span><span class="s">'sub-01/dicom_anon'</span><span class="p">,</span><span class="w"> </span><span class="s">'sub-01/nifti'</span><span class="p">,</span><span class="w"> </span><span class="s">'nii.gz'</span><span class="p">)</span>
 </span></code></pre></div>
@@ -3570,7 +3570,7 @@
 <li><strong>SliceTiming</strong>:</li>
 <li>This field is required by fMRIPrep during slice timing correction.</li>
 <li>
-<p>Populate it using the <a href="../../assets/code/get_philips_MB_slicetiming.py"><code>get_philips_MB_slicetiming.py</code> script</a>, assuming you have access to a DICOM file and know the multiband factor (default is 2, as used in our lab).</p>
+<p>Populate it using the <a href="../../assets/code/get_philips_MB_slicetiming.py"><code>get_philips_MB_slicetiming.py</code> script</a>, assuming you have access to a <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> file and know the multiband factor (default is 2, as used in our lab).</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>The script assumes an interleaved, foot-to-head acquisition and will not work for other acquisition types.</p>
@@ -3580,13 +3580,13 @@
 <p><strong>PhaseEncodingDirection</strong>:</p>
 </li>
 <li>This <abbr title="Brain Imaging Data Structure">BIDS</abbr> tag helps tools undistort images.</li>
-<li>Philips DICOM headers specify the phase encoding axis (e.g., A-P or L-R) but not the polarity (A → P or P → A).</li>
+<li>Philips <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> headers specify the phase encoding axis (e.g., A-P or L-R) but not the polarity (A → P or P → A).</li>
 <li>Check the scanner settings or consult with Ron to determine whether the polarity is A → P or P → A, and update the <code>?</code> in the JSON file with <code>j</code> (P → A) or <code>j-</code> (A → P).</li>
 <li>More info <a href="https://community.mrtrix.org/t/phase-encoding-direction-from-philips-achieva/3578/6">here</a> and <a href="https://neurostars.org/t/determining-phase-encoding-direction-and-total-read-out-time-from-philips-scans/25402/4">here</a></li>
 </ul>
-<p>For more details on Philips DICOM conversion, refer to the following resources:</p>
+<p>For more details on Philips <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> conversion, refer to the following resources:</p>
 <ul>
-<li><a href="https://github.com/rordenlab/dcm2niix/tree/master/Philips#missing-information">Philips DICOM Missing Information - dcm2niix</a></li>
+<li><a href="https://github.com/rordenlab/dcm2niix/tree/master/Philips#missing-information">Philips <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> Missing Information - dcm2niix</a></li>
 <li><a href="https://github.com/rordenlab/dcm2niix/tree/master/PARREC">PARREC Conversion - dcm2niix</a></li>
 </ul>
 <h3 id="where-to-find-additional-info-on-the-fmri-sequence">Where to Find Additional Info on the fMRI Sequence<a class="headerlink" href="#where-to-find-additional-info-on-the-fmri-sequence" title="Permanent link">¶</a></h3>

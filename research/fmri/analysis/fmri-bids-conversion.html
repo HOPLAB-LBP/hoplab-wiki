@@ -3652,7 +3652,7 @@
 <div class="admonition abstract">
 <p class="admonition-title">On this page</p>
 <ul>
-<li><strong>You need:</strong> the DICOM files of your participants, the output of your task (log files, <code>.mat</code> files, eye-tracking files) and the tools of <a href="fmri-setup-env.html">Set up your environment</a>.</li>
+<li><strong>You need:</strong> the <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files of your participants, the output of your task (log files, <code>.mat</code> files, eye-tracking files) and the tools of <a href="fmri-setup-env.html">Set up your environment</a>.</li>
 <li><strong>You get:</strong> a dataset in <abbr title="Brain Imaging Data Structure">BIDS</abbr> format that passes the <abbr title="Brain Imaging Data Structure">BIDS</abbr> validator, ready for <a href="fmri-prepocessing-qa.html">Pre-processing and quality assessment</a>.</li>
 <li><strong>Skip step 11</strong> if you did not record eye-tracking data.</li>
 </ul>
@@ -3700,7 +3700,7 @@
 </li>
 </ul>
 </div>
-<p>Create the relevant sub-folders within the <code>sourcedata</code> folder: for each participant you collected data from, create a <code>sub-xx</code> folder (e.g. <code>sub-01</code>). Within the folder of each participant, create a <code>bh</code> (behaviour), <code>et</code> (i.e. eye-tracking data), <code>dicom</code> (i.e. dicom files collected from the scanner), <code>dicom_anon</code> (i.e. anonymized dicom files collected from the scanner), and <code>nifti</code> (i.e. nifti, the format of the files after the DICOM conversion).</p>
+<p>Create the relevant sub-folders within the <code>sourcedata</code> folder: for each participant you collected data from, create a <code>sub-xx</code> folder (e.g. <code>sub-01</code>). Within the folder of each participant, create a <code>bh</code> (behaviour), <code>et</code> (i.e. eye-tracking data), <code>dicom</code> (i.e. dicom files collected from the scanner), <code>dicom_anon</code> (i.e. anonymized dicom files collected from the scanner), and <code>nifti</code> (i.e. nifti, the format of the files after the <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> conversion).</p>
 <p>To create these folders, open your terminal (or PowerShell if you are on Windows) and type:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>/path/to/myproject/sourcedata
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>mkdir<span class="w"> </span>sub-01
@@ -3726,7 +3726,7 @@
 </ul>
 </li>
 <li><code>dicom</code><ul>
-<li><strong><code>...</code></strong> The DICOM files from the scanner</li>
+<li><strong><code>...</code></strong> The <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files from the scanner</li>
 </ul>
 </li>
 <li><code>dicom_anon</code></li>
@@ -3740,9 +3740,9 @@
 </li>
 </ul>
 </div>
-<p>Place the files you collected in this <code>sourcedata</code> structure: data collected from your experimental task goes into <code>bh</code> (e.g. <code>.mat</code> files and log files if you used the <a href="https://github.com/HOPLAB-LBP/fMRI-task-template">fMRI task template</a>), data collected from the scanner itself (DICOM) goes in <code>dicom</code>, eye-tracking data (generally, EDF or csv files) goes in <code>et</code>.</p>
+<p>Place the files you collected in this <code>sourcedata</code> structure: data collected from your experimental task goes into <code>bh</code> (e.g. <code>.mat</code> files and log files if you used the <a href="https://github.com/HOPLAB-LBP/fMRI-task-template">fMRI task template</a>), data collected from the scanner itself (<abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr>) goes in <code>dicom</code>, eye-tracking data (generally, EDF or csv files) goes in <code>et</code>.</p>
 <hr>
-<h2 id="4-convert-dicom-files">4. Convert DICOM files<a class="headerlink" href="#4-convert-dicom-files" title="Permanent link">¶</a></h2>
+<h2 id="4-convert-dicom-files">4. Convert <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files<a class="headerlink" href="#4-convert-dicom-files" title="Permanent link">¶</a></h2>
 <div class="file-tree">
 <ul>
 <li><code>myproject</code><ul>
@@ -3766,10 +3766,10 @@
 </li>
 </ul>
 </div>
-<p>The DICOM files have to be converted to NIfTI before you can use them. For MR11 data we use <a href="fmri-setup-env.html#dcm2niix"><code>dcm2niix</code></a>:</p>
+<p>The <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files have to be converted to <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> before you can use them. For MR11 data we use <a href="fmri-setup-env.html#dcm2niix"><code>dcm2niix</code></a>:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>dcm2niix<span class="w"> </span>-z<span class="w"> </span>n<span class="w"> </span>-b<span class="w"> </span>y<span class="w"> </span>-ba<span class="w"> </span>y<span class="w"> </span>-f<span class="w"> </span>%s_%d<span class="w"> </span>-o<span class="w"> </span>/path/to/sourcedata/sub-01/nifti<span class="w"> </span>/path/to/sourcedata/sub-01/dicom_anon
 </span></code></pre></div>
-<p>The last argument is the folder with the DICOM files. Here it is <code>dicom_anon</code>, the folder for DICOM files without personal details. At MR11 you type pseudonymised subject and session IDs at the console, so check what you downloaded as described in <a href="../fmri-procedure.html#getting-your-data-xnat">Getting your data</a> before you convert it.</p>
+<p>The last argument is the folder with the <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files. Here it is <code>dicom_anon</code>, the folder for <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files without personal details. At MR11 you type pseudonymised subject and session IDs at the console, so check what you downloaded as described in <a href="../fmri-procedure.html#getting-your-data-xnat">Getting your data</a> before you convert it.</p>
 <p>This will:</p>
 <ul>
 <li>Write one uncompressed <code>.nii</code> file for each series, which SPM needs</li>
@@ -3853,7 +3853,7 @@
 <div class="steps-list">
 <ol>
 <li>Navigate to your <code>sourcedata/sub-xx/nifti/</code> folder.</li>
-<li>Identify the functional and structural NIfTI files.</li>
+<li>Identify the functional and structural <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> files.</li>
 <li>Rename the files following <abbr title="Brain Imaging Data Structure">BIDS</abbr> conventions:<ul>
 <li>Functional: <code>sub-&lt;label&gt;_task-&lt;label&gt;_run-&lt;label&gt;_bold.nii</code></li>
 <li>Structural: <code>sub-&lt;label&gt;_T1w.nii</code></li>
@@ -3910,12 +3910,12 @@
 </ul>
 </div>
 <p>Create <code>.json</code> sidecar files for each functional run <code>.nii</code> file, using the output from the dicom conversion step.</p>
-<p>Each <code>nii</code> file <strong>must</strong> have a sidecar JSON file. Make sure you <a href="fmri-bids-conversion.html#4-convert-dicom-files">converted your DICOM files</a> and go through the following steps:</p>
+<p>Each <code>nii</code> file <strong>must</strong> have a sidecar JSON file. Make sure you <a href="fmri-bids-conversion.html#4-convert-dicom-files">converted your <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> files</a> and go through the following steps:</p>
 <div class="steps-list">
 <ol>
 <li>Locate the JSON sidecar files in <code>sourcedata/sub-xx/nifti/</code>.</li>
 <li>Open each JSON file and Check that the <code>PhaseEncodingDirection</code> and <code>SliceTiming</code> fields are filled in (They are completed automatically for MR11 data converted with dcm2niix, see the box below, but they were missing in older Philips (MR8) data; see <a href="../fmri-mr8.html#missing-fields-in-json-files">Missing fields in JSON files</a>).</li>
-<li>Copy-paste the updated JSON files to accompany each NIfTI file in the <code>BIDS/sub-xx/func</code> folder: each run should have its accompanying <code>sub-xx_task-{taskname}_run-{runnumber}_bold.json</code> sidecar file.</li>
+<li>Copy-paste the updated JSON files to accompany each <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> file in the <code>BIDS/sub-xx/func</code> folder: each run should have its accompanying <code>sub-xx_task-{taskname}_run-{runnumber}_bold.json</code> sidecar file.</li>
 </ol>
 </div>
 <div class="admonition info">

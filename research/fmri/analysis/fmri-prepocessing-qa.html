@@ -3599,7 +3599,7 @@
 <p><strong>Part 1: make the clean T1.</strong> You need MATLAB, <a href="https://www.fil.ion.ucl.ac.uk/spm/software/spm12/">SPM12</a> and the <a href="https://github.com/benoitberanger/mp2rage">mp2rage toolbox</a> for SPM. The toolbox uses the INV2 image as a mask for the background and has no parameter to tune.</p>
 <ol>
 <li><strong>Install the toolbox</strong> (once). Download it from GitHub and put the folder in the <code>toolbox</code> folder of SPM, so that you have <code>spm12/toolbox/mp2rage</code>.</li>
-<li><strong>Convert the MP2RAGE series to NIfTI</strong>, as for your other scans (see <a href="fmri-bids-conversion.html"><abbr title="Brain Imaging Data Structure">BIDS</abbr> conversion</a>). You need two of them: the UNI image and the INV2 image, uncompressed (<code>.nii</code>), because SPM does not read <code>.nii.gz</code>. Their <abbr title="Brain Imaging Data Structure">BIDS</abbr> names are <code>sub-01_UNIT1.nii</code> and <code>sub-01_inv-2_MP2RAGE.nii</code>.</li>
+<li><strong>Convert the MP2RAGE series to <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr></strong>, as for your other scans (see <a href="fmri-bids-conversion.html"><abbr title="Brain Imaging Data Structure">BIDS</abbr> conversion</a>). You need two of them: the UNI image and the INV2 image, uncompressed (<code>.nii</code>), because SPM does not read <code>.nii.gz</code>. Their <abbr title="Brain Imaging Data Structure">BIDS</abbr> names are <code>sub-01_UNIT1.nii</code> and <code>sub-01_inv-2_MP2RAGE.nii</code>.</li>
 <li>
 <p><strong>Remove the background</strong> in MATLAB:</p>
 <div class="language-matlab highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c">% Remove the background noise of an MP2RAGE UNI image (SPM12 + mp2rage toolbox).</span>
@@ -3691,7 +3691,7 @@
 <p>If you plan to run analysis on <strong>surface data</strong>, consider using <strong>CIFTI output images</strong> from fMRIPrep. While this approach hasn’t been directly tested here, CIFTI outputs can provide several advantages:</p>
 <ul>
 <li><strong>Surface analysis in SPM</strong> (see <a href="https://neurostars.org/t/analyzing-func-gii-files-with-spm12/852/2">this</a> conversation on Neurostars).</li>
-<li><strong>CIFTI images</strong> include cortical BOLD time series projected onto the surface using templates like the <strong>Glasser2016 parcellation</strong> (which is also used for <abbr title="Multivariate pattern analysis">MVPA</abbr>).</li>
+<li><strong>CIFTI images</strong> include cortical <abbr title="Blood-oxygen-level-dependent">BOLD</abbr> time series projected onto the surface using templates like the <strong>Glasser2016 parcellation</strong> (which is also used for <abbr title="Multivariate pattern analysis">MVPA</abbr>).</li>
 <li>This method allows for direct analysis of surface data in formats like <code>.gii</code>, which can be compatible with <strong>SPM</strong> for further analysis.</li>
 <li>Using CIFTI outputs could simplify the process of obtaining <strong>surface-based parcellations</strong> and make the data more directly usable in subject space, potentially eliminating the need for complex and time-consuming transformations.</li>
 <li>It may also provide a <strong>more accurate representation of cortical activity</strong> by avoiding interpolation errors that can occur when mapping from volume to surface space.</li>
@@ -3730,7 +3730,7 @@
 <p>After running fMRIPrep, the output will be in the <code>derivatives/fmriprep</code> folder. This includes:</p>
 <ul>
 <li><strong>Preprocessed anatomical images</strong> (<code>T1w</code>, <code>T2w</code>).</li>
-<li><strong>Preprocessed functional images</strong> (BOLD series).</li>
+<li><strong>Preprocessed functional images</strong> (<abbr title="Blood-oxygen-level-dependent">BOLD</abbr> series).</li>
 <li><strong>Confounds</strong>: <code>.tsv</code> files containing motion parameters and other potential noise regressors.</li>
 <li><strong>Reports</strong>: <code>sub-xx.html</code> files with a summary of the preprocessing.</li>
 </ul>
@@ -3929,13 +3929,13 @@
 <li><strong>White Matter and CSF (Magenta)</strong>: Masks used to extract noise components.</li>
 <li><strong>High-Variance Voxels (Blue)</strong>: Used for <strong>Functional Component Correction (fCompCor)</strong>.</li>
 </ul>
-<h3 id="6-bold-summary-and-carpet-plot">6. BOLD Summary and Carpet plot<a class="headerlink" href="#6-bold-summary-and-carpet-plot" title="Permanent link">¶</a></h3>
+<h3 id="6-bold-summary-and-carpet-plot">6. <abbr title="Blood-oxygen-level-dependent">BOLD</abbr> Summary and Carpet plot<a class="headerlink" href="#6-bold-summary-and-carpet-plot" title="Permanent link">¶</a></h3>
 <p>The report includes <strong>time series plots</strong> for various confounds:</p>
 <ul>
 <li><strong>Global Signal (GS)</strong>: Measures signal fluctuations across the entire brain.</li>
 <li><strong>CSF Signal (GSCSF)</strong> and <strong>White Matter Signal</strong>: Represent fluctuations in specific tissue types.</li>
 <li><strong>Motion Metrics (DVARS, Framewise Displacement)</strong>:</li>
-<li><strong>DVARS</strong>: Shows changes in BOLD signal intensity from one time point to the next.</li>
+<li><strong>DVARS</strong>: Shows changes in <abbr title="Blood-oxygen-level-dependent">BOLD</abbr> signal intensity from one time point to the next.</li>
 <li><strong>Framewise Displacement (<abbr title="Framewise displacement">FD</abbr>)</strong>: Tracks the amount of head movement between frames.</li>
 <li><strong>Use DVARS and <abbr title="Framewise displacement">FD</abbr></strong> to identify frames with high motion that could affect data quality.</li>
 </ul>
@@ -3943,7 +3943,7 @@
 <p class="admonition-title">Tip</p>
 <p>High motion values often correlate with changes in global signal. Consider including these regressors in your <abbr title="General linear model">GLM</abbr> to account for motion-related noise.</p>
 </div>
-<p>The <strong>carpet plot</strong> displays time series of BOLD signals across different brain regions:</p>
+<p>The <strong>carpet plot</strong> displays time series of <abbr title="Blood-oxygen-level-dependent">BOLD</abbr> signals across different brain regions:</p>
 <ul>
 <li><strong>Cortex</strong> (blue), <strong>Subcortex</strong> (orange), <strong>Gray Matter</strong> (green), and <strong>White Matter/CSF</strong> (red).</li>
 <li>Look for <strong>sudden changes across a column</strong>, which may indicate motion artifacts affecting the entire brain at a particular time point.</li>
@@ -3970,7 +3970,7 @@
 <p>In the lab we exclude whole runs for motion, and we set the limit in voxels. Past studies discarded a run when the head moved from one volume to the next by more than half a voxel (<a href="https://doi.org/10.1016/j.neuroimage.2017.12.013">Martens et al., 2018</a>: 1.25 mm) or by more than one voxel (<a href="https://doi.org/10.1016/j.neuroimage.2018.06.012">Bulthé et al., 2019</a>; <a href="https://doi.org/10.1162/jocn_a_01778">Duyck et al., 2021</a>). With the one-voxel limit, Bulthé et al. lost no run and Duyck et al. lost one. The chess study excluded no run for motion (<a href="https://doi.org/10.1038/s41467-026-74566-z">Costantino et al., 2026</a>).</p>
 <p>The motion that is left is handled in the first-level <abbr title="General linear model">GLM</abbr>. We add the six head-motion parameters, the <abbr title="Framewise displacement">FD</abbr> column and the global signal as regressors, as in Costantino et al. (2026). This is the <code>{'HMP-6', 'FD', 'GS-1'}</code> set of <a href="fmri-glm.html#creating-confounds-files"><code>fMRIprepConfounds2SPM</code></a>.</p>
 <p>Where you set the limit is a trade-off: a stricter criterion gives cleaner data and removes more of it. Anything between half a voxel and one and a half voxels can be defended, and above one voxel you need strong reasons. Choose the strictest criterion that still keeps enough data. Losing about 20% of the data can be acceptable; if you lose 50%, the criterion is too strict. Participants who move more, such as older adults and patients, may need a more lenient one.</p>
-<p>The fMRIPrep report gives you the numbers to apply this, run by run, without extra code. In the BOLD summary of each run, the <strong><abbr title="Framewise displacement">FD</abbr></strong> trace above the carpet plot is labelled with its maximum and its mean over the run, in mm (for example, <code>max: 0.958 • mean: 0.136</code>). <abbr title="Framewise displacement">FD</abbr> is the movement of the head from one volume to the next (<a href="https://doi.org/10.1016/j.neuroimage.2011.10.018">Power et al., 2012</a>), so the maximum <abbr title="Framewise displacement">FD</abbr> is the value to compare with a limit like the ones above.</p>
+<p>The fMRIPrep report gives you the numbers to apply this, run by run, without extra code. In the <abbr title="Blood-oxygen-level-dependent">BOLD</abbr> summary of each run, the <strong><abbr title="Framewise displacement">FD</abbr></strong> trace above the carpet plot is labelled with its maximum and its mean over the run, in mm (for example, <code>max: 0.958 • mean: 0.136</code>). <abbr title="Framewise displacement">FD</abbr> is the movement of the head from one volume to the next (<a href="https://doi.org/10.1016/j.neuroimage.2011.10.018">Power et al., 2012</a>), so the maximum <abbr title="Framewise displacement">FD</abbr> is the value to compare with a limit like the ones above.</p>
 <div class="steps-list">
 <ol>
 <li><strong>Look at every run first.</strong> Write down the mean and the maximum <abbr title="Framewise displacement">FD</abbr> of each run of each participant, to see how motion is distributed in your sample and how many runs each possible limit would remove.</li>
@@ -4113,7 +4113,7 @@
 <h3 id="per-run-sidecar-json">Per-run sidecar JSON<a class="headerlink" href="#per-run-sidecar-json" title="Permanent link">¶</a></h3>
 <p>The JSON sidecar for each run contains:</p>
 <ul>
-<li><strong><code>SamplingFrequency</code></strong>: Sampling rate in Hz (inherited from the BOLD repetition time)</li>
+<li><strong><code>SamplingFrequency</code></strong>: Sampling rate in Hz (inherited from the <abbr title="Blood-oxygen-level-dependent">BOLD</abbr> repetition time)</li>
 <li><strong><code>NbDisplacementOutliers</code></strong>, <strong><code>NbXOutliers</code></strong>, <strong><code>NbYOutliers</code></strong>: Number of outlier timepoints detected for each metric</li>
 <li><strong><code>XVar</code></strong>, <strong><code>YVar</code></strong>: Variance of x and y gaze position across the run</li>
 </ul>

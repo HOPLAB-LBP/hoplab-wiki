@@ -3741,7 +3741,7 @@
 <hr>
 <h2 id="what-you-need-before-you-start">What you need before you start<a class="headerlink" href="#what-you-need-before-you-start" title="Permanent link">¶</a></h2>
 <p><strong>A first-level <abbr title="General linear model">GLM</abbr> made for multivariate analysis</strong>, fitted with SPM12, one folder per participant. This tutorial needs one beta per condition in every run, so that patterns from independent runs can be compared: give each condition its own regressor in each run (in SPM's batch, one <code>cond</code> per condition in every session). Fit the <abbr title="General linear model">GLM</abbr> on <strong>unsmoothed</strong> data, because smoothing blurs the fine-grained patterns these analyses read. The <a href="fmri-glm-script.html">scripting page</a> shows how to set up a <abbr title="General linear model">GLM</abbr> in SPM.</p>
-<p><strong><abbr title="Region of interest">ROI</abbr> masks</strong> in the space of the <abbr title="General linear model">GLM</abbr>, as NIfTI files with 1 inside the region. See <a href="fmri-rois.html">Regions of interest</a>.</p>
+<p><strong><abbr title="Region of interest">ROI</abbr> masks</strong> in the space of the <abbr title="General linear model">GLM</abbr>, as <abbr title="Neuroimaging Informatics Technology Initiative">NIfTI</abbr> files with 1 inside the region. See <a href="fmri-rois.html">Regions of interest</a>.</p>
 <p><strong>A condition table</strong> (<code>conditions.tsv</code>): one row per condition, a <code>condition</code> column with the name of its regressor in SPM, and one column for every property you want to test. For the example study:</p>
 <table>
 <thead>
