@@ -297,6 +297,9 @@ Each `nii` file **must** have a sidecar JSON file. Make sure you [anonymised and
   2. Open each JSON file and Check that the `PhaseEncodingDirection` and `SliceTiming` fields are filled in (They should be automatically completed for the new Siemens scanner when using dicom2nii function in MATLAB, but they were missing in older Philips (MR8) data; see [Missing fields in JSON files](../fmri-mr8.md#missing-fields-in-json-files)).
   3. Copy-paste the updated JSON files to accompany each NIfTI file in the `BIDS/sub-xx/func` folder: each run should have its accompanying `sub-xx_task-{taskname}_run-{runnumber}_bold.json` sidecar file.
 
+!!! info "MR11 data converted with dcm2niix"
+    For functional runs from MR11 (Siemens, software version XA61), dcm2niix fills in `SliceTiming`, `PhaseEncodingDirection`, `TotalReadoutTime`, `EffectiveEchoSpacing` and `MultibandAccelerationFactor` by itself (checked with version 1.0.20220720), so you have nothing to add by hand. The study comment typed at the console, with the pseudonymised subject and session IDs, is kept in the `ImageComments` field.
+
 ---
 
 <!--

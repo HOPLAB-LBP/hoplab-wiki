@@ -90,6 +90,30 @@ Project_Name/
 
 ## Installing core tools
 
+Before you install anything, it helps to know what each tool is for:
+
+| Tool | What you use it for |
+|---|---|
+| **Docker Desktop** | Runs fMRIPrep, MRIQC and FastSurfer. Each of them comes as a container: a package with the tool and everything it depends on, so you do not install them one by one. |
+| **WSL** (Windows only) | A Linux system inside Windows. On most Windows computers Docker Desktop runs its containers on it, and it gives you a Linux terminal for tools that have no Windows version, such as FreeSurfer. It does not replace Docker: WSL is the Linux system, Docker is what runs the containers. |
+| **dcm2niix** | Converts the DICOM files from the scanner to NIfTI. |
+| **Miniconda** (conda) | Keeps a separate Python installation for each project, for your own analysis scripts. |
+| **MATLAB** | Runs SPM, CoSMoMVPA and MarsBaR. |
+
+??? question "Windows: which terminal do I use?"
+    After these installations, Windows offers several terminals. Each has its use:
+
+    | To do this | Open |
+    |---|---|
+    | Use conda and Python, including `fmriprep-docker` (it is installed with `pip`) | **Anaconda Prompt**, which comes with Miniconda and starts with conda ready. Activate your environment first. |
+    | Run `docker` commands and `dcm2niix` | **PowerShell**, with Docker Desktop running |
+    | Use Git | **Git Bash**, or any other terminal once Git is installed |
+    | Use tools that only exist for Linux, such as FreeSurfer | The **Ubuntu (WSL)** terminal |
+
+    You do not need the plain Command Prompt or the Spyder Prompt.
+
+    Long commands on these pages are split over several lines with a `\` at the end of each line. That works in Git Bash, in WSL, on macOS and on Linux. In PowerShell, put the command on one line, or end the lines with a backtick instead.
+
 ### Docker Desktop
 
 Docker is crucial for running containerized applications like fMRIPrep. Although Docker can be installed as a command-line tool, we strongly advise installing the GUI version (Docker Desktop).
@@ -284,6 +308,23 @@ There are several ways to install dcm2niix, depending on your operating system a
        
     ??? warning "Older Linux versions compatibility"
         The pre-compiled Linux executable requires a recent version of Linux (e.g., Ubuntu 14.04 or later) with Glibc 2.19 (from 2014) or later. Users of older systems can compile their own copy of dcm2niix or download the compiled version included with MRIcroGL, which is compatible with Glibc 2.12 (from 2011).
+
+??? info "The options you will need"
+    dcm2niix has many options. For our workflow these are enough:
+
+    ```sh
+    dcm2niix -z n -b y -ba y -f %s_%d -o /path/to/sourcedata/sub-01/nifti /path/to/sourcedata/sub-01/dicom_anon
+    ```
+
+    | Option | What it does |
+    |---|---|
+    | `-z n` | Writes uncompressed `.nii` files, which SPM needs. With `-z y` you get `.nii.gz`. |
+    | `-b y` | Writes a JSON sidecar next to each image. BIDS needs it. |
+    | `-ba y` | Leaves the participant's details out of the sidecar. |
+    | `-f %s_%d` | Names each file after the series number and the series description. |
+    | `-o` | The folder where the converted files go. The last argument is the folder with the DICOM files. |
+
+    Run `dcm2niix -h` to see all of them.
 
 ---
 
