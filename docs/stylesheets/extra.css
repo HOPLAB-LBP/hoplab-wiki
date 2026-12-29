@@ -1203,8 +1203,13 @@
 
 /* Phones: tighter cells, so two answer columns fit next to the labels */
 @media screen and (max-width: 44.984375em) {
+  /* the even-row selector is listed too: it outranks the plain cell rule above */
   .md-typeset .yn-table table:not(.highlighttable) th,
+  .md-typeset .yn-table table:not(.highlighttable) tbody tr:nth-child(even) td,
   .md-typeset .yn-table table:not(.highlighttable) td { padding-left: .6em; padding-right: .6em; }
+  /* the label column may get narrower than on a desktop; its text wraps */
+  .md-typeset .yn-table th:first-child,
+  .md-typeset .yn-table td:first-child { min-width: 6.5rem; }
 }
 
 /* Sidebar: sections are collapsible (navigation.sections is off), but their names stay bold */
