@@ -6,10 +6,6 @@ For urgent issues, please see the emergency contact information sheet in the EEG
 
 ## Troubleshooting EEG experiment design
 
-<!--
-__PLACEHOLDER__: Common issues when designing an EEG experiment.
--->
-
 ## Common issues during EEG acquisition
 
 ??? failure "Drift in all channels: Incorrect Reference electrode"
@@ -22,15 +18,7 @@ __PLACEHOLDER__: Common issues when designing an EEG experiment.
 
 ## Common issues in EEG preprocessing
 
-<!--
-__PLACEHOLDER__: Common issues in EEG preprocessing.
--->
-
 ## Further issues with EEG data and analyses
-
-<!--
-__PLACEHOLDER__: Further issues with EEG data and analyses.
--->
 
 <!--
 __TODO__: [Emily,Tim, Klara, anyone who likes] Complete with common issues.
