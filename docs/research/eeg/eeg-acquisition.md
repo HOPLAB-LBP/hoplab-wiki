@@ -10,7 +10,7 @@ This manual is based on the BioSemi EEG manual from the Cognitive Control in Con
 - **Always keep one battery charging.** Batteries can break if they are fully discharged (“deep discharge”), but there’s no risk of damage from overcharging.
 - **Never force connectors** into the system, always check orientation before plugging them in.
 - **Report low supplies or broken equipment.** Immediately inform the lab manager (currently [Klara Schevenels](https://www.kuleuven.be/wieiswie/nl/person/00116743)) if something appears broken or stock is running low (e.g., towels, Signa gel, shampoo, adhesive tape, interdental brushes, etc.).
-- **Keep the connectors dry.** During cleaning, only the caps and electrodes should get wet. To protect the connectors, cover them with theor protective caps immediately after unplugging the electrode sets and wrap them carefully in a towel or plastic bag.
+- **Keep the connectors dry.** During cleaning, only the caps and electrodes should get wet. To protect the connectors, cover them with their protective caps immediately after unplugging the electrode sets and wrap them carefully in a towel or plastic bag.
 - **Remove electrodes gently from the cap**, never pull on or bend the wires. The equipment is costly, so handle electrodes and other items with great care.
 - **Wash the electrodes immediately after use** by rinsing them with warm water (do not soak more than 10 mins). Do not scrub or use detergents on electrodes, only use mild disinfectant if absolutely necessary.
 - **Avoid using hot air for drying caps.** Caps can be washed with mild detergent, but dry them by towel and lay flat. If you need to speed-dry a wet cap, you may use a blow dryer—but only with cold air.

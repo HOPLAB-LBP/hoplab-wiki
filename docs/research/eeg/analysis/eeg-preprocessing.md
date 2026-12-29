@@ -1,6 +1,6 @@
 # EEG data preprocessing
 
-Following [data acquisition](../eeg-acquisition.md), you have obtained raw EEG data. Before you can analyse it, you need to clean it up and prepare it for analysis. This process is called **preprocessing**. On this page we will desmonstrate a lightweight workflow that you can adopt to preprocess your data. The input to this workflow is raw `.bdf` eeg data files, and the output is `.fif` epoch files.
+Following [data acquisition](../eeg-acquisition.md), you have obtained raw EEG data. Before you can analyse it, you need to clean it up and prepare it for analysis. This process is called **preprocessing**. On this page we will demonstrate a lightweight workflow that you can adopt to preprocess your data. The input to this workflow is raw `.bdf` eeg data files, and the output is `.fif` epoch files.
 
 We will use the [`mne-python`](https://mne.tools/stable/index.html) library to demonstrate in code how to run each step, but the logic can be replicated using other standard libraries.
 
@@ -38,7 +38,7 @@ To start preprocessing your data, you should have the following ingredients:
 
 1. Your **raw EEG data** (files in `.bdf` format if you collected data with our BioSemi system), correctly placed in the `sourcedata` folder of your BIDS directory.
 2. Optional but recommended: your **epoch metadata files**. These should be simple data tables containing any relevant per-trial information you might need later to run your analyses (for instance data about key presses, accuracy, or stimulus file name). See the [mne documentation](https://mne.tools/stable/auto_tutorials/epochs/30_epochs_metadata.html) for more.
-3. Optional: your **events** in external `.fif` files. Events can be extracte directly from the raw EEG data. You could have them as external files in case you need to fix them in any way (for instance, to correct for the trigger-photodiode delay). See the [mne documentation](https://mne.tools/stable/auto_tutorials/raw/20_event_arrays.html) for more on this.
+3. Optional: your **events** in external `.fif` files. Events can be extracted directly from the raw EEG data. You could have them as external files in case you need to fix them in any way (for instance, to correct for the trigger-photodiode delay). See the [mne documentation](https://mne.tools/stable/auto_tutorials/raw/20_event_arrays.html) for more on this.
 4. A per-subject list of **bad channels**. Before doing any preprocessing, have a look at your data and identify any bad channels that shouldn't be included in the analyses. Keep track of them in an external file for consistency.
 
 ### 1. Load your data

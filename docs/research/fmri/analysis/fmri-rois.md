@@ -48,7 +48,7 @@ You can create spherical ROIs interactively using the MarsBaR toolbox within SPM
 
 ### Example: Creating Spherical ROIs with a Script
 
-Below is an example MATLAB script designed to creare bilateral ROIs. This script leverages **MarsBaR** and **SPM** to generate spherical ROIs around given MNI coordinates. The ROIs are saved as NIfTI files, which can be further used in analyses such as **multivariate decoding**.
+Below is an example MATLAB script designed to create bilateral ROIs. This script leverages **MarsBaR** and **SPM** to generate spherical ROIs around given MNI coordinates. The ROIs are saved as NIfTI files, which can be further used in analyses such as **multivariate decoding**.
 
 ??? example "Script for Creating Spherical ROIs in MATLAB"
     ```matlab title="makeROISpheres.m" linenums="1"
