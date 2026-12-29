@@ -2,6 +2,9 @@
 
 Welcome to the Coding Practices section! Here, you'll find essential guidance for organizing projects, writing clean code, setting up your environment, and collaborating using version control.
 
+!!! tip
+    If you're new to coding and many of the terms on this page seem unfamiliar, start by exploring some of the essential tools you'll use. Check out tutorials on Python, Git, and the Unix Shell on the [Student starter pack](../../get-started/student-starter-pack.md) page.
+
 <div class="grid cards" markdown="1">
 - :material-wrench-clock: **[Good coding practices](#best-practices-for-organizing-code-and-projects)**
   How we structure projects, name files, and write maintainable research code.
@@ -9,7 +12,7 @@ Welcome to the Coding Practices section! Here, you'll find essential guidance fo
 - :octicons-desktop-download-24: **[Environment & editor setup](environment-setup.md)**
   Set up Conda environments, configure Spyder, and learn to debug effectively.
 
-- :material-source-branch: **[Version control with Git](version-control.md)**
+- :material-source-branch: **[Version control](version-control.md)**
   Integrate Git and GitHub into your workflow for tracking changes and collaboration.
 
 </div>
@@ -26,15 +29,8 @@ Keeping your code tidy, easy to understand, and maintainable is crucial for effe
 !!! info "Recommended resources"
     Make sure to explore our suggested [Coding tutorials](../../get-started/student-starter-pack.md#coding-tutorials). We especially recommend **[The good research code handbook](https://goodresearch.dev/)**, which provides valuable insights into writing robust research code. Key sections include [Writing decoupled code](https://goodresearch.dev/decoupled) and [Keeping things tidy](https://goodresearch.dev/tidy).
 
-!!! tip
-    If you're new to coding and many of the terms on this page seem unfamiliar, start by exploring some of the essential tools you'll use. Check out tutorials on Python, Git, and the Unix Shell on the [Student starter pack](../../get-started/student-starter-pack.md) page.
-
 !!! question "What if I code in MATLAB?"
-    While the information in this page focuses on Python, the principles of writing clean, maintainable code are universal. Debugging, structuring code, and organizing projects apply just as much to MATLAB as they do to Python. Be sure to apply these practices regardless of the language you're using!
-
-## Special note for fMRI projects
-
-If you're working on fMRI projects, you'll find specific information on setting up your environment in the [Set-up your environment](../fmri/analysis/fmri-setup-env.md) page of the fMRI section. This guide includes additional tips for managing data and code in neuroimaging research.
+    While the information in this page focuses on Python, the principles of writing clean, maintainable code are universal. Debugging, [structuring code](../fmri/analysis/fmri-glm-script.md#5-organizing-code-in-functions), and organizing projects apply just as much to [MATLAB](../../get-started/computer-setup.md#installing-matlab) as they do to Python. Be sure to apply these practices regardless of the language you're using!
 
 ## Best practices for organizing code and projects
 
@@ -44,14 +40,16 @@ A well-structured project helps in maintaining readability and collaboration. He
 
 Use a logical structure for your project files:
 
- ```bash
- my_project/
- ├── data/              # Raw data files
- ├── modules/           # Scripts to store your classes and functions
- ├── results/           # Output results and figures
- ├── environment.yml    # Conda environment file
- └── README.md          # Project overview
- ```
+<div class="file-tree" markdown>
+
+- `my_project/`
+    - `data/` Raw data files
+    - `modules/` Scripts to store your classes and functions
+    - `results/` Output results and figures
+    - `environment.yml` Conda environment file
+    - `README.md` Project overview
+
+</div>
 
 ### 2. Naming conventions
 
@@ -61,9 +59,7 @@ Use a logical structure for your project files:
 
 ### 3. General coding tips
 
-!!! tip
-    Write modular code by breaking down tasks into functions and classes. This approach enhances reusability and readability.
-
+- Write modular code by breaking down tasks into functions and classes. This approach enhances reusability and readability.
 - **Avoid "[spaghetti code](https://goodresearch.dev/decoupled.html?highlight=spaghetti#code-smells-and-spaghetti-code)"**: Keep functions short and focused.
 - **Use Docstrings** to document functions and classes:
 
@@ -88,15 +84,17 @@ Organizing your results properly is crucial for reproducibility, collaboration, 
 
 To keep your project organized, we've provided a **set of utility functions** that automate common tasks like setting random seeds, creating unique output directories, saving scripts, and configuring logging. These functions should be defined in a separate file called `utils.py` located in the `modules/` directory of your project.
 
+`set_random_seeds` as written needs PyTorch. If your project does not use it, delete the `import torch` line and the `torch` lines of that function.
+
+The following functions are defined in `modules/utils.py` (see the box below for the definitions):
+
+- **`set_random_seeds(seed=42)`**: Sets random seeds for reproducibility.
+- **`create_run_id()`**: Generates a unique identifier based on the current date and time.
+- **`create_output_directory(directory_path)`**: Creates a directory for saving results.
+- **`save_script_to_file(output_directory)`**: Saves the executing script to the output directory.
+- **`setup_logger(log_file_path, level=logging.INFO)`**: Configures logging to log both to the console and a file.
+
 ??? example "Utility functions in modules/utils.py"
-
-    The following functions are defined in `modules/utils.py` (see the box below for the definitions):
-
-    - **`set_random_seeds(seed=42)`**: Sets random seeds for reproducibility.
-    - **`create_run_id()`**: Generates a unique identifier based on the current date and time.
-    - **`create_output_directory(directory_path)`**: Creates a directory for saving results.
-    - **`save_script_to_file(output_directory)`**: Saves the executing script to the output directory.
-    - **`setup_logger(log_file_path, level=logging.INFO)`**: Configures logging to log both to the console and a file.
 
     ``` py title="modules/utils.py"  linenums="1"
     # ./modules/utils.py
@@ -230,61 +228,65 @@ To keep your project organized, we've provided a **set of utility functions** th
     ??? example "Using the utility functions in a script"
         To use the functions defined in `utils.py`, import them in your script and follow the example below. This will ensure reproducibility and proper organization of your experimental results.
 
-    ``` py title="main.py"  linenums="1"
-    import os
-    from modules.utils import (
-        set_random_seeds,
-        create_run_id,
-        create_output_directory,
-        save_script_to_file,
-        setup_logger
-    )
+        ``` py title="main.py"  linenums="1"
+        import os
+        from modules.utils import (
+            set_random_seeds,
+            create_run_id,
+            create_output_directory,
+            save_script_to_file,
+            setup_logger
+        )
 
-    # Set random seeds for reproducibility
-    set_random_seeds(42)
+        # Set random seeds for reproducibility
+        set_random_seeds(42)
 
-    # Define parameters for the run
-    results_dir = "./results"
-    dataset_dir = "./datasets"
-    epochs = 20
-    learning_rate = 1e-5
-    batch_size = 64 * (2**3)
+        # Define parameters for the run
+        results_dir = "./results"
+        dataset_dir = "./data"
+        epochs = 20
+        learning_rate = 1e-5
+        batch_size = 64 * (2**3)
 
-    prob_a = 0.2
-    prob_b = 0.2
-    prob_test = 0.6
-    temperature_model_a = 0.1
-    temperature_model_b = 5
+        prob_a = 0.2
+        prob_b = 0.2
+        prob_test = 0.6
+        temperature_model_a = 0.1
+        temperature_model_b = 5
 
-    # Create a unique run ID and results directory
-    run_id = f"{create_run_id()}_train-pair-temp-ws-softmax_proba-{prob_a}_probb-{prob_b}_probtest-{prob_test}_tempa-{temperature_model_a}_tempb-{temperature_model_b}_lr-{learning_rate}"
-    results_dir = os.path.join(results_dir, run_id)
-    create_output_directory(results_dir)
+        # Create a unique run ID and results directory
+        run_id = f"{create_run_id()}_train-pair-temp-ws-softmax_proba-{prob_a}_probb-{prob_b}_probtest-{prob_test}_tempa-{temperature_model_a}_tempb-{temperature_model_b}_lr-{learning_rate}"
+        results_dir = os.path.join(results_dir, run_id)
+        create_output_directory(results_dir)
 
-    # Save the current script to the results directory for reproducibility
-    save_script_to_file(results_dir)
+        # Save the current script to the results directory for reproducibility
+        save_script_to_file(results_dir)
 
-    # Set up logging to log both to the console and a file
-    log_file_path = os.path.join(results_dir, "log_output.txt")
-    logger = setup_logger(log_file_path)
-    logger.info(f"Results will be saved in: {results_dir}")
-    logger.info("Run ID: %s", run_id)
-    logger.info(f"Starting the experiment with the following parameters:")
-    logger.info(f"Learning Rate: {learning_rate}, Epochs: {epochs}, Batch Size: {batch_size}")
+        # Set up logging to log both to the console and a file
+        log_file_path = os.path.join(results_dir, "log_output.txt")
+        logger = setup_logger(log_file_path)
+        logger.info(f"Results will be saved in: {results_dir}")
+        logger.info("Run ID: %s", run_id)
+        logger.info(f"Starting the experiment with the following parameters:")
+        logger.info(f"Learning Rate: {learning_rate}, Epochs: {epochs}, Batch Size: {batch_size}")
 
-    # ... Your training or analysis code here ...
-    ```
+        # ... Your training or analysis code here ...
+        ```
+
 !!! example "Example results folder structure"
     After running the script, your results might be structured as follows:
 
-    ``` { .text .nowrap }
-    results/
-    ├── 20241018-153045_train-pair-temp-ws-softmax_proba-0.2_probb-0.2_probtest-0.6_tempa-0.1_tempb-5_lr-1e-5/
-    │   ├── log_output.txt        # Logs of the run
-    │   ├── main_script.py        # Copy of the script that generated the results
-    │   ├── output_data.csv       # Output data generated by the run
-    │   └── model_weights.pth     # Saved model weights
-    ```
+    <div class="file-tree" markdown>
+
+    - `results/`
+        - `20241018-153045_train-pair-temp-ws-softmax_proba-0.2_probb-0.2_probtest-0.6_tempa-0.1_tempb-5_lr-1e-5/`
+            - `log_output.txt` Logs of the run
+            - `main.py` Copy of the script that generated the results
+            - `output_data.csv` Output data generated by the run
+            - `model_weights.pth` Saved model weights
+
+    </div>
+
 !!! question "Why create a `results` folder for each run?"
     - **Reproducibility**: Ensures that each set of results corresponds to a specific code version and parameters.
     - **Comparison**: Makes it easier to compare results between different runs with varying parameters.
@@ -294,3 +296,7 @@ With these functions, you can ensure a well-organized, reproducible workflow, ma
 
 !!! info "Next steps"
     Ready to set up your development environment? Head to the [Environment & editor setup](environment-setup.md) page to configure Conda and Spyder for your projects.
+
+## Special note for fMRI projects
+
+If you're working on fMRI projects, you'll find specific information on setting up your environment in the [Set up your environment](../fmri/analysis/fmri-setup-env.md) page of the fMRI section. This guide includes additional tips for managing data and code in neuroimaging research.

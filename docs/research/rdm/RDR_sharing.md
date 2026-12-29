@@ -3,13 +3,13 @@
 [KU Leuven Research Data Repository (RDR)](https://rdr.kuleuven.be/) is the university's platform for publishing and sharing research datasets alongside a publication. This page walks you through the full upload process.
 
 !!! info "When to use RDR"
-    RDR is for **finished datasets** tied to a publication. For active research data, use [ManGO](mango_active.md). For long-term archiving, use [FriGO](frigo_archive.md).
+    RDR is for **finished datasets** tied to a publication. For active research data, use [ManGO](mango_active.md). For long-term archiving, see [FriGO](frigo_archive.md) (SharePoint for now).
 
 ## Before you start
 
-- [ ] Your dataset is complete, well documented, pseudonymized, organized in BIDS, and validated (check out the guidelines [here](SOPs.md))
-- [ ] For fMRI data, check out the specific guidance on the [BIDS-conversion](../fmri/analysis/fmri-bids-conversion.md) and [pseudonymization](../fmri/analysis/fmri-anonymization.md)
-- [ ] Your S-case/ethics application mentions data sharing (either restricted or openly). Contact [Klara](https://www.kuleuven.be/wieiswie/nl/person/00116743) to check what your S-case allows and whether an amendment is needed.
+- [ ] Your dataset is complete, [well documented](SOPs.md#datasets-published-in-public-repositories), pseudonymized, organized in BIDS, and validated (check out the guidelines [here](SOPs.md))
+- [ ] For fMRI data, check out the specific guidance on [BIDS conversion](../fmri/analysis/fmri-bids-conversion.md) and [Pseudonymisation for sharing](../fmri/analysis/fmri-anonymization.md)
+- [ ] Your S-case/ethics application mentions data sharing (either restricted or openly). Contact [Klara](https://www.kuleuven.be/wieiswie/nl/person/00116743) to check what your S-case allows and whether [an amendment](../ethics/index.md) is needed.
 - [ ] You have a code repository on GitHub with analysis scripts and documentation
 
 !!! warning "Large datasets (> 50 GB)"
@@ -37,15 +37,9 @@ bids-validator-deno /path/to/your/BIDS
 
 Fix all **errors** before proceeding. Warnings are recommended but not blocking.
 
-??? info "Common BIDS errors and how to fix them"
+Common errors and how to fix them are on [BIDS conversion](../fmri/analysis/fmri-bids-conversion.md#10-validating-your-bids-structure).
 
-    | Error | Fix |
-    |-------|-----|
-    | `JSON_INVALID` | Remove trailing commas; validate with a JSON linter |
-    | `SIDECAR_KEY_REQUIRED` / `TaskName` missing | Create a root-level `task-<label>_bold.json` with `{"TaskName": "yourtask"}` |
-    | `PARTICIPANT_ID_MISMATCH` | Ensure every `sub-XX/` directory has a matching row in `participants.tsv` |
-
-For fMRI datasets, also follow the [pseudonymization guide](../fmri/analysis/fmri-anonymization.md) (defacing, metadata scrubbing, participant data review).
+For fMRI datasets, also follow [Pseudonymisation for sharing](../fmri/analysis/fmri-anonymization.md) (defacing, metadata scrubbing, participant data review).
 
 ## Step 2: Write a README
 
@@ -106,8 +100,8 @@ Further splitting makes sense when a specific pipeline stage is large and only n
 <div class="steps-list" markdown>
 
 1. Go to [rdr.kuleuven.be](https://rdr.kuleuven.be/) and log in with your KU Leuven account
-2. The host dataverse is "KU Leuven" and shouldn't be changed
-3. Click **Add Data > New Dataset**
+2. Click **Add Data > New Dataset**
+3. The host dataverse is "KU Leuven" and shouldn't be changed
 4. Fill in the required metadata (see below)
 5. Click **Save Dataset** — this creates the draft
 
@@ -191,6 +185,18 @@ There are three ways to upload files. The **web UI** is the simplest; the **API*
     !!! warning "Python version"
         The LIBIS fork requires Python ≤ 3.13. Python 3.14 is not yet supported.
 
+    !!! danger "Do NOT use `curl` or the upstream `dvuploader` for ZIP files"
+        Uploading ZIP files with `curl -F` to the `/api/datasets/:persistentId/add` endpoint sends the file through the Dataverse backend, which **automatically unpacks ZIP files**. The LIBIS fork of dvuploader avoids this by uploading directly to S3. The upstream (non-LIBIS) version of dvuploader also does not work correctly with RDR's S3 setup.
+
+        For non-ZIP files (e.g., README, HTML, TSV), `curl` works fine:
+
+        ```bash
+        curl -H "X-Dataverse-key:$API_TOKEN" -X POST \
+          -F "file=@README" \
+          -F 'jsonData={"restrict":false, "description":"Dataset documentation"}' \
+          "https://rdr.kuleuven.be/api/datasets/:persistentId/add?persistentId=$PID"
+        ```
+
     **Getting your API token**
 
     Go to [rdr.kuleuven.be](https://rdr.kuleuven.be/) → click your name (top right) → **API Token** → **Create Token**. The token is valid for one year.
@@ -264,33 +270,20 @@ There are three ways to upload files. The **web UI** is the simplest; the **API*
 
     Each iteration gets a fresh presigned URL, so there is no expiry risk regardless of how long the full upload takes.
 
-    !!! danger "Do NOT use `curl` or the upstream `dvuploader` for ZIP files"
-        Uploading ZIP files with `curl -F` to the `/api/datasets/:persistentId/add` endpoint sends the file through the Dataverse backend, which **automatically unpacks ZIP files**. The LIBIS fork of dvuploader avoids this by uploading directly to S3. The upstream (non-LIBIS) version of dvuploader also does not work correctly with RDR's S3 setup.
-
-        For non-ZIP files (e.g., README, HTML, TSV), `curl` works fine:
-
+    ??? example "Other useful API calls"
         ```bash
-        curl -H "X-Dataverse-key:$API_TOKEN" -X POST \
-          -F "file=@README" \
-          -F 'jsonData={"restrict":false, "description":"Dataset documentation"}' \
-          "https://rdr.kuleuven.be/api/datasets/:persistentId/add?persistentId=$PID"
+        # List files in your draft
+        curl -H "X-Dataverse-key:$API_TOKEN" \
+          "https://rdr.kuleuven.be/api/datasets/:persistentId/versions/:draft/files?persistentId=$PID"
+
+        # Delete a file from the draft (by file ID)
+        curl -H "X-Dataverse-key:$API_TOKEN" -X DELETE \
+          "https://rdr.kuleuven.be/api/files/12345"
+
+        # Change a file's restriction (true = restricted, false = public)
+        curl -H "X-Dataverse-key:$API_TOKEN" -X PUT -d false \
+          "https://rdr.kuleuven.be/api/files/12345/restrict"
         ```
-
-    **Other useful API calls**
-
-    ```bash
-    # List files in your draft
-    curl -H "X-Dataverse-key:$API_TOKEN" \
-      "https://rdr.kuleuven.be/api/datasets/:persistentId/versions/:draft/files?persistentId=$PID"
-
-    # Delete a file from the draft (by file ID)
-    curl -H "X-Dataverse-key:$API_TOKEN" -X DELETE \
-      "https://rdr.kuleuven.be/api/files/12345"
-
-    # Change a file's restriction (true = restricted, false = public)
-    curl -H "X-Dataverse-key:$API_TOKEN" -X PUT -d false \
-      "https://rdr.kuleuven.be/api/files/12345/restrict"
-    ```
 
     See the [Dataverse Native API docs](https://guides.dataverse.org/en/6.7/api/native-api.html) and the [KU Leuven API documentation](https://www.kuleuven.be/rdm/en/rdr/api-documentation) for the full reference.
 
@@ -301,6 +294,9 @@ There are three ways to upload files. The **web UI** is the simplest; the **API*
     Access it from the **Upload from other source** button in the web UI upload dialog, or directly at [kuleuven.be/rdm/en/rdr/integration-dashboard](https://www.kuleuven.be/rdm/en/rdr/integration-dashboard).
 
 ## Step 7: Verify and publish
+
+!!! warning "Restricted files"
+    Make sure that all files that have to be restricted are actually restricted. In the `files` tab under the dataset, you can select the file(s) and click `edit files` and choose ´restrict`. You can also restrict each file individually by clicking`file options` (3 dots after every file) and select `restrict`.
 
 <div class="steps-list" markdown>
 
@@ -313,16 +309,13 @@ There are three ways to upload files. The **web UI** is the simplest; the **API*
 
 </div>
 
-!!! warning "Restricted files"
-    Make sure that all files that have to be restricted are actually restricted. In the `files` tab under the dataset, you can select the file(s) and click `edit files` and choose ´restrict`. You can also restrict each file individually by clicking`file options` (3 dots after every file) and select `restrict`.
-
 ## Step 8: Get DOIs for your data and code
 
-After publishing, you need two DOIs: one for the **data** (RDR) and one for the **code** (Zenodo). Both go in your paper's Data Availability statement.
+You need two DOIs: one for the **data** (RDR) and one for the **code** (Zenodo). Both go in your paper's Data Availability statement. Get both before you publish (Step 7), because the README must cite them.
 
 ### Data DOI (automatic)
 
-When you publish your RDR dataset, it automatically gets a DOI (e.g., `doi:10.48804/XXXXXX`). This is visible on the dataset landing page upon creation of the draft dataset. Use this DOI in your paper and code repository.
+RDR reserves a DOI (e.g., `doi:10.48804/XXXXXX`) when you create the draft (Step 4). It is shown on the dataset page and becomes active when you publish. Use this DOI in your paper and code repository.
 
 ### Code DOI (Zenodo + GitHub)
 
@@ -385,5 +378,7 @@ The chess expertise fMRI dataset is a complete example of a Hoplab RDR upload:
 
 - **RDR dataset**: [doi.org/10.48804/VVCEWP](https://doi.org/10.48804/VVCEWP) — the README and interactive documentation (analysis flowcharts, BIDS file tree) are publicly visible; data bundles require access request
 - **Code repository**: [github.com/costantinoai/chess-expertise-2025](https://github.com/costantinoai/chess-expertise-2025) — includes a Quick Start section, per-analysis READMEs, and a `run_all_analyses.sh` pipeline
+
+## Questions or issues
 
 For questions or issues at any stage, contact the RDR team via [rdm@kuleuven.be](mailto:rdm@kuleuven.be) or check the [RDR support guidelines](https://www.kuleuven.be/rdm/en/rdr/support-guidelines).

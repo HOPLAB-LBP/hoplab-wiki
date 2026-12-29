@@ -8,7 +8,7 @@
 
 ## What is an activation?
 
-When an image goes through a network, every layer turns the output of the previous layer into a new set of numbers. A convolutional layer produces a stack of feature maps (channels × height × width), and a fully connected layer produces a vector. These numbers, for one image, are that layer's *activation pattern*, the network's equivalent of a voxel pattern in an ROI.
+When an image goes through a network, every layer turns the output of the previous layer into a new set of numbers. A convolutional layer produces [a stack of feature maps](dnn-setup.md#from-an-image-to-an-rdm) (channels × height × width), and a fully connected layer produces a vector. These numbers, for one image, are that layer's *activation pattern*, the network's equivalent of a voxel pattern in an ROI.
 
 We record them with [thingsvision](https://vicco-group.github.io/thingsvision/) ([Muttenthaler & Hebart, 2021](https://doi.org/10.3389/fninf.2021.679838)). It loads models from torchvision, timm, CORnet, CLIP and more through one interface, runs your images through them, and returns the activations of the layers you ask for.
 
@@ -54,7 +54,25 @@ print([name for name in extractor.get_module_names() if "." not in name])  # (2)
     ['conv1', 'bn1', 'relu', 'maxpool', 'layer1', 'layer2', 'layer3', 'layer4', 'avgpool', 'fc']
     ```
 
-We take the output of each stage (see *Which modules to record* below). `maxpool` is the end of the stem, and `layer1` to `layer4` are the four stages of residual blocks. `avgpool` averages each feature map over space and gives the last representation before the classifier.
+We take the output of each stage (see [*Which modules to record*](#which-modules-to-record) below). `maxpool` is the end of the stem, and `layer1` to `layer4` are the four stages of residual blocks. `avgpool` averages each feature map over space and gives the last representation before the classifier.
+
+??? tip "Your own trained model"
+    A network you trained yourself (for example the ResNet-50 saved at the end of [Train or fine-tune](dnn-train.md#3-save-the-network)) goes through the same steps. Rebuild the architecture, load the weights, and wrap it with `get_extractor_from_model`:
+
+    ```python
+    from thingsvision import get_extractor_from_model
+    from torch import nn
+    from torchvision import models
+    
+    model = models.resnet50()  # the architecture, with random weights for now
+    model.fc = nn.Linear(2048, 3)  # same head as in training: 3 categories
+    model.load_state_dict(torch.load("sprite_resnet50.pt", weights_only=True))  # (1)!
+    extractor = get_extractor_from_model(model=model, device=device, backend="pt")
+    ```
+
+    1. Copies the trained weights into the network. `weights_only=True` loads only the numbers, so a file from someone else cannot run code on your computer.
+
+    From here, sections 2 to 4 run unchanged.
 
 ---
 
@@ -114,32 +132,35 @@ for name, x in features.items():
 
 The output gives one matrix per layer, images × features:
 
-```text
-maxpool: (144, 200704)
-layer1: (144, 802816)
-layer2: (144, 401408)
-layer3: (144, 200704)
-layer4: (144, 100352)
-avgpool: (144, 2048)
-```
+??? example "Output"
 
-### Which modules to record
+    ```text
+    maxpool: (144, 200704)
+    layer1: (144, 802816)
+    layer2: (144, 401408)
+    layer3: (144, 200704)
+    layer4: (144, 100352)
+    avgpool: (144, 2048)
+    ```
 
-`show_model()` lists every module of the network, and most of them are steps inside what you would call a layer. In AlexNet, a convolutional layer is a convolution followed by a ReLU, and three of them end with max pooling. In a ResNet, convolutions, batch normalisation and ReLUs alternate inside residual blocks. What each kind of module gives you once the network is trained:
+??? example "Plot the feature maps of one image"
 
-| Module | What it does when you run the model | Record it? |
-|---|---|---|
-| Convolution (`Conv2d`) | Filters its input; responses can be negative | Usually take the ReLU after it: that is what the next layer receives |
-| ReLU | Sets negative responses to zero | Yes, the usual output of a layer in a plain network such as AlexNet |
-| Max pooling (`MaxPool2d`) | Keeps the strongest response in each small patch | Fine as the end of a stage: [Brain-Score](https://github.com/brain-score/vision) records AlexNet after conv1, conv2 and conv5 at the pooling |
-| Batch normalisation (`BatchNorm2d`) | Rescales and shifts each channel by fixed amounts, set during training | Rarely: it is the convolution, rescaled channel by channel. Take the ReLU after it, or the block output |
-| Dropout | Passes its input through unchanged | Never: it is identical to the module before it |
-| Linear (fully connected) | A weighted sum of all its inputs | Take the ReLU after it (fc6, fc7). The last linear layer gives one score per training class: use it only if those classes are your question |
-| Residual block (`layer1.0`, `layer2`, ...) | Several of the steps above, plus the shortcut that adds the block's input | The output of the whole block or stage, not the steps inside it ([Schrimpf et al., 2018](https://doi.org/10.1101/407007)) |
-| Global average pooling (`avgpool`) | Averages each feature map over space | The usual last representation of a ResNet, just before the classifier |
-| Transformer block | Attention and a small network, added to each token | The output of each block. Take the class token or the average over tokens, and say which (see *Other kinds of models* below) |
+    The maps keep their shape in `activations`, so plotting the maps at the end of the stem for the cat takes a few lines:
 
-Whether to record a layer before or after its ReLU has not been settled by direct comparisons. [Conwell et al. (2024)](https://doi.org/10.1038/s41467-024-53147-y) treat a convolution and the ReLU after it as two candidate layers and choose between them on independent data. Whatever you pick, use the same kind of module throughout, and name the modules in your methods. Which of the recorded layers to compare with a brain region is covered in [Which layer to compare](dnn-compare.md#which-layer-to-compare).
+    ```python
+    import matplotlib.pyplot as plt
+    
+    cat = manifest.index[manifest["image_id"] == "cat_meadow_centre"][0]  # the row of the cat on the meadow
+    fig, axes = plt.subplots(2, 8, figsize=(9, 2.6))  # the first 16 of the 64 channels
+    for channel, ax in enumerate(axes.flat):
+        # white = 0, dark = strong response
+        ax.imshow(activations["maxpool"][cat, channel], cmap="bone_r")
+        ax.set_title(f"channel {channel}", fontsize=7)
+        ax.set(xticks=[], yticks=[])
+    plt.show()
+    ```
+
+    ![Feature maps at the end of the stem of ResNet-50 (maxpool) for the cat on the meadow](../../assets/dnn/dnn-feature-maps.png)
 
 ---
 
@@ -168,42 +189,25 @@ The file holds one array per layer, images × units, plus the image order:
 | `layer4` | `(144, 100352)` | images × units (2048 channels × 7 × 7) |
 | `avgpool` | `(144, 2048)` | images × units (2048 channels × 1 × 1) |
 
-??? example "Plot the feature maps of one image"
+---
 
-    The maps keep their shape in `activations`, so plotting the maps at the end of the stem for the cat takes a few lines:
+## Which modules to record
 
-    ```python
-    import matplotlib.pyplot as plt
-    
-    cat = manifest.index[manifest["image_id"] == "cat_meadow_centre"][0]  # the row of the cat on the meadow
-    fig, axes = plt.subplots(2, 8, figsize=(9, 2.6))  # the first 16 of the 64 channels
-    for channel, ax in enumerate(axes.flat):
-        # white = 0, dark = strong response
-        ax.imshow(activations["maxpool"][cat, channel], cmap="bone_r")
-        ax.set_title(f"channel {channel}", fontsize=7)
-        ax.set(xticks=[], yticks=[])
-    plt.show()
-    ```
+`show_model()` lists every module of the network, and most of them are steps inside what you would call a layer. In AlexNet, a convolutional layer is a convolution followed by a ReLU, and three of them end with max pooling. In a ResNet, convolutions, batch normalisation and ReLUs alternate inside residual blocks. What each kind of module gives you once the network is trained:
 
-    ![Feature maps at the end of the stem of ResNet-50 (maxpool) for the cat on the meadow](../../assets/dnn/dnn-feature-maps.png)
+| Module | What it does when you run the model | Record it? |
+|---|---|---|
+| Convolution (`Conv2d`) | Filters its input; responses can be negative | Usually take the ReLU after it: that is what the next layer receives |
+| ReLU | Sets negative responses to zero | Yes, the usual output of a layer in a plain network such as AlexNet |
+| Max pooling (`MaxPool2d`) | Keeps the strongest response in each small patch | Fine as the end of a stage: [Brain-Score](https://github.com/brain-score/vision) records AlexNet after conv1, conv2 and conv5 at the pooling |
+| Batch normalisation (`BatchNorm2d`) | Rescales and shifts each channel by fixed amounts, set during training | Rarely: it is the convolution, rescaled channel by channel. Take the ReLU after it, or the block output |
+| Dropout | Passes its input through unchanged | Never: it is identical to the module before it |
+| Linear (fully connected) | A weighted sum of all its inputs | Take the ReLU after it (fc6, fc7). The last linear layer gives one score per training class: use it only if those classes are your question |
+| Residual block (`layer1.0`, `layer2`, ...) | Several of the steps above, plus the shortcut that adds the block's input | The output of the whole block or stage, not the steps inside it ([Schrimpf et al., 2018](https://doi.org/10.1101/407007)) |
+| Global average pooling (`avgpool`) | Averages each feature map over space | The usual last representation of a ResNet, just before the classifier |
+| Transformer block | Attention and a small network, added to each token | The output of each block. Take the class token or the average over tokens, and say which (see *Other kinds of models* below) |
 
-??? tip "Your own trained model"
-    A network you trained yourself (for example the ResNet-50 saved at the end of [Train or fine-tune](dnn-train.md#3-save-the-network)) goes through the same steps. Rebuild the architecture, load the weights, and wrap it with `get_extractor_from_model`:
-
-    ```python
-    from thingsvision import get_extractor_from_model
-    from torch import nn
-    from torchvision import models
-    
-    model = models.resnet50()  # the architecture, with random weights for now
-    model.fc = nn.Linear(2048, 3)  # same head as in training: 3 categories
-    model.load_state_dict(torch.load("sprite_resnet50.pt", weights_only=True))  # (1)!
-    extractor = get_extractor_from_model(model=model, device=device, backend="pt")
-    ```
-
-    1. Copies the trained weights into the network. `weights_only=True` loads only the numbers, so a file from someone else cannot run code on your computer.
-
-    From here, sections 2 to 4 run unchanged.
+Whether to record a layer before or after its ReLU has not been settled by direct comparisons. [Conwell et al. (2024)](https://doi.org/10.1038/s41467-024-53147-y) treat a convolution and the ReLU after it as two candidate layers and choose between them on independent data. Whatever you pick, use the same kind of module throughout, and name the modules in your methods. Which of the recorded layers to compare with a brain region is covered in [Which layer to compare](dnn-compare.md#which-layer-to-compare).
 
 ??? info "Other kinds of models"
     - **Recurrent models (CORnet-RT, CORnet-S):** a layer runs several times per image. Check in the thingsvision documentation which time step a module name refers to, and report it.
@@ -216,7 +220,7 @@ The file holds one array per layer, images × units, plus the image order:
 
 <div class="grid cards" markdown>
 
-- :material-shape-outline:{ .lg .middle } __[Compare with a model](dnn-model.md)__
+- :material-shape-outline:{ .lg .middle } __[Test hypotheses about the layers](dnn-model.md)__
 
     ---
 

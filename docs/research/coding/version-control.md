@@ -1,6 +1,11 @@
-# Version control with Git and GitHub
+# Version control
 
 Version control is crucial for collaborative coding and tracking changes in your projects. This page covers how to set up and use Git and GitHub, including how to work with branches and pull requests for effective collaboration.
+
+!!! abstract "On this page"
+    - **You need**: a [GitHub account](https://github.com/signup). To work in the lab's repositories, the account must be a member of the [HOPLAB-LBP](https://github.com/orgs/HOPLAB-LBP/people) organisation: [Quick start](../../contribute.md) says how to be added.
+    - **You get**: Git installed and configured, a first clone, commit and push, and the routine of branches and pull requests.
+    - **Skip this page** if you only want to edit the wiki in your browser: the easy workflow on the Quick start page needs no Git.
 
 !!! tip "New to Git?"
     If you've never used Git before, start with the [Software Carpentry Git lesson](https://swcarpentry.github.io/git-novice/) or the beginner-friendly [GitHub guide](https://github.blog/developer-skills/github/beginners-guide-to-github-adding-code-to-your-repository/).
@@ -57,6 +62,8 @@ git config --global user.email "youremail@example.com"
 
 === "Command Line (CLI)"
 
+    <div class="steps-list" markdown>
+
     1. **Clone a Repository**:
        ```bash
        git clone https://github.com/your-username/repo-name.git
@@ -72,11 +79,15 @@ git config --global user.email "youremail@example.com"
        git push origin main
        ```
 
+    </div>
+
+    This works in a repository of your own. In a repository of the lab organisation (HOPLAB-LBP) nobody can push to `main`: create a branch and open a pull request, as described in the next section.
+
 ## 4. Working with branches
 
 ### Why use branches?
 
-The `main` branch contains the stable, "official" version of a project. You should **never commit directly to `main`**. Instead, create a **branch** — an independent copy of the codebase where you can make changes without affecting anyone else's work. This way:
+The `main` branch contains the stable, "official" version of a project. In a shared repository, **never commit directly to `main`**. Instead, create a **branch** — an independent copy of the codebase where you can make changes without affecting anyone else's work. This way:
 
 - You can experiment freely without breaking the main version.
 - Multiple people can work on different features at the same time.
@@ -96,6 +107,8 @@ The `main` branch contains the stable, "official" version of a project. You shou
 
 === "Command Line (CLI)"
 
+    <div class="steps-list" markdown>
+
     1. **Create and switch to a new branch**:
        ```bash
        git checkout -b fix/update-fmri-docs
@@ -112,6 +125,8 @@ The `main` branch contains the stable, "official" version of a project. You shou
        ```bash
        git branch -a
        ```
+
+    </div>
 
 !!! tip "Branch naming"
     Use descriptive names that indicate what the branch is for. Common prefixes:
@@ -168,6 +183,8 @@ If others have made changes to `main` while you were working on your branch, you
     git checkout fix/update-fmri-docs
     git merge main
     ```
+
+If the merge stops with a conflict, the same line of a file was probably changed on both branches. GitHub's page on [merge conflicts](https://docs.github.com/en/pull-requests/reference/merge-conflicts) explains how to resolve one.
 
 ### Collaborating on a branch
 
@@ -311,3 +328,8 @@ Once a PR is approved and merged:
 - **Never commit directly to `main`** — always use a branch and a PR.
 
 </div>
+
+## Where next?
+
+- [Advanced workflow](../../contribute/advanced-workflow.md): branches and pull requests step by step, on the wiki itself.
+- [Code DOI (Zenodo + GitHub)](../rdm/RDR_sharing.md#code-doi-zenodo-github): publish the code of a paper.

@@ -1,6 +1,6 @@
-# EEG (Electroencephalography)
+# EEG
 
-We have access to two EEG devices that fall under the NeuroSPACE consortium:
+We have access to two EEG (electroencephalography) devices that fall under the NeuroSPACE consortium:
 
 1. The first one is a mobile EEG system, currently used mostly by the [Neuropsychology Lab](https://www.neuropsychologylab.be/) (PI: [Céline Gillebert](https://www.kuleuven.be/wieiswie/en/person/00049589)).
 
@@ -10,9 +10,15 @@ Information in this section is mostly relevant for the high-resolution EEG syste
 
 If you are just starting out, it might be worthwhile to check out the NeuroSPACE presentation on **"How to get started with an EEG study"**. You can find the slides and all related files in [this Teams folder](https://kuleuven.sharepoint.com/:f:/r/sites/T0005824/Shared%20Documents/General/NeuroSPACE%20meetings/2025-11-10?csf=1&web=1&e=keKzTe) (*access required*).
 
-In Hoplab, we typically set up experiments for multivariate EEG ("Representational Dynamics"). Our standard analysis pipeline is described most in detail in *[Leys et al.](https://jov.arvojournals.org/article.aspx?articleid=2811037)* (2025, JoV) and *[Chen et al.](https://direct.mit.edu/imag/article/doi/10.1162/imag_a_00006/116700/The-representational-dynamics-of-the-animal)* (2023, Imaging Neuroscience). The latter is accompanied by an [OSF archive](https://osf.io/d5egu/) that contains the analysis code to do multivariate analysis with Matlab and the [CosmoMVPA](https://www.cosmomvpa.org/) toolbox.
-
 <div class="grid cards" markdown>
+
+- :simple-github:{ .lg .middle } __Preparing an EEG task__
+
+    ---
+
+    Instructions on how to make your behavioural task EEG-compatible, including sending triggers and using a photocell.
+
+    [:octicons-arrow-right-24: Start scripting](eeg-task.md)
 
 - :octicons-rocket-24:{ .lg .middle } __Data acquisition__
 
@@ -22,22 +28,6 @@ In Hoplab, we typically set up experiments for multivariate EEG ("Representation
 
     [:octicons-arrow-right-24: Get started](eeg-acquisition.md)
 
-- :octicons-tools-24:{ .lg .middle } __Data analysis__
-
-    ---
-
-    Analysis workflow for EEG data.
-
-    [:octicons-arrow-right-24: Start analysing](eeg-analysis.md)
-
-- :simple-github:{ .lg .middle } __Create an EEG task__
-
-    ---
-
-    Instructions on how to make your behavioural task EEG-compatible, including sending triggers and using a photocell.
-
-    [:octicons-arrow-right-24: Start scripting](eeg-task.md)
-
 - :octicons-gear-16:{ .lg .middle } __EEG data preprocessing__
 
     ---
@@ -45,6 +35,14 @@ In Hoplab, we typically set up experiments for multivariate EEG ("Representation
     A simple workflow to preprocess your EEG data, from *raw files* to *epochs*.
 
     [:octicons-arrow-right-24: Preprocess your data](analysis/eeg-preprocessing.md)
+
+- :octicons-tools-24:{ .lg .middle } __EEG data analysis__
+
+    ---
+
+    Analysis workflow for EEG data.
+
+    [:octicons-arrow-right-24: Start analysing](eeg-analysis.md)
 
 </div>
 

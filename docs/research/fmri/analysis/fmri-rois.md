@@ -1,4 +1,20 @@
-# Regions of Interest (ROIs)
+# Regions of interest
+
+<div class="timeline" markdown>
+
+1. [Set up your environment](fmri-setup-env.md)
+2. [BIDS conversion](fmri-bids-conversion.md)
+3. [Pre-processing and quality assessment](fmri-prepocessing-qa.md)
+4. [GLM in SPM](fmri-glm.md)
+5. **Regions of interest** *you are here*
+6. [Multivariate analysis](fmri-mvpa-python.md)
+
+</div>
+
+!!! abstract "On this page"
+    - **You need:** MATLAB with SPM and the MarsBaR toolbox. For functional ROIs you also need a first-level GLM with a contrast for the region.
+    - **You get:** ROI masks as NIfTI files, made in one of three ways: spheres around MNI coordinates, parcels of an atlas, or a mask intersected with each participant's activation.
+    - **Next:** the masks are the input of the multivariate analyses, in [Python](fmri-mvpa-python.md) or [MATLAB](fmri-mvpa.md).
 
 When conducting fMRI analyses, we often focus on specific brain regions based on theoretical or empirical questions. These **Regions of Interest (ROIs)** are defined areas in the brain that we hypothesize to be relevant to a particular cognitive function or task.
 
@@ -8,9 +24,13 @@ By restricting the analysis to ROIs, researchers can improve **statistical power
 
 The following types of ROIs are commonly used in fMRI research:
 
-1. **Anatomical ROIs**: These are based on anatomical landmarks, often derived from standard brain atlases.
-2. **Functional ROIs**: Defined based on brain activation patterns observed in functional localizer tasks.
-3. **Spherical ROIs**: Spheres around specific MNI coordinates, offering a quick, automated way to generate ROIs.
+1. **Anatomical ROIs**: These are based on anatomical landmarks, often derived from standard brain atlases. See [HCP Glasser Parcellation](#hcp-glasser-parcellation-hcp-mmp10) and [Atlas Resources](#atlas-resources-and-functional-databases).
+2. **Functional ROIs**: Defined based on brain activation patterns observed in functional localizer tasks. See [Intersecting ROI Masks with GLM Results](#intersecting-roi-masks-with-glm-results).
+3. **Spherical ROIs**: Spheres around specific MNI coordinates, offering a quick, automated way to generate ROIs. See [Spherical ROIs](#spherical-rois).
+
+---
+
+## Spherical ROIs
 
 ### Example: Creating Spherical ROIs with the GUI
 
@@ -32,7 +52,7 @@ You can create spherical ROIs interactively using the MarsBaR toolbox within SPM
     Enter the sphere radius in millimetres (a common choice is 8–10 mm).
 
 ???+ steps "Label the ROI"
-    Give the ROI a descriptive name (e.g., `ROI-rFFA_radius-10`).
+    Give the ROI a descriptive name (e.g., `hemi-R_label-FFA_radius-10mm`).
 
 ???+ steps "Save the ROI"
     MarsBaR saves ROIs in its own `.mat` format. To convert to NIfTI for use in other tools:
@@ -61,7 +81,7 @@ Below is an example MATLAB script designed to create bilateral ROIs. This script
     % Date: October 2024
 
     % Define output paths and options
-    outRoot = './chess-expertise-2025/results/test';
+    outRoot = './BIDS/derivatives';
     opt = struct();
     opt.space = 'MNI152NLin2009cAsym_res-2'; % Coordinate space
     opt.dir.output = fullfile(outRoot, 'rois'); % Output directory for ROIs
@@ -183,6 +203,9 @@ Below is an example MATLAB script designed to create bilateral ROIs. This script
     ```
 
 This script will output a folder as follow:
+
+??? example "Output folder"
+
     ```bash
     rois
     └── radius_5mm
@@ -238,11 +261,11 @@ The size of the ROIs is defined in millimeters, and is a list of **radii** such 
 
 ---
 
-### HCP Glasser Parcellation (HCP-MMP1.0)
+## HCP Glasser Parcellation (HCP-MMP1.0)
 
 The [Glasser2016 parcellation](https://figshare.com/articles/dataset/HCP-MMP1_0_projected_on_fsaverage/3498446) (HCP-MMP1.0) provides a comprehensive cortical atlas with **180 ROIs per hemisphere**, based on the Human Connectome Project Multi-Modal Parcellation. This parcellation is particularly useful for whole-brain ROI-based analyses such as MVPA, where you want to systematically decode information across all cortical regions.
 
-#### Using the Glasser atlas in MNI space
+### Using the Glasser atlas in MNI space
 
 If you are running your analyses in a common volumetric space (e.g., MNI) — which is the most common approach — you can use a ready-made **MNI volumetric version** of the Glasser atlas provided by AFNI:
 
@@ -251,7 +274,23 @@ If you are running your analyses in a common volumetric space (e.g., MNI) — wh
 
 This atlas can be used directly with your MNI-space beta images (e.g., from fMRIPrep with `MNI152NLin2009cAsym` output space) without any further projection or transformation steps.
 
-#### Projecting the Glasser atlas to subject space
+To make the mask of one region, select its parcel in both hemispheres. The file numbers the left parcels 1 to 180 and the right ones 1001 to 1180:
+
+```python
+from nilearn import image
+
+# Primary visual cortex (V1) is parcel 1 on the left and 1001 on the right.
+# The numbers of the other parcels are in the label table of the atlas file.
+left, right = 1, 1001
+
+atlas = image.load_img("MNI_Glasser_HCP_v1.0.nii.gz")
+# Put the atlas on the grid of your beta images, keeping whole labels.
+atlas = image.resample_to_img(atlas, "beta_0001.nii", interpolation="nearest")
+mask = image.math_img(f"(img == {left}) + (img == {right})", img=atlas)
+mask.to_filename("V1_mask.nii")
+```
+
+### Projecting the Glasser atlas to subject space
 
 If you need higher-fidelity, **subject-specific** ROIs — for instance, when running analyses in native subject space — you can project the Glasser parcellation from `fsaverage` to each individual subject. This involves converting annotation files to labels and mapping them through FreeSurfer's surface registration. The result is a set of volumetric ROIs in each subject's T1 space that respect individual cortical folding patterns.
 
@@ -263,6 +302,54 @@ If you need higher-fidelity, **subject-specific** ROIs — for instance, when ru
     3. Transforms the resulting ROIs into the volumetric spaces used by your analysis (e.g., T1w, MNI).
 
     See the top of the script file for usage notes. An example implementation can be found in the [chess-expertise-2025 repository](https://github.com/costantinoai/chess-expertise-2025).
+
+---
+
+## Atlas Resources and Functional Databases
+
+Beyond the Glasser parcellation used in the examples above, many other atlases and databases can be used to define ROIs:
+
+### Commonly used atlases
+
+| Atlas | Regions | Type | Description | Where to get it |
+|-------|---------|------|-------------|-----------------|
+| **Glasser (HCP-MMP1)** | 360 (cortical) | Multi-modal | 360-region cortical parcellation from the Human Connectome Project. Based on architecture, function, connectivity, and topography. | [MNI volume from AFNI and fsaverage files](#hcp-glasser-parcellation-hcp-mmp10) (see above); [original paper](https://doi.org/10.1038/nature18933) |
+| **Schaefer** | 100–1000 | Functional parcellation | Data-driven parcellations available in 100–1000 region versions. Aligned to the Yeo 7/17 network parcellation. | [GitHub](https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal) |
+| **Harvard-Oxford** | 48 cortical + 21 subcortical | Probabilistic anatomical | Probabilistic atlas based on manual segmentation. Available in cortical and subcortical versions. Distributed with FSL. | Distributed with FSL; also in [nilearn.datasets](https://nilearn.github.io/stable/modules/generated/nilearn.datasets.fetch_atlas_harvard_oxford.html) |
+
+!!! tip "Which atlas to choose?"
+    The choice of atlas depends on your research question. For ROI-based analyses, **Glasser** and **Schaefer** provide finer-grained and more functionally meaningful parcellations. For reporting peak coordinates and comparing with older literature, **Harvard-Oxford** remains a common choice. The [Glasser section](#hcp-glasser-parcellation-hcp-mmp10) above shows how to make a mask from an atlas.
+
+### Atlas repositories
+
+Standard brain atlases are essential for defining ROIs, reporting results, and comparing across studies. Below are commonly used resources:
+
+| Resource | Description | Link |
+|----------|-------------|------|
+| **TemplateFlow** | Centralised repository of brain templates and atlases in standardised spaces (MNI, fsaverage, etc.). Used by fMRIPrep. | [templateflow.org](https://www.templateflow.org/) |
+| **OSF Atlas Collection** | Curated collection of brain atlases and parcellations hosted on OSF. | [osf.io/4mw3a](https://osf.io/4mw3a/) |
+| **neuromaps** | Python toolbox for mapping, transforming, and comparing brain annotations across MNI, fsaverage, and other coordinate systems. | [neuromaps docs](https://netneurolab.github.io/neuromaps/) |
+
+### Functional databases for meta-analytic ROIs
+
+| Database | Description | Link |
+|----------|-------------|------|
+| **NeuroSynth** | Automated meta-analysis platform. Generate activation maps from thousands of studies using keyword search. | [neurosynth.org](https://neurosynth.org/); [meta-analysis with NiMARE](fmri-nimare.md) |
+| **Neuroquery** | Multivariate meta-analysis tool that predicts brain maps from text queries. | [neuroquery.org](https://neuroquery.org/) |
+| **OpenNeuro** | Open repository of neuroimaging datasets. Useful for finding localiser data and task contrasts. | [openneuro.org](https://openneuro.org/) |
+| **Neuroimaging Core Atlas Docs** | Practical guide to working with brain atlases. | [readthedocs](https://neuroimaging-core-docs.readthedocs.io/en/latest/pages/atlases.html) |
+
+!!! tip "Loading atlases in Python"
+    Nilearn provides convenient functions to fetch and load many standard atlases directly:
+
+    ```python
+    from nilearn import datasets
+
+    # Fetch Schaefer 400-region parcellation
+    schaefer = datasets.fetch_atlas_schaefer_2018(n_rois=400)
+    atlas_img = schaefer.maps
+    labels = schaefer.labels
+    ```
 
 ---
 
@@ -310,6 +397,8 @@ The following MATLAB script refines ROIs by intersecting an initial mask (e.g., 
 !!! tip "Finding Contrast Names in SPM"
     To find the exact names of contrasts in an SPM model, load the SPM.mat file and check `SPM.xCon.name`. This allows you to confirm the contrast names required for the `contrastName` field in `roisStruct`.
   
+The sphere script saves its masks on the grid of the reference image, so they can be intersected with the contrast map as they are.
+
 ??? example "Script to Create ROIs from an Image Mask and Statistical Activation Map"
     ```matlab title="intersectROIandGLM.m" linenums="1"
     % MATLAB Script for Creating ROI Files from Activation Maps and Image Masks
@@ -326,24 +415,24 @@ The following MATLAB script refines ROIs by intersecting an initial mask (e.g., 
     
     %% Set Parameters
     % Define paths for data directories, GLM results, MarsBaR, and ROI storage.
-    derivativesDir = '/data/projects/chess/data/BIDS/derivatives';
-    GLMroot = fullfile(derivativesDir, 'SPM/GLM/');
+    derivativesDir = '/path/to/BIDS/derivatives';
+    GLMroot = fullfile(derivativesDir, 'fmriprep-spm/GLM/');
     marsabPath = fullfile(derivativesDir, 'marsbar');
-    roisRoot = fullfile(marsabPath, 'rois-noloc');
+    roisRoot = fullfile(derivativesDir, 'rois'); % The rois folder written by makeROISpheres.m
     outRoot = fullfile(marsabPath, 'rois+loc');
     
     %% Define ROI Details
 
     % Example ROIs: Specify ROI name, path to the image file, task, and contrast name.
     roisStruct(1).roiName = 'FFA';
-    roisStruct(1).roiImgPath = fullfile(roisRoot, 'radius_10/ROI-FFA_radius-10_space-MNI_resampled-to-sub_binary.nii');
+    roisStruct(1).roiImgPath = fullfile(roisRoot, 'radius_10mm/hemi-B_space-MNI152NLin2009cAsym_res-2_radius-10mm_label-FFA.nii');
     roisStruct(1).taskName = 'exp';
     roisStruct(1).contrastName = 'All > Rest';
     roisStruct(1).outFolder = 'radius_10+exp';
 
     % LOC - Objects > Scrambled
     roisStruct(2).roiName = 'LOC';
-    roisStruct(2).roiImgPath = fullfile(roisRoot,'radius_10/ROI-LOC_radius-10_space-MNI_resampled-to-sub_binary.nii');
+    roisStruct(2).roiImgPath = fullfile(roisRoot, 'radius_10mm/hemi-B_space-MNI152NLin2009cAsym_res-2_radius-10mm_label-LOC.nii');
     roisStruct(2).taskName = 'loc';
     roisStruct(2).contrastName = 'Objects > Scrambled';
     roisStruct(2).outFolder = 'radius_10+loc';
@@ -894,47 +983,6 @@ This code generates a new folder containing **subject-specific ROIs**. While pre
 
 ---
 
-Now that you have your beta images (from the GLM) and your ROIs, you have everything you need to run your multi-variate analysis. [--> MVPA in Python](fmri-mvpa-python.md) or [in MATLAB](fmri-mvpa.md)
-
----
-
-## Atlas Resources and Functional Databases
-
-Beyond the Glasser parcellation used in the examples above, many other atlases and databases can be used to define ROIs:
-
-### Commonly used atlases
-
-| Atlas | Regions | Type | Where to get it |
-|-------|---------|------|-----------------|
-| **Glasser (HCP-MMP1)** | 360 (cortical) | Multi-modal | [TemplateFlow](https://www.templateflow.org/) or [original paper](https://doi.org/10.1038/nature18933) |
-| **Schaefer** | 100–1000 | Functional parcellation | [GitHub](https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal) |
-| **Harvard-Oxford** | 48 cortical + 21 subcortical | Probabilistic anatomical | Distributed with FSL; also in [nilearn.datasets](https://nilearn.github.io/stable/modules/generated/nilearn.datasets.fetch_atlas_harvard_oxford.html) |
-
-### Functional databases for meta-analytic ROIs
-
-| Database | Description | Link |
-|----------|-------------|------|
-| **NeuroSynth** | Automated meta-analysis platform. Generate activation maps from thousands of studies using keyword search. | [neurosynth.org](https://neurosynth.org/) |
-| **Neuroquery** | Multivariate meta-analysis tool that predicts brain maps from text queries. | [neuroquery.org](https://neuroquery.org/) |
-| **OpenNeuro** | Open repository of neuroimaging datasets. Useful for finding localiser data and task contrasts. | [openneuro.org](https://openneuro.org/) |
-| **Neuroimaging Core Atlas Docs** | Practical guide to working with brain atlases. | [readthedocs](https://neuroimaging-core-docs.readthedocs.io/en/latest/pages/atlases.html) |
-
-!!! tip "Loading atlases in Python"
-    Nilearn provides convenient functions to fetch and load many standard atlases directly:
-
-    ```python
-    from nilearn import datasets
-
-    # Fetch Schaefer 400-region parcellation
-    schaefer = datasets.fetch_atlas_schaefer_2018(n_rois=400)
-    atlas_img = schaefer.maps
-    labels = schaefer.labels
-    ```
-
-For a broader overview of atlases and templates, see the [Brain Atlases and Templates](../index.md#brain-atlases-and-templates) section on the fMRI landing page.
-
----
-
 ## Extracting Signal from ROIs with Python
 
 As an alternative to the MATLAB workflow above, you can use nilearn to extract signal from ROIs:
@@ -959,3 +1007,7 @@ print(f"Region signals shape: {region_signals.shape}")  # (n_timepoints, n_regio
 ```
 
 For more examples, see the [nilearn masker documentation](https://nilearn.github.io/stable/manipulating_images/masker_objects.html).
+
+---
+
+Now that you have your beta images (from the GLM) and your ROIs, you have everything you need to run your multi-variate analysis. [--> MVPA in Python](fmri-mvpa-python.md) or [in MATLAB](fmri-mvpa.md)

@@ -1,10 +1,15 @@
 # ManGO for active research data
 
-After logging in in [ManGO](https://mango.kuleuven.be/) with your KU Leuven credentials, every researcher should have access to a personal folder within the `Hoplab project`. In your personal folder, you can then create a subfolder per (active) study. If this is not the case, contact [Klara](https://www.kuleuven.be/wieiswie/nl/person/00116743) to create a new folder and set the correct permissions. Check out the [research workflow page](SOPs.md) for more specific guidelines on how to organize your study data in ManGO.
+!!! abstract "On this page"
+    - **You need**: a KU Leuven account and a personal folder in the Hoplab project on ManGO.
+    - **You get**: three ways to reach your data on ManGO: Python scripts that upload and download whole folders, ManGO Ingest for uploads that follow a local folder, and ManGO in your file explorer.
+    - **Skip this page** if you only want to look at what is stored: the [web interface](https://mango.kuleuven.be/) is enough for that.
+
+After logging in in [ManGO](https://mango.kuleuven.be/) with your KU Leuven credentials, every researcher should have access to a personal folder within the `Hoplab project`. In your personal folder, you can then create a subfolder per (active) study. If this is not the case, contact [Klara](https://www.kuleuven.be/wieiswie/nl/person/00116743) to create a new folder and set the correct permissions. Check out the [Study workflow](SOPs.md#2-backup-to-mango) for more specific guidelines on how to organize your study data in ManGO.
 
 ManGO is based on the open source software iRODS. General documentation on ManGO can be found [here](https://rdm-docs.icts.kuleuven.be/mango/index.html). You can interact with ManGO using various interfaces, the easiest of which is the [**web interface**](https://mango.kuleuven.be/). While it gives data managers a good overview of what's on there, it is not meant to process heavy datasets. Therefore, this page will focus on the setup and use of two clients to interact with ManGO, i.e., the **Python-iRODSClient** and **ManGO Ingest**, and is mainly based on the instructions on [this](https://rdm-docs.icts.kuleuven.be/mango/clients/python_client.html) and [this](https://github.com/kuleuven/mango-ingest/blob/development/README.md) page, respectively. Note that there exist other clients to connect to ManGO (e.g., iron CLI Client, iCommands and several SFTP clients), which we won't cover here but you are of course welcome to explore.
 
-If you would like to **make ManGO available in your (Windows) file explorer**, you can do so via ManGO Drive or OwnCloud. We will briefly cover both options in the last section on this page.
+If you would like to **make ManGO available in your (Windows) file explorer**, you can do so via ManGO Drive or OwnCloud. We will briefly cover both options in [the last section on this page](#accessing-mango-through-your-file-explorer).
 
 ## The Python-iRODSClient (PRC)
 
@@ -14,54 +19,57 @@ It is also possible to stream data from ManGO and keep it in memory, rather than
 
 ### Installing and setting up the client
 
-Using a virtual environment keeps things clean and avoids breaking other Python setups. To do so, open a terminal in your project folder and activate it. To avoid issues with KU Leuven policy restrictions, we use Conda for this. If you don't have Conda installed, download and install it from [Conda's official website](https://www.anaconda.com/docs/getting-started/miniconda/main).
+<div class="steps-list" markdown>
 
-```bash
-# create environment
-conda create -n mango_env 
+1. Using a virtual environment keeps things clean and avoids breaking other Python setups. To do so, open a terminal in your project folder and activate it. To avoid issues with KU Leuven policy restrictions, we use Conda for this. If you don't have Conda installed, install Miniforge as described on [Environment & editor setup](../coding/environment-setup.md#setting-up-a-conda-environment).
 
-# activate environment
-conda activate mango_env
-```
+    ```bash
+    # create environment
+    conda create -n mango_env python pip
 
-You should see (mango_env) in your terminal. Now, we can install the Python-iRODSClient and check the installation:
-
-```bash
-# install client
-pip install python-irodsclient
-
-# verify installation
-pip show python-irodsclient
-```
-
-Next, we have to make sure you are logged in to ManGO and your `irods_environment.json` is configured correctly. The Python client needs an environment file that tells it which server to connect to, your username, SSL settings and authentication method. To do so, we have to install the required authentication package:
-
-```bash
-# install authentication package
-pip install mango_auth
-```
-
-Then, go to the "How to connect" page in [the ManGO portal](https://mango.kuleuven.be/) to get your `irods_user_name`, `irods_zone_name` and `irods_host` information. Execute the command below with your own information in your terminal:
-
-```bash
-# log in to mango
-mango_auth <irods_user_name> <irods_zone_name> <irods_host>
-```
-
-!!! Tip
-    To authenticate in a Python shell or within a script file, run the following snippet:
-
-    ```python
-    from mango_auth import iinit
-    iinit("user_name", "zone_name", "host")
-
-    env_file = os.path.expanduser('~/.irods/irods_environment.json')
-    with iRODSSession(irods_env_file=env_file) as session:
-    (...)
+    # activate environment
+    conda activate mango_env
     ```
-            
 
-You will be redirected to your terminal, where you have to click the displayed authentication link. After successful login, an environment file is created at `~/.irods/irods_environment.json`. You now have a connection with the default password duration of 60 hours. However, it is also possible to log in with a password of long duration (7 days) if you have a Linux client environment with iCommands installed (see [this page](https://rdm-docs.icts.kuleuven.be/mango/clients/icommands.html)).
+2. You should see (mango_env) in your terminal. Now, we can install the Python-iRODSClient and check the installation:
+
+    ```bash
+    # install client
+    pip install python-irodsclient
+
+    # verify installation
+    pip show python-irodsclient
+    ```
+
+3. Next, we have to make sure you are logged in to ManGO and your `irods_environment.json` is configured correctly. The Python client needs an environment file that tells it which server to connect to, your username, SSL settings and authentication method. To do so, we have to install the required authentication package:
+
+    ```bash
+    # install authentication package
+    pip install mango_auth
+    ```
+
+4. Then, go to the "How to connect" page in [the ManGO portal](https://mango.kuleuven.be/) to get your `irods_user_name`, `irods_zone_name` and `irods_host` information. For the Hoplab project, the zone name is `ghum` and the host is `ghum.irods.icts.kuleuven.be`. Execute the command below with your own information in your terminal:
+
+    ```bash
+    # log in to mango
+    mango_auth <irods_user_name> <irods_zone_name> <irods_host>
+    ```
+
+    You will be redirected to your terminal, where you have to click the displayed authentication link. After successful login, an environment file is created at `~/.irods/irods_environment.json`. You now have a connection with the default password duration of 60 hours. However, it is also possible to log in with a password of long duration (7 days) if you have a Linux client environment with iCommands installed (see [this page](https://rdm-docs.icts.kuleuven.be/mango/clients/icommands.html)).
+
+    !!! Tip
+        To authenticate in a Python shell or within a script file, run the following snippet:
+
+        ```python
+        from mango_auth import iinit
+        iinit("user_name", "zone_name", "host")
+
+        env_file = os.path.expanduser('~/.irods/irods_environment.json')
+        with iRODSSession(irods_env_file=env_file) as session:
+        (...)
+        ```
+
+</div>
 
 ### Creating a ManGO session and uploading files to iRODS
 
@@ -72,14 +80,14 @@ Before you start, make sure that:
 - You have access to your personal folder on ManGO (do a quick check via the browser)
 - You installed the Python-iRODSClient (see [previous section](#installing-and-setting-up-the-client))
 - You are logged in and your irods_environment.json is configured correctly (see [previous section](#installing-and-setting-up-the-client))
-- Your data is in BIDS format
+- Your data are organised as the [Study workflow](SOPs.md#2-backup-to-mango) asks (`sourcedata/` and `BIDS/`)
 
 Before running the script, make sure to change the following variables:
 
 - `local_path` to your local folder containing the data
 - `collection_path` to the ManGO/iRODS destination folder
 
-!!! warning "Common errors"
+??? failure "Common errors"
     - If you get an error related to `irods_environment.json`, check that all values (especially `irods_authentication_uid`) are correct and make sure numeric values are integers.
     - If the environment file is not found, verify that you are logged in and that the file exists at `~/.irods/irods_environment.json`.
 
@@ -87,95 +95,96 @@ Before running the script, make sure to change the following variables:
     - The name of the folder itself is not uploaded, only its contents. If you want to preserve its name, include it in `collection_path`.
     - The destination collection can already exist. If it does not exist, the script will create it automatically.
 
-```python title="mango_upload.py"
-import os
-import ssl
-from pathlib import Path
-from irods.session import iRODSSession
-from irods.access import iRODSAccess
+??? example "mango_upload.py"
+    ```python
+    import os
+    import ssl
+    from pathlib import Path
+    from irods.session import iRODSSession
+    from irods.access import iRODSAccess
 
-### STEP 1: Locate the iRODS environment file
+    ### STEP 1: Locate the iRODS environment file
 
-try:
-    env_file = os.environ['IRODS_ENVIRONMENT_FILE']
-except KeyError:
-    env_file = os.path.expanduser('~/.irods/irods_environment.json')
+    try:
+        env_file = os.environ['IRODS_ENVIRONMENT_FILE']
+    except KeyError:
+        env_file = os.path.expanduser('~/.irods/irods_environment.json')
 
-if not os.path.exists(env_file):
-    print(f"ERROR: iRODS environment file not found at: {env_file}")
-else:
-    print(f"Using iRODS environment file: {env_file}")
+    if not os.path.exists(env_file):
+        print(f"ERROR: iRODS environment file not found at: {env_file}")
+    else:
+        print(f"Using iRODS environment file: {env_file}")
 
-ssl_context = ssl.create_default_context(purpose=ssl.Purpose.SERVER_AUTH)
-ssl_settings = {'ssl_context': ssl_context}
+    ssl_context = ssl.create_default_context(purpose=ssl.Purpose.SERVER_AUTH)
+    ssl_settings = {'ssl_context': ssl_context}
 
-### STEP 2: Set your paths
+    ### STEP 2: Set your paths
 
-# Local folder or file to upload
-local_path = Path(r"C:\Path\To\Your\BIDS_Folder")
+    # Local folder or file to upload
+    local_path = Path(r"C:\Path\To\Your\BIDS_Folder")
 
-# Destination iRODS collection
-collection_path = "/ghum/home/Hoplab/YourName/YourStudy"
+    # Destination iRODS collection
+    collection_path = "/ghum/home/Hoplab/YourName/YourStudy"
 
-if not local_path.exists():
-    print(f"ERROR: Local path does not exist: {local_path}")
-else:
-    print(f"Local path found: {local_path}")
+    if not local_path.exists():
+        print(f"ERROR: Local path does not exist: {local_path}")
+    else:
+        print(f"Local path found: {local_path}")
 
-### STEP 3: Create iRODS session and upload folder
+    ### STEP 3: Create iRODS session and upload folder
 
-if local_path.exists() and os.path.exists(env_file):
+    if local_path.exists() and os.path.exists(env_file):
 
-    with iRODSSession(irods_env_file=env_file, **ssl_settings) as session:
+        with iRODSSession(irods_env_file=env_file, **ssl_settings) as session:
 
-        # Ensure collection exists
-        try:
-            session.collections.get(collection_path)
-            print(f"Collection exists: {collection_path}")
-        except Exception:
-            print(f"Creating collection: {collection_path}")
-            session.collections.create(collection_path, recurse=True)
+            # Ensure collection exists
+            try:
+                session.collections.get(collection_path)
+                print(f"Collection exists: {collection_path}")
+            except Exception:
+                print(f"Creating collection: {collection_path}")
+                session.collections.create(collection_path, recurse=True)
 
-        # Upload directory contents
-        if local_path.is_dir():
+            # Upload directory contents
+            if local_path.is_dir():
 
-            for file_path in local_path.rglob('*'):
-                if file_path.is_file():
-                    # Create the relative path structure
-                    relative_path = file_path.relative_to(local_path)
-                    irods_file_path = f"{collection_path}/{relative_path.as_posix()}"
-        
-                    # Create parent collections if needed
-                    parent_collection = "/".join(irods_file_path.split("/")[:-1])
-                    try:
-                        session.collections.get(parent_collection)
-                    except Exception:
-                        session.collections.create(parent_collection, recurse=True)
+                for file_path in local_path.rglob('*'):
+                    if file_path.is_file():
+                        # Create the relative path structure
+                        relative_path = file_path.relative_to(local_path)
+                        irods_file_path = f"{collection_path}/{relative_path.as_posix()}"
 
-                    try:
-                        session.data_objects.put(str(file_path), irods_file_path)
-                        print(f"Uploaded: {file_path.name}")
-                    except Exception as e:
-                        print(f"Error uploading {file_path.name}: {e}")
+                        # Create parent collections if needed
+                        parent_collection = "/".join(irods_file_path.split("/")[:-1])
+                        try:
+                            session.collections.get(parent_collection)
+                        except Exception:
+                            session.collections.create(parent_collection, recurse=True)
 
-        # Upload single file
-        else:
-            session.data_objects.put(str(local_path), collection_path)
-            print(f"Uploaded: {local_path.name}")
+                        try:
+                            session.data_objects.put(str(file_path), irods_file_path)
+                            print(f"Uploaded: {file_path.name}")
+                        except Exception as e:
+                            print(f"Error uploading {file_path.name}: {e}")
 
-        print(f"\nFinished processing {local_path}")
+            # Upload single file
+            else:
+                session.data_objects.put(str(local_path), collection_path)
+                print(f"Uploaded: {local_path.name}")
 
-        # Optional: set permissions on the collection (adjust user details and permission type)
-        try:
-            access = iRODSAccess("read", collection_path, "USERNAME")
-            session.acls.set(access, recursive = True)
-            print(f"Set read permissions for USERNAME on {collection_path}")
-        except Exception as e:
-            print(f"Note: Could not set permissions: {e}")
+            print(f"\nFinished processing {local_path}")
 
-else:
-    print("Cannot proceed: check that both local_path and iRODS environment file exist.")
-```
+            # Optional: set permissions on the collection (adjust user details and permission type)
+            try:
+                access = iRODSAccess("read", collection_path, "USERNAME")
+                session.acls.set(access, recursive = True)
+                print(f"Set read permissions for USERNAME on {collection_path}")
+            except Exception as e:
+                print(f"Note: Could not set permissions: {e}")
+
+    else:
+        print("Cannot proceed: check that both local_path and iRODS environment file exist.")
+    ```
 
 ### Downloading files from iRODS
 
@@ -194,120 +203,121 @@ Before running the script, make sure to change the following variables:
 - `LOCAL_DEST` = your local folder you want to download to
 - `THREADS` = set the number of parallel downloads (4-8 is usually safe)
 
-!!! warning "Common errors"
+??? failure "Common errors"
     - If you get an error related to `irods_environment.json`, check that all values (especially `irods_authentication_uid`) are correct and make sure numeric values are integers.
     - If the environment file is not found, verify that you are logged in and that the file exists at `~/.irods/irods_environment.json`.
 
 !!! Tip
     - The name of the folder itself is not downloaded, only its contents. If you want to preserve its name, include it in `LOCAL_DEST`.
-    - The destination collection can already exist. If it does not exist, the script will create it automatically.
+    - The destination folder can already exist. If it does not exist, the script will create it automatically.
 
-```python title="mango_download.py"
-"""
-Download a full ManGO (iRODS) folder to your computer using parallel downloads.
-
-WHAT THIS SCRIPT DOES
-- connects to ManGO using your irods_environment.json
-- downloads all files in the specified collection
-- recreates the same folder structure locally
-- skips files that already exist with the same size
-- uses multiple threads to download several files at once
-"""
-
-import os
-import ssl
-from pathlib import Path
-from irods.session import iRODSSession
-from concurrent.futures import ThreadPoolExecutor
-
-# -------------------------
-# STEP 1 — CONFIG
-# -------------------------
-
-# ManGO folder you want to download FROM
-IRODS_COLLECTION = "/ghum/home/Hoplab/YourName/YourStudy"
-
-# Local folder you want to download TO
-LOCAL_DEST = Path(r"C:\Path\To\Your\BIDS_Folder")
-
-# Set number of parallel downloads (4–8 is usually safe)
-THREADS = 4
-
-# -------------------------
-# STEP 2 — FIND YOUR IRODS LOGIN FILE
-# -------------------------
-
-env_file = os.environ.get(
-    "IRODS_ENVIRONMENT_FILE",
-    os.path.expanduser("~/.irods/irods_environment.json")
-)
-
-if not os.path.exists(env_file):
-    raise RuntimeError(f"irods_environment.json not found: {env_file}")
-
-# -------------------------
-# STEP 3 — FUNCTION TO GATHER FILES
-# -------------------------
-
-def gather_files(session, collection, local_folder, tasks):
+??? example "mango_download.py"
+    ```python
     """
-    Recursively collect all files in the collection and subcollections.
+    Download a full ManGO (iRODS) folder to your computer using parallel downloads.
+
+    WHAT THIS SCRIPT DOES
+    - connects to ManGO using your irods_environment.json
+    - downloads all files in the specified collection
+    - recreates the same folder structure locally
+    - skips files that already exist with the same size
+    - uses multiple threads to download several files at once
     """
-    local_folder.mkdir(parents=True, exist_ok=True)
 
-    for obj in collection.data_objects:
-        local_file = local_folder / obj.name
-        tasks.append((obj, local_file))
+    import os
+    import ssl
+    from pathlib import Path
+    from irods.session import iRODSSession
+    from concurrent.futures import ThreadPoolExecutor
 
-    for sub in collection.subcollections:
-        sub_local = local_folder / sub.name
-        gather_files(session, session.collections.get(sub.path), sub_local, tasks)
+    # -------------------------
+    # STEP 1 — CONFIG
+    # -------------------------
 
-# -------------------------
-# STEP 4 — FUNCTION TO DOWNLOAD ONE FILE
-# -------------------------
+    # ManGO folder you want to download FROM
+    IRODS_COLLECTION = "/ghum/home/Hoplab/YourName/YourStudy"
 
-def download_one(session, obj, target):
-    """
-    Download a single file if it doesn't exist or is incomplete.
-    """
-    target.parent.mkdir(parents=True, exist_ok=True)
+    # Local folder you want to download TO
+    LOCAL_DEST = Path(r"C:\Path\To\Your\BIDS_Folder")
 
-    if target.exists() and target.stat().st_size == obj.size:
-        return f"OK already exists: {target}"
+    # Set number of parallel downloads (4–8 is usually safe)
+    THREADS = 4
 
-    try:
-        session.data_objects.get(obj.path, str(target))
-        return f"Downloaded: {obj.name}"
-    except Exception as e:
-        return f"Error downloading {obj.name}: {e}"
+    # -------------------------
+    # STEP 2 — FIND YOUR IRODS LOGIN FILE
+    # -------------------------
 
-# -------------------------
-# STEP 5 — CONNECT AND START
-# -------------------------
+    env_file = os.environ.get(
+        "IRODS_ENVIRONMENT_FILE",
+        os.path.expanduser("~/.irods/irods_environment.json")
+    )
 
-ssl_context = ssl.create_default_context()
+    if not os.path.exists(env_file):
+        raise RuntimeError(f"irods_environment.json not found: {env_file}")
 
-with iRODSSession(irods_env_file=env_file, ssl_context=ssl_context) as session:
+    # -------------------------
+    # STEP 3 — FUNCTION TO GATHER FILES
+    # -------------------------
 
-    root = session.collections.get(IRODS_COLLECTION)
+    def gather_files(session, collection, local_folder, tasks):
+        """
+        Recursively collect all files in the collection and subcollections.
+        """
+        local_folder.mkdir(parents=True, exist_ok=True)
 
-    # Gather all tasks first
-    tasks = []
-    gather_files(session, root, LOCAL_DEST, tasks)
+        for obj in collection.data_objects:
+            local_file = local_folder / obj.name
+            tasks.append((obj, local_file))
 
-    # Print total files found
-    print(f"Total files found: {len(tasks)}")
-    print(f"Starting download with {THREADS} threads...\n")
+        for sub in collection.subcollections:
+            sub_local = local_folder / sub.name
+            gather_files(session, session.collections.get(sub.path), sub_local, tasks)
 
-    # Download in parallel
-    with ThreadPoolExecutor(max_workers=THREADS) as pool:
-        futures = [pool.submit(download_one, session, obj, tgt) for obj, tgt in tasks]
-        for f in futures:
-            print(f.result())
+    # -------------------------
+    # STEP 4 — FUNCTION TO DOWNLOAD ONE FILE
+    # -------------------------
 
-print("\nFinished download.")
-```
+    def download_one(session, obj, target):
+        """
+        Download a single file if it doesn't exist or is incomplete.
+        """
+        target.parent.mkdir(parents=True, exist_ok=True)
+
+        if target.exists() and target.stat().st_size == obj.size:
+            return f"OK already exists: {target}"
+
+        try:
+            session.data_objects.get(obj.path, str(target))
+            return f"Downloaded: {obj.name}"
+        except Exception as e:
+            return f"Error downloading {obj.name}: {e}"
+
+    # -------------------------
+    # STEP 5 — CONNECT AND START
+    # -------------------------
+
+    ssl_context = ssl.create_default_context()
+
+    with iRODSSession(irods_env_file=env_file, ssl_context=ssl_context) as session:
+
+        root = session.collections.get(IRODS_COLLECTION)
+
+        # Gather all tasks first
+        tasks = []
+        gather_files(session, root, LOCAL_DEST, tasks)
+
+        # Print total files found
+        print(f"Total files found: {len(tasks)}")
+        print(f"Starting download with {THREADS} threads...\n")
+
+        # Download in parallel
+        with ThreadPoolExecutor(max_workers=THREADS) as pool:
+            futures = [pool.submit(download_one, session, obj, tgt) for obj, tgt in tasks]
+            for f in futures:
+                print(f.result())
+
+    print("\nFinished download.")
+    ```
 
 ## ManGO Ingest
 
@@ -340,7 +350,7 @@ We'll guide you through the setup, but if you want more information, here are a 
 
 1. Download the [mango-ingest development branch](https://github.com/kuleuven/mango-ingest/tree/development) and unzip it into: `C:\Workdir\MyApps`
 
-2. Open a command prompt and navigate
+2. Open a command prompt (Windows) and navigate
 
     ```bash
     cd "C:\Workdir\MyApps\mango-ingest-development"
@@ -360,7 +370,7 @@ We'll guide you through the setup, but if you want more information, here are a 
 
     ```bash
     # install mango-ingest
-    python -m pip install -e mango-ingest-development
+    python -m pip install -e .
 
     # check installation
     python -m pip list
@@ -387,6 +397,20 @@ We'll guide you through the setup, but if you want more information, here are a 
 
 </div>
 
+On macOS or Linux, use your own folder in place of `C:\Workdir\MyApps` and activate with `. venv/bin/activate`; the other commands are the same.
+
+### Quick rule of thumb
+
+Use:
+
+```bash
+-nw -r --verify-checksum
+```
+
+when you want a **safe one-time upload of a full dataset**.
+
+Omit `-nw` when you want **continuous automatic syncing** during ongoing data collection.
+
 ### Command options explained
 
 | Category | Option | Description |
@@ -406,18 +430,6 @@ We'll guide you through the setup, but if you want more information, here are a 
 | Metadata | `--md-path REGEX` | Extracts metadata from folder names |
 
 For advanced metadata examples, see [`doc/examples/extract_metadata.py`](https://github.com/kuleuven/mango-ingest/blob/development/doc/examples/extract_metadata.py).
-
-### Quick rule of thumb
-
-Use:
-
-```bash
--nw -r --verify-checksum
-```
-
-when you want a **safe one-time upload of a full dataset**.
-
-Omit `-nw` when you want **continuous automatic syncing** during ongoing data collection.
 
 ## Accessing ManGO through your file explorer
 

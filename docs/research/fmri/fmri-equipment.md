@@ -1,6 +1,6 @@
 # MR11 equipment reference
 
-This page describes the equipment you use around **MR11**, the Siemens MAGNETOM Cima.X 3T research scanner at UZ Leuven Gasthuisberg. For the step-by-step session, see the [Scanning procedure](fmri-procedure.md). For the 7T in Brussels, see [Flanders 7T](fmri-7t.md).
+This page describes the equipment you use around **MR11**, the Siemens MAGNETOM Cima.X 3T research scanner at UZ Leuven Gasthuisberg. For the step-by-step session, see the [MR11 scanning procedure](fmri-procedure.md). For the 7T in Brussels, see [Flanders 7T](fmri-7t.md).
 
 !!! tip "For detailed information, go to the radiology wiki"
     The manuals and photos of each device are on the radiology wiki, under *Peripheral Equipment › MR11 - Cima.X 3T* (stimulus PC, trigger box and buttons, in-room screen, audio system). This page keeps what you need to program and run an experiment.
@@ -28,7 +28,7 @@ This page describes the equipment you use around **MR11**, the Siemens MAGNETOM 
 The hospital stimulus PC stands in the console room. It is the standard computer for presenting stimuli at MR11.
 
 ??? deflist "Login"
-    Login details are in the [contact and passwords document](https://kuleuven.sharepoint.com/:w:/r/sites/T0005824-Hoplab/_layouts/15/Doc.aspx?sourcedoc=%7B5F0ACBA0-431D-45EE-BB84-4DAF31531222%7D&file=Contact%20information%2C%20usernames%20and%20passwords.docx&action=default&mobileredirect=true) in the Hoplab Teams folder and on the radiology wiki (*Stimulus PC* page). Do not copy them anywhere public.
+    Login details are in the [contact and passwords document](https://kuleuven.sharepoint.com/:w:/r/sites/T0005824-Hoplab/_layouts/15/Doc.aspx?sourcedoc=%7B5F0ACBA0-431D-45EE-BB84-4DAF31531222%7D&file=Contact%20information%2C%20usernames%20and%20passwords.docx&action=default&mobileredirect=true) :material-lock:{ .status-icon title="Lab members only" } in the Hoplab Teams folder and on the radiology wiki (*Stimulus PC* page). Do not copy them anywhere public.
 
     !!! tip "Password not accepted?"
         If the password is not accepted, check for a **qwerty-azerty** keyboard mismatch. Press `alt+shift` and ensure **EN** is selected on the login screen.
@@ -44,7 +44,7 @@ The hospital stimulus PC stands in the console room. It is the standard computer
 
     The displays can be set to *extend* or *duplicate* in Windows settings. In both modes, the participant screen is **screen 1**. In PsychoPy Builder, set it under *Experiment settings › Screen*.
 
-??? deflist "House rules"
+???+ deflist "House rules"
     <div class="dont-list" markdown>
 
     Don't
@@ -125,10 +125,10 @@ The participant sees the stimuli on a **Cambridge Research Systems BOLDscreen 32
 | Screen width × height | 698.4 × 392.9 mm (active area, BOLDscreen 32 UHD user guide) |
 | Eye-to-screen distance | 1850 mm (used in lab experiments; image size checked in the scanner) |
 
-!!! info "Visual angles"
-    Use the width (698.4 mm) and eye-to-screen distance (1850 mm) above to compute visual angles. Lab experiments force 1920 × 1080 from the script, compute the number of pixels per degree from the resolution, width and distance, and size the stimuli from that; the image size measured on the screen in the scanner matched. The panel itself is 4K and rescales other inputs, so always size stimuli from the resolution your script actually uses. To verify your own script, follow [Check your visual angles](#check-your-visual-angles).
+- **[End of session](fmri-procedure.md#after-scanning)**: switch the screen off. The last user of the day puts the cover on the screen in the magnet room (the cover lies on its base).
 
-- **End of session**: switch the screen off. The last user of the day puts the cover on the screen in the magnet room (the cover lies on its base).
+!!! info "Visual angles"
+    Use the width (698.4 mm) and eye-to-screen distance (1850 mm) above to compute visual angles. Lab experiments force 1920 × 1080 from the script, compute the number of pixels per degree from the resolution, width and distance, and size the stimuli from that; the image size measured on the screen in the scanner matched. For anything but small stimuli near the centre, convert with the exact formula of step 4 below. The panel itself is 4K and rescales other inputs, so always size stimuli from the resolution your script actually uses. To verify your own script, follow [Check your visual angles](#check-your-visual-angles).
 
 ### Check your visual angles
 
@@ -142,7 +142,7 @@ Do this once in a test session (phantom or pilot) to verify your own script on t
 
 </div>
 
-The lab's fMRI task template does step 4 with `degToPix` (sizes) and `eccToPix` (positions away from the centre).
+The lab's [fMRI task template](https://github.com/HOPLAB-LBP/fMRI-task-template) does step 4 with `degToPix` (sizes) and `eccToPix` (positions away from the centre).
 
 --8<-- "includes/visual-angles.md:calculator"
 
@@ -152,7 +152,9 @@ The lab's fMRI task template does step 4 with `degToPix` (sizes) and `eccToPix` 
 
 --8<-- "includes/visual-angles.md:psychopy"
 
-### Connecting a laptop
+---
+
+## Connecting a laptop
 
 You may present stimuli from a laptop instead of the stimulus PC, **after approval of the MRI Safety Officer** (Ron Peeters). Steps used by lab members so far:
 
@@ -165,7 +167,7 @@ You may present stimuli from a laptop instead of the stimulus PC, **after approv
 </div>
 
 !!! tip "Display set-up"
-    Use one screen where possible: the in-room screen only, with the laptop's own screen off. Otherwise, use *Duplicate* in Windows, with both screens at 1920 × 1080, 60 Hz. Before scanning, make sure the Psychtoolbox synchronisation tests or the PsychoPy frame-timing checks run without errors: sync errors usually mean the timing is off, often because more than one screen is in use. Some users have run their task with an extended desktop, but they reported sync errors.
+    Use one screen where possible: the in-room screen only, with the laptop's own screen off. Otherwise, use *Duplicate* in Windows, with both screens at 1920 × 1080, 60 Hz. Before scanning, make sure the Psychtoolbox synchronisation tests or the PsychoPy frame-timing checks run without errors: sync errors usually mean the timing is off, often because more than one screen is in use. Some users have run their task with an extended desktop, but they reported sync errors. On one lab laptop Duplicate gave no image and Extend worked; if that happens, use Extend and run the timing checks before you scan.
 
 ---
 

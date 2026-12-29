@@ -37,7 +37,7 @@ Fine-tuning starts from a network that already learned useful features on ImageN
 
 ## 1. Load the sprites and split them
 
-Our sprites are far from photographs, and ResNet-50 does not recognise them (see [the previous page](dnn-setup.md#4-run-the-model-on-the-sprites)). It calls the cat, the banana and the pizza a picket fence, with at most 12% confidence. Here we teach it our three categories, critters, food and spooky things, and test it on sprites it has never seen. Every category appears on every scene and in every position, so the network has to learn the sprites themselves.
+Our sprites are far from photographs, and ResNet-50 does not recognise them (see [the previous page](dnn-setup.md#3-run-the-model-on-the-sprites)). It calls the cat, the banana and the pizza a picket fence, with at most 12% confidence. Here we teach it our three categories, critters, food and spooky things, and test it on sprites it has never seen. Every category appears on every scene and in every position, so the network has to learn the sprites themselves.
 
 ```python
 from pathlib import Path
@@ -133,7 +133,7 @@ print(test_rows.groupby("category")["sprite"].unique())  # (2)!
 
 Every choice you tune, such as the number of epochs or the learning rate, has to be made without looking at the test sprites. Score the final model on them once.
 
-!!! tip "Your own stimuli: training on the images of an fMRI study"
+??? tip "Your own stimuli: training on the images of an fMRI study"
     **Why train on them.** To give a network the categories or the task of your experiment, for example to test whether a network trained to tell your categories apart matches the brain better than an off-the-shelf one. A stimulus set has tens to a few hundred images, so fine-tune rather than train from scratch, unless your images are far from photographs.
 
     **How to split them.** The same two rules hold:
@@ -238,13 +238,15 @@ To compare the strategies, we ran this code with each of the alternatives switch
 
 ![Accuracy on the test sprites over training for the four strategies](../../assets/dnn/dnn-finetune-results.png)
 
-Averaged over three seeds, every strategy recognises the category of a new sprite more often than chance (33%), and none comes close to the training sprites. After 40 epochs, the head only is at 63% on the test sprites, the last layers at 61%, the whole network at 50% and training from scratch at 53%. The seeds differ by up to 19 points (from scratch ends between 42% and 61%), and with six test sprites one sprite moves the score by 17 points, so the ranking is not reliable. Before training, at epoch 0, every strategy is near chance, because the output layer starts random. The head only and the last layers pass 50% within five epochs and the whole network within ten, while training from scratch stays near chance for about five epochs and climbs more slowly.
+Averaged over three seeds, every strategy recognises the category of a new sprite more often than chance (33%), and none comes close to the training sprites. After 40 epochs, the head only is at 63% on the test sprites, the last layers at 61%, the whole network at 50% and training from scratch at 53%. The seeds differ by up to 19 points (from scratch ends between 42% and 61%), and with six test sprites one sprite moves the score by 17 points, so the ranking is not reliable.
+
+Before training, at epoch 0, every strategy is near chance, because the output layer starts random. The head only and the last layers pass 50% within five epochs and the whole network within ten, while training from scratch stays near chance for about five epochs and climbs more slowly.
 
 Eighteen sprites are too few for a network to learn what makes a critter a critter. The scenes and positions no longer give the category away, so the network has to generalise from the sprites alone, and with this little data it mostly memorises them.
 
 On natural images, fine-tuning has a clear advantage, in training time and often in accuracy. A pretrained network has already learned features that extract meaning from images, and the statistics of natural images, so it starts close to a good solution for a visual task and only has to adjust. A network trained from scratch has to learn all of this from your images alone.
 
-!!! tip "Want to train on real photos?"
+??? tip "Want to train on real photos?"
     The code above works on any image dataset. For photos, load the images with `ImageFolder` instead of the manifest.
 
     - [Imagenette](https://github.com/fastai/imagenette) has ten easy ImageNet classes, 99 MB at 160 pixels (Apache-2.0), and is small enough for a laptop.
@@ -281,14 +283,14 @@ On natural images, fine-tuning has a clear advantage, in training time and often
 
 ## 3. Save the network
 
-The network trained above has seen only the training sprites. Save its weights for the next pages, together with the list of test images, which are the images to use when you compare the network with the brain.
+The network trained above has seen only the training sprites. Save its weights for [the next pages](dnn-extract.md#1-load-the-model-and-find-its-layers), together with the list of test images, which are the images to use when you [compare the network with the brain](dnn-compare.md#good-practice).
 
 ```python
 torch.save(model.state_dict(), "sprite_resnet50.pt")  # (1)!
 test_rows[["image_id", "sprite", "category"]].to_csv("sprite_resnet50_test_images.csv", index=False)
 ```
 
-1. The file holds the weights without the architecture. To load it, build the same network first, as in [Extract activations](dnn-extract.md#4-save-them-with-the-image-order) (box "Your own trained model").
+1. The file holds the weights without the architecture. To load it, build the same network first, as in [Extract activations](dnn-extract.md#1-load-the-model-and-find-its-layers) (box "Your own trained model").
 
 ---
 
@@ -314,7 +316,7 @@ test_rows[["image_id", "sprite", "category"]].to_csv("sprite_resnet50_test_image
     - **Checkpoints:** save the model and optimiser state every epoch, so a crashed or time-limited job can resume.
     - **Speed:** mixed precision (`torch.autocast`) roughly halves memory use and time on recent GPUs.
     - **Smoke test:** before a long run, train for a few batches on a tiny subset to catch errors in minutes instead of hours.
-    - **Compute:** long trainings belong on a GPU server or on the VSC cluster ([HPC page](../fmri/analysis/fmri-hpc.md)), submitted as a batch job.
+    - **Compute:** long trainings belong on a GPU server or on the VSC cluster (see [fMRIPrep on the HPC](../fmri/analysis/fmri-hpc.md) and the VSC guide [Submit to a GPU node](https://docs.vscentrum.be/leuven/wice_quick_start.html#submit-to-a-gpu-node)), submitted as a batch job.
 
 ---
 

@@ -1,4 +1,4 @@
-# Behavioural task scripts
+# Behavioural tasks
 
 This page provides links to external resources and repositories for scripts and templates to design and run behavioural experiments. These templates serve as starting points for developing tasks used in Hoplab.
 
@@ -23,7 +23,7 @@ Templates are organized into two sections:
 
     This paradigm can also be implemented on-site. The link below refers to a Teams repository with a manual and code written in Matlab for on-site experiments. This code was for example used by [Bracci et al. (2015)](https://www.jneurosci.org/content/35/38/12977).
 
-    [:octicons-arrow-right-24: Learn more](https://kuleuven.sharepoint.com/:f:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/Behaviour/Inverse%20MDS?csf=1&web=1&e=pBDTz3)
+    [:octicons-arrow-right-24: Learn more](https://kuleuven.sharepoint.com/:f:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/Behaviour/Inverse%20MDS?csf=1&web=1&e=pBDTz3) :material-lock:{ .status-icon title="Lab members only" }
 
 - :material-mouse:{ .lg .middle } **Mouse tracker task**  
 
@@ -60,7 +60,7 @@ Templates are organized into two sections:
 </div>
 
 !!! tip "Setting up your experiment"
-    For instructions on deploying these tasks online or running them on-site, see [Experimental setup](experimental-setup/index.md).
+    For instructions on deploying these tasks online or running them on-site, see [Set up your experiment](experimental-setup/index.md). For a task that runs with EEG, see [Preparing an EEG task](../eeg/eeg-task.md).
 
 <!--
 -->

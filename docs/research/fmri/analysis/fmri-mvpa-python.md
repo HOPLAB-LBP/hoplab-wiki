@@ -1,11 +1,22 @@
-# Multivariate analysis in Python: RSA and decoding from an SPM GLM
+# Multivariate analysis - Python
+
+<div class="timeline" markdown>
+
+1. [Set up your environment](fmri-setup-env.md)
+2. [BIDS conversion](fmri-bids-conversion.md)
+3. [Pre-processing and quality assessment](fmri-prepocessing-qa.md)
+4. [GLM in SPM](fmri-glm.md)
+5. [Regions of interest](fmri-rois.md)
+6. **Multivariate analysis** *6a. Python*
+
+</div>
 
 !!! abstract "On this page"
     - **You need:** the standard SPM12 first-level folder of each participant (one beta per condition and run), ROI masks in the same space, and a table that describes your conditions.
     - **You get:** RSA with [rsatoolbox](https://rsatoolbox.readthedocs.io/) and decoding with [scikit-learn](https://scikit-learn.org/), per participant and for the group, with the reasons behind each step.
     - **Prefer MATLAB?** The same analyses with CoSMoMVPA are on the [MATLAB page](fmri-mvpa.md).
 
-The code on this page works on any study that has a standard SPM first-level folder per participant. To run it on your data, you change the settings in step 1 and write a condition table; nothing else on the page refers to a particular design.
+The code on this page works on any study that has a standard SPM first-level folder per participant. To [run it on your data](#good-practice), you change the settings in step 1 and write a condition table; nothing else on the page refers to a particular design.
 
 As an example we use the design of a study in the lab, in which chess players viewed 40 chessboards in the scanner ([chess-expertise-2025](https://github.com/costantinoai/chess-expertise-2025)). The data are simulated, but they are real SPM output: SPM12 fitted the GLM of every participant to simulated runs with the study's timing, and wrote the usual `SPM.mat`, `beta_*.nii`, `mask.nii` and `ResMS.nii`.
 
@@ -76,7 +87,7 @@ project/
 
     If your GLM models each trial separately (least-squares-all or least-squares-separate), average the trial betas of each condition within each run first, or give the trials of one condition the same name.
 
-Install the packages in a [fresh environment](../../coding/index.md):
+Install the packages in a [fresh environment](../../coding/environment-setup.md#setting-up-a-conda-environment):
 
 ```bash
 pip install rsatoolbox==0.3.2 neuroimagingtools nibabel nilearn scikit-learn pingouin pandas matplotlib
@@ -640,7 +651,9 @@ plt.show()
 
 In DLPFC, both RDMs have dark blocks along the diagonal: boards with the same strategy evoke more similar patterns. The blocks are sharper with crossnobis. In V1, crossnobis shows faint diagonal lines where each board meets its twin; with 1 − r they are hard to see. The RDM of a single participant is noisy, so this is about as much structure as you can expect to see in one.
 
-### Look at the RDMs before testing them
+---
+
+## Look at the RDMs before testing them
 
 Before testing any model, look at the mean RDM of each region and its MDS: it builds an intuition for what the region represents, and for what the tests in the next steps will find. Multidimensional scaling (MDS) places every condition as a point in two dimensions so that the distances between the points follow the RDM as closely as possible: conditions with a small distance end up close together, and a block of small distances becomes a cluster. The [DNN tutorial](../../dnn/dnn-compare.md#look-at-your-rdms) explains how to read the two side by side.
 
@@ -850,57 +863,61 @@ Both distances find the same three effects, each with an FDR-corrected p below .
 
 The figure shows the results for both distances: the mean fit of each model with its 95% confidence interval across participants (not corrected for multiple comparisons), every participant as a dot, the noise ceiling as a grey band (explained below), and a star where the FDR-corrected test against 0 is significant.
 
-```python
-MODEL_COLOURS = plt.cm.Set2.colors  # one colour per model
-k = len(models)
+??? example "Plot the RSA results"
 
-fig, axes = plt.subplots(1, 2, figsize=(4.6 * len(ROIS), 4), sharey=True)
+    ```python
+    MODEL_COLOURS = plt.cm.Set2.colors  # one colour per model
+    k = len(models)
 
-for ax, distance in zip(axes, ["1 - r", "crossnobis"]):
-    for r, roi in enumerate(ROIS):
-        result = results[roi, distance]
-        x = r * (k + 1) + np.arange(k)  # one position per model, a gap between regions
+    fig, axes = plt.subplots(1, 2, figsize=(4.6 * len(ROIS), 4), sharey=True)
 
-        # The noise ceiling: a grey band behind this region's bars
-        lower, upper = result.noise_ceiling
-        ax.fill_between([x[0] - 0.5, x[-1] + 0.5], lower, upper, color="grey", alpha=0.2, lw=0)
+    for ax, distance in zip(axes, ["1 - r", "crossnobis"]):
+        for r, roi in enumerate(ROIS):
+            result = results[roi, distance]
+            x = r * (k + 1) + np.arange(k)  # one position per model, a gap between regions
 
-        # The mean fit of each model, with its 95% confidence interval
-        means = result.get_means()
-        ci_low, ci_high = result.get_errorbars("ci")  # (1)!
-        ax.bar(x, means, color=MODEL_COLOURS[:k], width=0.75)
-        ax.errorbar(x, means, yerr=[ci_low, ci_high], fmt="none", ecolor="black", lw=1.2, capsize=3)
+            # The noise ceiling: a grey band behind this region's bars
+            lower, upper = result.noise_ceiling
+            ax.fill_between([x[0] - 0.5, x[-1] + 0.5], lower, upper, color="grey", alpha=0.2, lw=0)
 
-        # Every participant as a dot
-        for xi, fits in zip(x, result.evaluations[0]):
-            jitter = np.linspace(-0.18, 0.18, len(fits))
-            ax.scatter(xi + jitter, fits, s=9, color="black", alpha=0.6, zorder=3)
+            # The mean fit of each model, with its 95% confidence interval
+            means = result.get_means()
+            ci_low, ci_high = result.get_errorbars("ci")  # (1)!
+            ax.bar(x, means, color=MODEL_COLOURS[:k], width=0.75)
+            ax.errorbar(x, means, yerr=[ci_low, ci_high], fmt="none", ecolor="black", lw=1.2, capsize=3)
 
-        # A star above every model whose fit is above 0 (FDR-corrected, step 7)
-        for xi, model, top in zip(x, models, means + ci_high):
-            p = rsa_stats.query("roi == @roi and distance == @distance and model == @model.name")["p FDR"].iloc[0]
-            if p < 0.05:
-                ax.text(xi, top + 0.02, "*", ha="center", va="bottom", fontsize=14)  # (2)!
+            # Every participant as a dot
+            for xi, fits in zip(x, result.evaluations[0]):
+                jitter = np.linspace(-0.18, 0.18, len(fits))
+                ax.scatter(xi + jitter, fits, s=9, color="black", alpha=0.6, zorder=3)
 
-    # One label per region, under its group of bars
-    ax.set_xticks([r * (k + 1) + (k - 1) / 2 for r in range(len(ROIS))], list(ROIS))
-    ax.axhline(0, color="black", lw=0.8)
-    ax.set_title(distance)
-    ax.spines[["top", "right"]].set_visible(False)
+            # A star above every model whose fit is above 0 (FDR-corrected, step 7)
+            for xi, model, top in zip(x, models, means + ci_high):
+                p = rsa_stats.query("roi == @roi and distance == @distance and model == @model.name")["p FDR"].iloc[0]
+                if p < 0.05:
+                    ax.text(xi, top + 0.02, "*", ha="center", va="bottom", fontsize=14)  # (2)!
+
+        # One label per region, under its group of bars
+        ax.set_xticks([r * (k + 1) + (k - 1) / 2 for r in range(len(ROIS))], list(ROIS))
+        ax.axhline(0, color="black", lw=0.8)
+        ax.set_title(distance)
+        ax.spines[["top", "right"]].set_visible(False)
 
 
-axes[0].set_ylabel("Pearson r with the brain RDM")
-handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in MODEL_COLOURS[:k]]
-axes[-1].legend(handles, [m.name for m in models], frameon=False, loc="upper left", bbox_to_anchor=(1, 1))
-plt.show()
-```
+    axes[0].set_ylabel("Pearson r with the brain RDM")
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in MODEL_COLOURS[:k]]
+    axes[-1].legend(handles, [m.name for m in models], frameon=False, loc="upper left", bbox_to_anchor=(1, 1))
+    plt.show()
+    ```
 
-1. The distance from each mean to the edges of its 95% confidence interval, from rsatoolbox's `Result`. rsatoolbox also has `rsatoolbox.vis.plot_model_comparison`, which draws a similar plot with its own tests, but in version 0.3.2 it fails when asked for confidence intervals.
-2. The stars use the FDR-corrected p-values of step 7.
+    1. The distance from each mean to the edges of its 95% confidence interval, from rsatoolbox's `Result`. rsatoolbox also has `rsatoolbox.vis.plot_model_comparison`, which draws a similar plot with its own tests, but in version 0.3.2 it fails when asked for confidence intervals.
+    2. The stars use the FDR-corrected p-values of step 7.
 
 ![Model fits per region for both distances: bars are means with 95% confidence intervals, dots are participants, grey bands are the noise ceilings, stars mark fits above 0](../../../assets/fmri-mvpa-python/rsa-results.png)
 
-### How good can a model get? The noise ceiling
+---
+
+## How good can a model get? The noise ceiling
 
 A correlation of 0.2 can be a poor fit or the best fit the data allow. The noise ceiling tells which ([Nili et al., 2014](https://doi.org/10.1371/journal.pcbi.1003553)). It estimates how well the true model, whatever it is, would correlate with each participant's RDM, from how much the participants agree with each other. Its upper bound correlates each participant with the mean of all participants' RDMs, that participant included; its lower bound, with the mean of the others. For the correlation comparator, each RDM is standardised before averaging. A fit near the lower bound is about as high as the participants' agreement with each other. In the figure above, the noise ceiling is the grey band behind each region's bars.
 
@@ -927,7 +944,10 @@ The two distances differ in their noise ceilings. Crossnobis RDMs agree more bet
 
 Decoding trains a classifier on the patterns of some runs and tests it on a run it has not seen. We train one classifier per participant, region and property, leave each run out once, and average the accuracy over the folds, as in the published study.
 
-Leaving a run out keeps the test patterns independent of the training patterns, but the test run shows the same conditions the classifier was trained on. Each condition evokes its own pattern, the same in every run, so a classifier can recognise the conditions themselves and then read any grouping of them, including properties the region does not represent. In our simulated data, a version with no property effects at all decodes every property above 1/k (one over the number of classes) in both regions. To ask whether a property is decodable beyond the identity of the conditions, 1/k is therefore the wrong reference. We measure chance for each participant with a permutation test instead: shuffle which condition has which label, decode again, and repeat. The mean of these shuffled accuracies is that participant's chance level, which measures how well random groupings of the same conditions can be decoded. The shuffles assume that, under the null, any assignment of labels to conditions is equally likely; if the conditions differ in a nuisance property (for example, some boards have more pieces), shuffle only within its levels. The group test, a one-sided t-test across participants, asks whether the accuracies are above this baseline.
+!!! warning "1/k is the wrong chance level here"
+    Leaving a run out keeps the test patterns independent of the training patterns, but the test run shows the same conditions the classifier was trained on. Each condition evokes its own pattern, the same in every run, so a classifier can recognise the conditions themselves and then read any grouping of them, including properties the region does not represent. In our simulated data, a version with no property effects at all decodes every property above 1/k (one over the number of classes) in both regions. To ask whether a property is decodable beyond the identity of the conditions, 1/k is therefore the wrong reference. When the test items are new to the classifier as well, as in the [decoding on the DNN page](../../dnn/dnn-compare.md#decoding), 1/k holds.
+
+We measure chance for each participant with a permutation test instead: shuffle which condition has which label, decode again, and repeat. The mean of these shuffled accuracies is that participant's chance level, which measures how well random groupings of the same conditions can be decoded. The shuffles assume that, under the null, any assignment of labels to conditions is equally likely; if the conditions differ in a nuisance property (for example, some boards have more pieces), shuffle only within its levels. The group test, a one-sided t-test across participants, asks whether the accuracies are above this baseline.
 
 ```python
 from joblib import Parallel, delayed
@@ -1042,47 +1062,49 @@ The chance levels from the permutations are above 1/k everywhere: on average 0.5
 
 The figure shows the same results per participant. Each bar is the mean accuracy above the participant's own chance level, and the black tick on it marks the mean accuracy above 1/k, the level a test against the theoretical chance would use.
 
-```python
-fig, ax = plt.subplots(figsize=(4.6 * len(ROIS), 4))
+??? example "Plot the decoding results"
 
-for r, roi in enumerate(ROIS):
-    x = r * (k + 1) + np.arange(k)  # one position per property, a gap between regions
+    ```python
+    fig, ax = plt.subplots(figsize=(4.6 * len(ROIS), 4))
 
-    for xi, model, colour in zip(x, MODELS, MODEL_COLOURS):
-        d = decoding[(decoding["roi"] == roi) & (decoding["model"] == model)]
-        above = d["above chance"]
+    for r, roi in enumerate(ROIS):
+        x = r * (k + 1) + np.arange(k)  # one position per property, a gap between regions
 
-        # Mean accuracy above chance, with its 95% confidence interval across participants
-        ci_low, ci_high = pg.ttest(above, 0)["CI95"].iloc[0]  # (1)!
-        ax.bar(xi, above.mean(), color=colour, width=0.75)
-        ax.errorbar(xi, above.mean(), yerr=[[above.mean() - ci_low], [ci_high - above.mean()]],
-                    fmt="none", ecolor="black", lw=1.2, capsize=3)
+        for xi, model, colour in zip(x, MODELS, MODEL_COLOURS):
+            d = decoding[(decoding["roi"] == roi) & (decoding["model"] == model)]
+            above = d["above chance"]
 
-        # Every participant as a dot
-        ax.scatter(xi + np.linspace(-0.18, 0.18, len(above)), above, s=9, color="black", alpha=0.6, zorder=3)
+            # Mean accuracy above chance, with its 95% confidence interval across participants
+            ci_low, ci_high = pg.ttest(above, 0)["CI95"].iloc[0]  # (1)!
+            ax.bar(xi, above.mean(), color=colour, width=0.75)
+            ax.errorbar(xi, above.mean(), yerr=[[above.mean() - ci_low], [ci_high - above.mean()]],
+                        fmt="none", ecolor="black", lw=1.2, capsize=3)
 
-        # The mean accuracy above 1/k instead: what a test against the theoretical chance would see
-        above_k = (d["accuracy"] - d["1/k"]).mean()
-        ax.plot([xi - 0.35, xi + 0.35], [above_k] * 2, color="black", lw=2.5)  # (2)!
+            # Every participant as a dot
+            ax.scatter(xi + np.linspace(-0.18, 0.18, len(above)), above, s=9, color="black", alpha=0.6, zorder=3)
 
-        # A star where the FDR-corrected test against the participants' chance is significant
-        p = decoding_stats.query("roi == @roi and model == @model")["p FDR"].iloc[0]
-        if p < 0.05:
-            ax.text(xi, max(ci_high, above_k) + 0.01, "*", ha="center", va="bottom", fontsize=14)
+            # The mean accuracy above 1/k instead: what a test against the theoretical chance would see
+            above_k = (d["accuracy"] - d["1/k"]).mean()
+            ax.plot([xi - 0.35, xi + 0.35], [above_k] * 2, color="black", lw=2.5)  # (2)!
+
+            # A star where the FDR-corrected test against the participants' chance is significant
+            p = decoding_stats.query("roi == @roi and model == @model")["p FDR"].iloc[0]
+            if p < 0.05:
+                ax.text(xi, max(ci_high, above_k) + 0.01, "*", ha="center", va="bottom", fontsize=14)
 
 
-ax.set_xticks([r * (k + 1) + (k - 1) / 2 for r in range(len(ROIS))], list(ROIS))
-ax.axhline(0, color="black", lw=0.8)
-ax.set_ylabel("accuracy above chance")
-ax.spines[["top", "right"]].set_visible(False)
-handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in MODEL_COLOURS[:k]]
-handles.append(plt.Line2D([], [], color="black", lw=2.5))
-ax.legend(handles, MODELS + ["above 1/k"], frameon=False, loc="upper left", bbox_to_anchor=(1, 1))
-plt.show()
-```
+    ax.set_xticks([r * (k + 1) + (k - 1) / 2 for r in range(len(ROIS))], list(ROIS))
+    ax.axhline(0, color="black", lw=0.8)
+    ax.set_ylabel("accuracy above chance")
+    ax.spines[["top", "right"]].set_visible(False)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in MODEL_COLOURS[:k]]
+    handles.append(plt.Line2D([], [], color="black", lw=2.5))
+    ax.legend(handles, MODELS + ["above 1/k"], frameon=False, loc="upper left", bbox_to_anchor=(1, 1))
+    plt.show()
+    ```
 
-1. A two-sided 95% confidence interval of the mean across participants, from pingouin's t-test, not corrected for multiple comparisons. A star and an interval can therefore disagree near the threshold.
-2. Where this tick sits well above 0 but the bar does not, testing against 1/k would have reported an effect these data do not support.
+    1. A two-sided 95% confidence interval of the mean across participants, from pingouin's t-test, not corrected for multiple comparisons. A star and an interval can therefore disagree near the threshold.
+    2. Where this tick sits well above 0 but the bar does not, testing against 1/k would have reported an effect these data do not support.
 
 ![Decoding accuracy above each participant's chance level, per region and property: bars are means with 95% confidence intervals, dots are participants, black ticks mark the accuracy above 1/k, stars mark significant results](../../../assets/fmri-mvpa-python/decoding.png)
 
@@ -1092,7 +1114,7 @@ plt.show()
 
 ??? warning "Above zero is not the best model"
 
-    A model that correlates above 0 with the brain RDMs is not necessarily the model the region uses. Several models can all fit above 0, and a model can be significant while far below the noise ceiling. To claim that one model is better than another, compare them directly: `result.test_pairwise()` does this across participants, and `rsatoolbox.inference.eval_dual_bootstrap` does it across participants and conditions, as on the [DNN page](../../dnn/dnn-compare.md).
+    A model that correlates above 0 with the brain RDMs is not necessarily the model the region uses. Several models can all fit above 0, and a model can be significant while far below the noise ceiling. To claim that one model is better than another, compare them directly: `result.test_pairwise()` does this across participants, and `rsatoolbox.inference.eval_dual_bootstrap` does it across participants and conditions, as on the [DNN page](../../dnn/dnn-compare.md#rsa).
 
 ??? info "What the tests generalise to"
 
@@ -1139,6 +1161,6 @@ plt.show()
 
     Decoding and RSA with CoSMoMVPA.
 
-    [Multivariate analysis in MATLAB](fmri-mvpa.md)
+    [Multivariate analysis - MATLAB](fmri-mvpa.md)
 
 </div>

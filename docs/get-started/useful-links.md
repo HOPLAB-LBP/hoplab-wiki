@@ -1,9 +1,11 @@
-# Useful links when getting started
+# Useful links
 
 Luckily, you have found the most useful link of all, i.e., the link to this Wiki! Besides this, there are some other links worth checking out.
 
 !!! info
-    In the Wiki, we frequently will refer you to shared documents in the lab's MS Teams folder, which you can find [here](https://teams.microsoft.com/l/channel/19%3A9fcb4eb9c75049d4bad118cf8afcb9cb%40thread.tacv2/Hoplab?groupId=714187e1-4ec7-496a-9922-933eb237402f&tenantId=3973589b-9e40-4eb5-800e-b0b6383d1621&ngc=true).
+    In the Wiki, we frequently will refer you to shared documents in the lab's MS Teams folder, which you can find [here](https://teams.microsoft.com/l/channel/19%3A9fcb4eb9c75049d4bad118cf8afcb9cb%40thread.tacv2/Hoplab?groupId=714187e1-4ec7-496a-9922-933eb237402f&tenantId=3973589b-9e40-4eb5-800e-b0b6383d1621&ngc=true) :material-lock:{ .status-icon title="Lab members only" }.
+
+    Who gives access is listed under [Communication channels](mailing-lists.md#communication-channels); how the lab uses the folder is on [SharePoint for daily use](../research/rdm/sharepoint_daily.md).
 
 ## Getting started at KU Leuven
 
@@ -63,7 +65,7 @@ Luckily, you have found the most useful link of all, i.e., the link to this Wiki
 
     The institutional repository of KU Leuven Association
 
-    [:octicons-arrow-right-24: Link](https://kuleuven.limo.libis.be/)
+    [:octicons-arrow-right-24: Link](https://lirias.kuleuven.be/)
 
 - :material-school:{ .lg .middle } __Doctoral school__
 

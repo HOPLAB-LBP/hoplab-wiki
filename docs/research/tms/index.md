@@ -1,6 +1,6 @@
-# TMS (Transcranial Magnetic Stimulation)
+# TMS
 
-The Hoplab runs TMS studies in room PSI 00.57, with a DuoMAG stimulator and Brainsight neuronavigation.
+The Hoplab runs transcranial magnetic stimulation (TMS) studies in room PSI 00.57, with a DuoMAG stimulator and Brainsight neuronavigation.
 
 !!! danger "Safety first"
     Never stimulate anyone (participants or colleagues) without a completed safety screening. Read the [safety and emergency procedures](tms-safety.md) before your first session.
@@ -19,7 +19,7 @@ Pick the card that matches where you are in your project.
 
     New to TMS: start with the two overview books, then read the lab's safety rules.
 
-    [Reading list](tms-get-started.md#what-to-read-first) → [Safety](tms-safety.md)
+    [How TMS works](tms-get-started.md#how-tms-works) → [Reading list](tms-get-started.md#what-to-read-first) → [Safety](tms-safety.md)
 
 - :material-clipboard-text:{ .lg .middle } __Plan a TMS study__
 
@@ -43,11 +43,11 @@ Pick the card that matches where you are in your project.
 
     How to keep participants and equipment safe, and what to do if something does not go as planned during a session.
 
-    [Exclusion criteria](tms-safety.md#exclusion-criteria) · [Equipment safety](tms-equipment.md#handling-the-equipment) · [If something goes wrong](tms-safety.md#if-something-goes-wrong)
+    [Exclusion criteria](tms-safety.md#exclusion-criteria) · [Equipment safety](tms-equipment.md#handling-the-equipment) · [If something goes wrong](tms-safety.md#if-something-goes-wrong) · [Troubleshooting](tms-equipment.md#troubleshooting)
 
 </div>
 
-For questions about TMS, contact Matilda Gordon ([matilda.gordon@kuleuven.be](mailto:matilda.gordon@kuleuven.be)): safety questions, medications, and any change to the equipment or cables. See [Safety and emergencies](tms-safety.md).
+For [questions about TMS](tms-get-started.md#who-to-contact), contact Matilda Gordon ([matilda.gordon@kuleuven.be](mailto:matilda.gordon@kuleuven.be)): safety questions, medications, and any change to the equipment or cables. See [Safety and emergencies](tms-safety.md).
 
 <!--
 __TODO__: [Matilda] Add a short overview of the TMS work done in the lab (research questions, single- and paired-pulse designs). (Not asked yet.)
