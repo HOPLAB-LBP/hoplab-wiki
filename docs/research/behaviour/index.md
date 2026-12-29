@@ -1,36 +1,40 @@
-# Behavioural research
+# Behaviour
 
-Our lab focuses on understanding human behaviour through controlled experiments, from recruitment and experimental setup to data collection and analysis. This section will guide you through the key aspects of running behavioural studies in our lab, offering resources and step-by-step guides to ensure your research is carried out smoothly.
-
-Here, you’ll find everything you need for setting up experiments, recruiting participants, and ensuring compliance with ethical guidelines. Use the quick links below to dive into specific topics or read through the guides to get a comprehensive understanding of our procedures.
-
-We hope this section helps you conduct your behavioural research with ease and precision. Happy researching!
+Our lab focuses on understanding human behaviour through controlled experiments. This section will guide you through the key aspects of running behavioural studies in our lab: ethical approval, setting up your experiment, recruiting and compensating participants, and storing your data.
 
 <div class="grid cards" markdown>
 
-- :fontawesome-solid-flask: **Experimental setup**
-
-    ---
-
-    Learn how to prepare your experimental environment, including online and in-person setups.
-
-    [:octicons-arrow-right-24: View experimental setup guide](experimental-setup/index.md)
-
-- :fontawesome-solid-users: **Participant recruitment**
-
-    ---
-
-    Find detailed information on recruiting participants, using the EMS system, and managing consent.
-
-    [:octicons-arrow-right-24: Participant recruitment guide](bh-participants.md)
-
-- :fontawesome-solid-file-signature: **Ethics approval**
+- :fontawesome-solid-file-signature: **Ethical approval**
 
     ---
 
     Ensure your study complies with KU Leuven's ethical standards and obtain the necessary approvals.
 
-    [:octicons-arrow-right-24: Ethics guide](../ethics/index.md)
+    [:octicons-arrow-right-24: Ethical approval](../ethics/index.md)
+
+- :fontawesome-solid-flask: **Set up your experiment**
+
+    ---
+
+    Learn how to prepare your experimental environment, including online and in-person setups.
+
+    [:octicons-arrow-right-24: Set up your experiment](experimental-setup/index.md)
+
+- :fontawesome-solid-code: **Behavioural tasks**
+
+    ---
+
+    Scripts and templates to design and run behavioural experiments, on-site or online.
+
+    [:octicons-arrow-right-24: Behavioural tasks](bh-tasks.md)
+
+- :fontawesome-solid-users: **Find participants**
+
+    ---
+
+    Find detailed information on recruiting participants, using the EMS system, and managing consent.
+
+    [:octicons-arrow-right-24: Find participants](bh-participants.md)
 
 - :fontawesome-solid-money-bill-wave: **Reimbursement & compensation**
 
@@ -40,7 +44,10 @@ We hope this section helps you conduct your behavioural research with ease and p
 
     [:octicons-arrow-right-24: Reimbursements guide](bh-participants.md#financial-compensation)
 
-</div>
+- :fontawesome-solid-database: **Data Management**
 
-!!! tip "Data Management"
-    Follow the lab's [Research Data Management guidelines](../rdm/index.md) for storing and organizing your behavioural data.
+    ---
+
+    Follow the lab's [Study workflow](../rdm/SOPs.md) for storing and organizing your behavioural data.
+
+</div>

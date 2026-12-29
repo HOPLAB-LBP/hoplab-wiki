@@ -6,9 +6,9 @@ The lab records eye movements during fMRI with an EyeLink 1000 long range. The s
     MR8 was decommissioned in 2026. The EyeLink and the eye-tracking computer moved to MR11 unchanged, but the room is different (where the camera stands, where it is powered, which mirror and marks are used). Plan a pilot with Ron Peeters before your first participant, and note what is different. The open points are listed under [To check at MR11](#to-check-at-mr11).
 
 !!! abstract "On this page"
-    - **You need**: an approved fMRI study that records eye movements, and a task script that controls the EyeLink.
+    - **You need**: an approved fMRI study that records eye movements. A task script that controls the EyeLink is advisable but not required: the steps below run the tracker by hand from the ET PC.
     - **You get**: the participant positioned for tracking, a calibrated and validated tracker, and one EDF file per run.
-    - **Skip this page** if you only need gaze estimated from the fMRI images themselves: see [bidsmreye](analysis/fmri-prepocessing-qa.md#processing-eye-tracking-data-with-bidsmreye).
+    - **Skip this page** if you only need gaze estimated from the fMRI images themselves: see [bidsmreye](analysis/fmri-prepocessing-qa.md#estimate-gaze-from-the-fmri-images-with-bidsmreye).
 
 ---
 
@@ -122,9 +122,6 @@ Two computers are involved. The **ET PC** (SR Research calls it the Host PC) run
     __TODO__: [Roos] Screenshot: Output/Record screen during a run, at MR11. (Shot list, 2026-10-27.)
     -->
 
-!!! tip "Controlling EyeLink"
-    It is advisable to control the calibration, validation, recordings and data collection from the script you use for your fMRI task.
-
 ---
 
 ## Good practice in the scanner
@@ -140,7 +137,7 @@ These tips come from [Eye tracking in neuroimaging: tips & tricks][nau] by Matth
 ??? deflist "Cover reflections with tape"
     Unwanted reflections, for example from the head coil, can be blocked with duct tape.
 
-??? deflist "Never touch the mirror"
+???+ deflist "Never touch the mirror"
     The reflective foil of an eye-tracking mirror has no glass over it, and fingers damage it.
 
 ??? deflist "Try a lower sampling rate"
@@ -159,7 +156,7 @@ These tips come from [Eye tracking in neuroimaging: tips & tricks][nau] by Matth
 
 ## After the session
 
-Copy the EDF files with the rest of your data, and store them as described in [BIDS conversion](analysis/fmri-bids-conversion.md#11-converting-eye-tracking-data-to-bids).
+Copy the EDF files with the rest of your data, and store them as described in [BIDS conversion](analysis/fmri-bids-conversion.md#11-converting-eye-tracking-data-to-bids). When you record by hand, the EDF files are on the ET PC, by default in `\ELCL\DATA` on the EYELINK partition (manual, section 2.6).
 
 <!--
 __TODO__: [Andrea] When eyelink-task-template is public: say that EDF time 0 is its TRIGGER_RECEIVED message (recording starts before the scan; the 2023 task script writes no trigger message) and link align_eye_to_trigger.py. (Removed from the page 2026-10-28 until then.)
@@ -170,10 +167,10 @@ __TODO__: [Andrea] Add the tested MATLAB (Psychtoolbox) and Python (PsychoPy) sn
 
 ## Troubleshooting
 
-??? failure "CalPopUp2 Issues"
+??? failure "CalPopUp2 does not start"
     If **CalPopUp2** does not start properly (errors or failure to create a new file), restarting the **stimulus PC** should solve the issue.
 
-??? failure "Tracking Issues"
+??? failure "The eye is not tracked"
     If the eye is not being tracked during camera setup:
 
     - Ask the participant to adjust the mirror for better light.
@@ -198,6 +195,7 @@ Nothing below has been confirmed at MR11 yet. Check each point at the scanner du
 - Whether all calibration targets are visible inside the bore, or the calibration area must be made smaller.
 - How the illuminator power is changed with the long-range mount (the manual lists the power button, key `I`, for the desktop and remote mounts only).
 - Whether the scanner uses infrared motion tracking that must be switched off.
+- How the EDF files are copied off the ET PC.
 
 [el-manual]: https://natmeg.se/onewebmedia/EL1000_UserManual_1.52.pdf
 [nau]: https://matthiasnau.com/eye_tracking.html

@@ -1,72 +1,74 @@
-# Research at the Hoplab
+# Research
 
-Welcome to the central hub for all research activities at Hoplab. This page serves as your gateway to our research methodologies, data analysis procedures, and resources. Whether you're involved in behavioural studies, EEG, eye-tracking, or fMRI, you'll find the essential guidelines and workflows here.
+Welcome to the central hub for all research activities at Hoplab. This page serves as your gateway to our research methodologies, data analysis procedures, and resources. Whether you work with behaviour, fMRI, EEG, TMS or neural networks, you'll find the essential guidelines and workflows here, next to the lab's rules for data management, ethical approval and coding.
+
+If you are starting a study, the [Study workflow](rdm/SOPs.md) takes you through it from ethical approval to data sharing.
 
 <div class="grid cards" markdown>
 
-- :octicons-person-24:{ .lg .middle } __Behavioural research__
+- :fontawesome-solid-database:{ .lg .middle } __Research data management__
 
     ---
 
-    Explore our experimental setups, participant management, and best practices for conducting behavioural research.
+    How the lab stores, shares and archives research data: the study workflow, SharePoint, ManGO, FriGO and RDR.
+
+    [:octicons-arrow-right-24: Learn more](rdm/index.md)
+
+- :octicons-law-24:{ .lg .middle } __Ethical approval__
+
+    ---
+
+    Which ethics committee your study goes to (EC onderzoek or SMEC) and how to apply.
+
+    [:octicons-arrow-right-24: Learn more](ethics/index.md)
+
+- :octicons-code-24:{ .lg .middle } __Coding practices__
+
+    ---
+
+    How we organise projects and write research code, set up a Python environment and editor, and use version control.
+
+    [:octicons-arrow-right-24: Learn more](coding/index.md)
+
+- :octicons-person-24:{ .lg .middle } __Behaviour__
+
+    ---
+
+    Set up an online or on-site experiment, reuse the lab's task scripts and find participants.
 
     [:octicons-arrow-right-24: Learn more](behaviour/index.md)
 
-- :octicons-code-24:{ .lg .middle } __Coding resources__
+- :fontawesome-solid-brain:{ .lg .middle } __fMRI__
 
     ---
 
-    Access coding guides, scripts, and resources for various research tools, including fMRI and behavioural experiments.
+    First steps before you scan, the MR11 and 7T procedures, and the analysis workflow from BIDS conversion to multivariate analysis.
 
-    [:octicons-arrow-right-24: View coding resources](coding/index.md)
+    [:octicons-arrow-right-24: Learn more](fmri/index.md)
 
-- :material-robot-love-outline:{ .lg .middle } __Deep Neural Networks (DNN)__
-
-    ---
-
-    Dive into our research on deep neural networks and their application in cognitive and neuroscience research.
-
-    [:octicons-arrow-right-24: Explore DNN research](dnn/index.md)
-
-- :material-wave:{ .lg .middle } __EEG studies__
+- :material-wave:{ .lg .middle } __EEG__
 
     ---
 
-    Find protocols, analysis workflows, and tips for conducting and analysing EEG studies in the lab.
+    Prepare an EEG task, acquire data in the EEG lab and preprocess the recordings.
 
-    [:octicons-arrow-right-24: Access EEG resources](eeg/index.md)
+    [:octicons-arrow-right-24: Learn more](eeg/index.md)
 
-- :octicons-law-24:{ .lg .middle } __Ethics__
-
-    ---
-
-    Get guidance on the ethical procedures and approval processes required for research in our lab.
-
-    [:octicons-arrow-right-24: Review ethical guidelines](ethics/index.md)
-
-- :fontawesome-solid-brain:{ .lg .middle } __Functional MRI (fMRI)__
+- :material-magnet:{ .lg .middle } __TMS__
 
     ---
 
-    Find everything from fMRI scan setup to data analysis workflows and coding resources.
+    Safety procedures, equipment and session protocols for TMS studies.
 
-    [:octicons-arrow-right-24: fMRI resources](fmri/index.md)
+    [:octicons-arrow-right-24: Learn more](tms/index.md)
 
-- :fontawesome-solid-database:{ .lg .middle } __Research Data Management (RDM)__
-
-    ---
-
-    Learn how to handle research data during the full project lifecycle.
-
-    [:octicons-arrow-right-24: RDM guidelines](rdm/index.md)
-
-- :material-magnet:{ .lg .middle } __Transcranial magnetic stimulation (TMS)__
+- :material-robot-love-outline:{ .lg .middle } __Neural networks__
 
     ---
 
-    Safety procedures, equipment and session protocols for TMS studies in the lab.
+    A hands-on path from a pretrained network to layer activations and their comparison with human data. Everything runs on a laptop.
 
-    [:octicons-arrow-right-24: TMS resources](tms/index.md)
+    [:octicons-arrow-right-24: Learn more](dnn/index.md)
 
 </div>
 

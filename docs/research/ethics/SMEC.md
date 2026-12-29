@@ -1,24 +1,24 @@
-# Filing your study with the Social and Societal Ethics Committee
+# SMEC: behaviour, EEG
 
 !!! info "Which approval do you need?"
 
-    This page covers the **SMEC** pathway for behavioural research not involving medical procedures. For fMRI studies, patient studies, or TMS/tDCS research, see [EC onderzoek](MEC.md) instead. Check the [ethics overview](index.md) for more information.
+    This page covers the **SMEC** pathway for behavioural and EEG research not involving medical procedures. For fMRI studies, patient studies, or TMS/tDCS research, see [EC onderzoek](MEC.md) instead. Check the [ethics overview](index.md) first: most studies in the NeuroSPACE project are already covered by an existing approval, and a study close to an approved one may only need an [amendment](#filing-an-amendment).
 
 SMEC evaluates research on human subjects that is not related to health science practices or includes medical or pharmacological procedures. You can find all documents and guidance for your application [here](https://research.kuleuven.be/en/integrity-ethics/ethics/committees/smec/documents-and-guidance-for-your-application).
+
+A flowchart visualising the review process at SMEC, along with a general time-frame for each step, can be consulted [here](https://research.kuleuven.be/en/integrity-ethics/ethics/committees/smec/documenten-1/documents-guidance/time-flow-smec-zonder-amd.pdf).
 
 The SMEC performs an **integrated ethics and privacy (GDPR) check** on all new applications through the [**PRET platform**](https://www.kuleuven.be/pret) (external applicants who do not have access to the platform can download the application form [here](https://research.kuleuven.be/en/integrity-ethics/ethics/committees/smec/documenten-1/application-form)). For assistance, please make use of the [manual](https://www.groupware.kuleuven.be/sites/pret/Pages/help.aspx) on how to use this platform and the [SMEC-review checklist](https://research.kuleuven.be/en/integrity-ethics/ethics/committees/smec/documenten-1/documents-guidance/checklist-smec-review-eng.pdf) for an overview of the aspects that will be assessed during the ethical review.
 
 !!! tip "Previous applications"
 
-    There are ample examples of previous SMEC applications in [this folder](https://kuleuven.sharepoint.com/:f:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/Ethical%20applications/SMEC?csf=1&web=1&e=ZcVxJL) located on the lab's Teams channel to get you started (access required). A good reference is for example the Methusalem application ([G-2024-8685](https://kuleuven.sharepoint.com/:f:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/Ethical%20applications/SMEC/G-2024-8685_Methusalem?d=we197166d80ce48d2b097872c74cd803b&csf=1&web=1&e=sJbwac)).
-
-A flowchart visualising the review process at SMEC, along with a general time-frame for each step, can be consulted [here](https://research.kuleuven.be/en/integrity-ethics/ethics/committees/smec/documenten-1/documents-guidance/time-flow-smec-zonder-amd.pdf).
+    There are ample examples of previous SMEC applications in [this folder](https://kuleuven.sharepoint.com/:f:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/Ethical%20applications/SMEC?csf=1&web=1&e=ZcVxJL) :material-lock:{ .status-icon title="Lab members only" } located on the lab's Teams channel to get you started. A good reference is for example the Methusalem application ([G-2024-8685](https://kuleuven.sharepoint.com/:f:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/Ethical%20applications/SMEC/G-2024-8685_Methusalem?d=we197166d80ce48d2b097872c74cd803b&csf=1&web=1&e=sJbwac) :material-lock:{ .status-icon title="Lab members only" }).
 
 ## Privacy review
 
 Your application will be first evaluated on its privacy impact (all aspects related to the GDPR and the processing of personal data). [Here](https://admin.kuleuven.be/privacy/en/studpers/index) you can find clarifications of the privacy-related questions in the PRET application form.
 
-!!! tip "GDPR and privacy in research"
+!!! info "GDPR and privacy in research"
 
     The e-learning "GDPR and privacy in research" provides specific examples of the application of the main privacy protection rules in the research context. You can follow it [here](https://icts-p-toledo-journey.cloud.icts.kuleuven.be/learningUnits/enrollAsStudent?batchUid=ULTRA-C-26768682-K). As of 2025, it is mandatory to follow for researchers processing personal data in the context of their PhD.
 
@@ -75,6 +75,8 @@ After the review, you will be informed of the outcome via an automated email fro
 1. **Accepted**: The ethical approval will remain valid for up to 4 years from its effective date of issue.
 2. **Minor revisions**: Small adjustments are required, after which approval can be granted immediately.
 3. **Major revisions**: Resubmission is required (within 6 months), after which the dossier will be re-reviewed by the SMEC panel.
+
+Once your study is approved, add it to the [ethics tracker](index.md#ethics-tracker).
 
 ## Filing an amendment
 

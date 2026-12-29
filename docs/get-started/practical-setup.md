@@ -1,4 +1,4 @@
-# Setting up your real-life workspace
+# Practical set-up
 
 ## Keys
 
@@ -12,7 +12,9 @@ If you have students working with you who need access to the office during the w
 
 ## Office set-up
 
-For each new member, a laptop and other pc material (e.g., an external hard drive, computer screen, mouse, keyboard, etc.) will be ordered or be made available. If you are missing something or need something specific (smaller purchases), please contact [Manou](https://www.kuleuven.be/wieiswie/en/person/00160497) with [Klara](https://www.kuleuven.be/wieiswie/nl/person/00116743) in CC. Orders for new laptops are placed via [dICT](https://ppw.kuleuven.be/ppw-dict).
+For each new member, a laptop and other pc material (e.g., an external hard drive, computer screen, mouse, keyboard, etc.) will be ordered or be made available. If you are missing something or need something specific (smaller purchases), please contact [Manou](https://www.kuleuven.be/wieiswie/en/person/00160497) with [Klara](https://www.kuleuven.be/wieiswie/nl/person/00116743) in CC. Orders for new laptops are placed via [dICT](https://ppw.kuleuven.be/ppw-dict) (see [Ordering stuff](admin-procedures.md#ordering-stuff)).
+
+An overview of the office spaces and who is located where can be found [here](https://www.kuleuven.be/wieiswie/nl/person/00029058).
 
 ## Phone
 
@@ -34,7 +36,7 @@ Hoplab follows the official KU Leuven hybrid working framework, which defines th
 
 ### A few highlights
 
-- KU Leuven provides a **remote work allowance** for eligible staff members. Staff members can consult KU Loket to verify which allowances they are registered for and can indicate whether they wish to receive them. More information [here](https://admin.kuleuven.be/personeel/english/intranet/workinghours-teleworking/hybrid-working/allowances-and-registration/index).
+- KU Leuven provides a **remote work allowance** for eligible staff members. Staff members can [consult KU Loket](admin-procedures.md#consult-your-personnel-file) to verify which allowances they are registered for and can indicate whether they wish to receive them. More information [here](https://admin.kuleuven.be/personeel/english/intranet/workinghours-teleworking/hybrid-working/allowances-and-registration/index).
 
 - Structural teleworking **must always be formally registered** in KU Loket. Once this registration is completed, both the staff member and their supervisor receive a confirmation email. Any later changes to the telework arrangement must also be updated through KU Loket to ensure compliance with administrative requirements. More information [here](https://admin.kuleuven.be/personeel/english/intranet/workinghours-teleworking/hybrid-working/allowances-and-registration/index#registration).
 
@@ -44,12 +46,14 @@ Hoplab follows the official KU Leuven hybrid working framework, which defines th
 
 In addition to the KU Leuven framework, Hoplab applies its own working agreements to ensure smooth collaboration within the lab. The number of working hours remains defined by the individual employment contract. Within those contractual hours, there is flexibility in how work is organized, allowing team members to structure their days in a way that best fits their tasks and personal rhythm. This flexibility is granted on the condition that it remains compatible with lab meetings, project deadlines, and other scheduled commitments.
 
-To support collaboration and in-person interaction, we work with designated on-campus days. **Monday and Wednesday** are expected office days, during which team members are generally present in the lab. **Tuesday and Friday** are considered more flexible, meaning that work can be performed either from home or from the office. Some team members still choose to come to the lab on these days, and this is always welcome. Especially on Tuesdays when a B&C seminar is scheduled, in-person attendance is strongly encouraged.
+To support collaboration and in-person interaction, we work with designated on-campus days. **Monday and Wednesday** are expected office days, during which team members are generally present in the lab. **Tuesday, Thursday and Friday** are considered more flexible, meaning that work can be performed either from home or from the office. Some team members still choose to come to the lab on these days, and this is always welcome. Especially on Tuesdays when a B&C seminar is scheduled, in-person attendance is strongly encouraged.
 
-To maintain transparency and coordination, team members are expected to indicate in the **shared Google Calendar** if they are working from home or abroad. The goal is to ensure that collaboration remains easy and predictable for everyone in the team.
+To maintain transparency and coordination, team members are expected to indicate in the **[shared Google Calendar](mailing-lists.md#communication-channels)** if they are working from home or abroad. The goal is to ensure that collaboration remains easy and predictable for everyone in the team.
 
-## Broader research environment
+---
 
-Within the Faculty of Psychology and Educational Sciences, Brain and Cognition (B&C, headed by [Ralf Krampe](https://www.kuleuven.be/wieiswie/nl/person/00046921)) is a research unit dedicated to the experimental and neuroscientific study of psychological functions and metacognition. B&C consists of several research groups, each specializing in specific themes and methodologies. One of these is the Laboratory of Biological Psychology (LBP, led by [Rudi D'Hooge](https://www.kuleuven.be/wieiswie/nl/person/00043549)), which investigates the biological foundations of behaviour and cognition, including learning, memory, perception, motivation, and emotion. Hoplab is a subgroup within LBP, led by [Hans](https://www.kuleuven.be/wieiswie/nl/person/00029058). As a member of Hoplab, you will work closely with the broader LBP team.
+The place of Hoplab within the faculty, B&C and LBP is described under [Broader research environment](index.md#broader-research-environment).
 
-An overview of the office spaces and who is located where can be found [here](https://www.kuleuven.be/wieiswie/nl/person/00029058).
+<!--
+__TODO__: [Klara] The "overview of the office spaces" link opens a person's profile page. Which page or file shows who sits where? (Not asked yet.)
+-->

@@ -2,109 +2,97 @@
 
 This page covers how to set up a Python environment for your research projects and how to use Spyder's tools for editing, debugging, and understanding your code.
 
+!!! abstract "On this page"
+    - **You need**: a computer on which you can install software. No Python experience is assumed.
+    - **You get**: Miniforge, one conda environment per project, Spyder set up with a project, and the Spyder tools for debugging and reading code.
+    - **Skip this page** if `conda` and your editor already work: go to [Version control](version-control.md).
+
+For the other tools we use, see [Recommended research software](../../get-started/computer-setup.md#recommended-research-software).
+
 ---
 
 ## Setting up a Conda environment
 
 Using isolated `conda` environments ensures that each project has the specific dependencies it needs without conflicts. Follow the steps below to create and manage your environments.
 
-### 1. Install Anaconda/Miniconda
+### 1. Install Miniforge
 
-Download and install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Anaconda](https://www.anaconda.com/products/distribution).
-
-??? info "What's the difference?"
-    - **Miniconda** is a minimal version that includes only `conda` and Python, allowing you to install only the packages you need.
-    - **Anaconda** comes with a full suite of pre-installed packages like `numpy`, `pandas`, `scipy`, and many others, and with a GUI to manage packages and environments.
+The lab uses [Miniforge](https://github.com/conda-forge/miniforge). It is a minimal installer: it gives you the `conda` command and takes its packages from the community channel conda-forge.
 
 === "Windows"
 
-    - **Download** the installer from the [Anaconda website](https://www.anaconda.com/products/distribution#windows).
-    - **Run the Installer**: Double-click the `.exe` file and follow the installation wizard.
-    - **Add Conda to PATH**: During installation, check the box that says "Add Anaconda to my PATH environment variable" if you plan to use `conda` directly from the command prompt.
+    <div class="steps-list" markdown>
 
-    !!! warning
-        Adding Anaconda to PATH can sometimes cause conflicts with other software. Only do this if you are familiar with PATH management.
+    1. **Download** and run [the Windows installer](https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Windows-x86_64.exe), and follow the prompts.
+    2. **Choose an installation folder** without spaces or special characters in its path.
+    3. **Leave "Add Miniforge3 to my PATH environment variable" unticked.** Adding it can break other software that uses Python. To use `conda`, open the **Miniforge Prompt** from the Start menu.
+
+    </div>
 
 === "Mac"
 
-    - **Download** the installer from the [Anaconda website](https://www.anaconda.com/products/distribution#macos).
-    - **Run the Installer**: Open the downloaded `.pkg` file and follow the installation instructions.
-    - **Verify Installation**:
+    <div class="steps-list" markdown>
+
+    1. **Download** the PKG installer for [Apple Silicon](https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-arm64.pkg) or [Intel](https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-x86_64.pkg).
+    2. **Run the Installer**: Open the downloaded `.pkg` file and follow the steps on screen. Behind the "Customise" button you can let the installer initialise `conda` for your shell.
+    3. **Verify Installation** in a new terminal:
         ```bash
         conda --version
         ```
 
-    !!! tip
-        If you encounter issues with permissions, run the installer with `sudo`:
-        ```bash
-        sudo bash Anaconda3-<version>-MacOSX-x86_64.sh
-        ```
+    </div>
 
 === "Ubuntu"
 
-    - **Download** the installer script from the terminal:
+    <div class="steps-list" markdown>
+
+    1. **Download** the installer script from the terminal:
         ```bash
-        wget https://repo.anaconda.com/archive/Anaconda3-<version>-Linux-x86_64.sh
+        wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
         ```
 
-    - **Run the Installer**:
+    2. **Run the Installer**:
         ```bash
-        bash Anaconda3-<version>-Linux-x86_64.sh
+        bash Miniforge3-$(uname)-$(uname -m).sh
         ```
 
-    - **Follow the prompts**: Accept the license terms, specify an installation path, and allow the installer to initialize `conda`.
+    3. **Follow the prompts**: Accept the license terms, specify an installation path, and allow the installer to initialise `conda`.
 
-    - **Activate changes**:
+    4. **Activate changes**:
         ```bash
         source ~/.bashrc
         ```
 
-    !!! info
-        Make sure to replace `<version>` with the correct version number of the Anaconda installer.
+    </div>
 
 ### 2. Create and manage a Conda environment
 
-=== "CLI"
+1. **Create a new environment**:
+   Use the following command to create a new environment. Replace `myenv` with the name of your environment:
+   ```bash
+   conda create --name myenv python=3.11
+   ```
 
-    1. **Create a new environment**:
-       Use the following command to create a new environment. Replace `myenv` with the name of your environment:
-       ```bash
-       conda create --name myenv python=3.9
-       ```
+2. **Activate the environment**:
+   ```bash
+   conda activate myenv
+   ```
 
-    2. **Activate the environment**:
-       ```bash
-       conda activate myenv
-       ```
+3. **Install packages**:
+   Install necessary packages, e.g., `numpy`, `pandas`, and `matplotlib`:
+   ```bash
+   conda install numpy pandas matplotlib
+   ```
 
-    3. **Install packages**:
-       Install necessary packages, e.g., `numpy`, `pandas`, and `matplotlib`:
-       ```bash
-       conda install numpy pandas matplotlib
-       ```
-
-    4. **Export environment for reproducibility**:
-       Save your environment to a file:
-       ```bash
-       conda env export > environment.yml
-       ```
-       This allows others to recreate your environment with:
-       ```bash
-       conda env create -f environment.yml
-       ```
-
-=== "GUI (Anaconda Navigator)"
-
-    1. **Open Anaconda Navigator**: Launch the Anaconda Navigator from your start menu.
-
-    2. **Create a new environment**:
-        - Go to the "Environments" tab.
-        - Click on "Create" and give your environment a name (e.g., `myenv`).
-        - Select the desired Python version.
-
-    3. **Install packages**:
-        - With your environment selected, click on "Not installed" to view available packages.
-        - Search for the packages (e.g., `numpy`, `pandas`) and install them by checking the boxes and clicking "Apply".
+4. **Export environment for reproducibility**:
+   Save your environment to a file:
+   ```bash
+   conda env export > environment.yml
+   ```
+   This allows others to recreate your environment with:
+   ```bash
+   conda env create -f environment.yml
+   ```
 
 ---
 
@@ -112,18 +100,15 @@ Download and install [Miniconda](https://docs.conda.io/en/latest/miniconda.html)
 
 Spyder is a powerful IDE for scientific programming in Python. Here's how to set it up:
 
+Spyder is the editor these pages use for Python analysis. For web experiments (HTML and JavaScript), see the editor tip on [Online experiments with jsPsych](../behaviour/experimental-setup/pavlovia-jspsych.md#the-ideal-workflow).
+
 ### 1. Install Spyder
 
-=== "Using Conda (Recommended)"
+```bash
+conda install spyder
+```
 
-    ```bash
-    conda install spyder
-    ```
-
-=== "Using Anaconda Navigator"
-
-    - Open Anaconda Navigator.
-    - Find Spyder in the "Home" tab and click "Install".
+Install Spyder once, in an environment of its own or with the [standalone installer](https://docs.spyder-ide.org/current/installation.html). You do not need it in every project environment.
 
 ### 2. Create a project in Spyder
 
@@ -136,24 +121,16 @@ Spyder is a powerful IDE for scientific programming in Python. Here's how to set
     - Spyder will set this folder as the root for relative imports.
 
 2. **Organize your project**:
-    - Use a structure like this:
+    - Use the [folder structure](index.md#1-folder-structure) of the Coding practices page.
 
-     ```bash
-     my_project/
-     ├── data/              # Raw data files
-     ├── modules/           # Scripts to store your classes and functions
-     ├── results/           # Output results and figures
-     ├── environment.yml    # Conda environment file
-     └── README.md          # Project overview
-     ```
-
-3. **Activate Your Environment in Spyder**:
-    - Go to `Tools > Preferences > Python Interpreter`.
-    - Select the interpreter from your `conda` environment.
+3. **Use your project environment in Spyder**:
+    - Install `spyder-kernels` in the project environment: `conda install -c conda-forge spyder-kernels`.
+    - Go to `Tools > Preferences > Python Interpreter` and select the interpreter of that environment.
+    - Restart the kernel (`Consoles > Restart kernel`).
 
 ---
 
-## Understanding your code
+## Understanding your code in Spyder
 
 Spyder offers powerful tools for debugging, understanding, and navigating your code. Here's an in-depth guide on how to leverage these features, with examples to make each step clear and actionable.
 
@@ -187,11 +164,6 @@ Using breakpoints and Spyder's debugging tools allows you to:
 
 These tools are crucial for identifying and fixing bugs in your scripts, whether you're working with simple calculations or more complex data processing tasks. By mastering them, you'll save time and gain deeper insights into your code's behaviour.
 
-!!! tip "Best practices for debugging"
-    - **Use breakpoints strategically**: Place breakpoints at critical points in your code to verify data at those stages.
-    - **Step through loops**: Use "Step Over" and "Step Into" to see how data changes inside loops.
-    - **Log important values**: If you're debugging a specific issue, add print statements to log values at various points.
-
 ??? example "Step-by-step debugging walkthrough"
 
     Let's say you have a script that generates some random numbers, processes them by applying a mathematical operation, and then plots the result. You want to ensure that the numbers are correctly generated and processed before they are plotted. Here's how you can use breakpoints to achieve this:
@@ -212,7 +184,7 @@ These tools are crucial for identifying and fixing bugs in your scripts, whether
     plt.show()
     ```
 
-    #### 1. Adding a breakpoint
+??? steps "Adding a breakpoint"
 
     - **Set a breakpoint** on the line where `processed_data` is calculated by clicking in the left margin next to the line or using:
         - **Windows/Linux**: `Ctrl + B`
@@ -222,11 +194,10 @@ These tools are crucial for identifying and fixing bugs in your scripts, whether
 
     **Why use this?**: This breakpoint allows you to pause before `processed_data` is calculated, so you can inspect the `data` values and verify that the generated numbers look as expected before the transformation is applied.
 
-    ---
-
-    #### 2. Running code in debug mode
+??? steps "Running code in debug mode"
 
     **Start debugging** by clicking the "Debug" button :material-play-pause: in the Spyder toolbar.
+
     - The execution will pause when it reaches the breakpoint on `processed_data = data * 2 + 5`.
 
     - Once paused, you can:
@@ -236,9 +207,7 @@ These tools are crucial for identifying and fixing bugs in your scripts, whether
 
     **Why use this?**: Step-by-step execution helps you isolate logical errors or verify how variables change through different stages, especially when debugging a transformation or complex calculation.
 
-    ---
-
-    #### 3. Inspecting variables during debugging
+??? steps "Inspecting variables during debugging"
 
     - With the code paused at the breakpoint, use the **Variable Explorer** to examine the contents of `data`:
         - Look at the array of generated numbers to ensure they are within the expected range (0 to 1 since `np.random.rand()` generates random floats).
@@ -246,13 +215,13 @@ These tools are crucial for identifying and fixing bugs in your scripts, whether
 
     - **Double-click** on `data` in the Variable Explorer to open a detailed view, allowing you to see the entire array and verify its values.
 
+    - **Use the Variable Explorer for quick checks**: It's a faster way to spot-check variables rather than adding numerous print statements.
+
     **Why use this?**: It allows you to visually inspect the contents of arrays, lists, or other data structures without needing to add print statements. This can be especially useful for quickly understanding the state of your data at different points.
 
     ![Spyder Breakpoints](../../assets/spyder_breakpoint.png)
 
-    ---
-
-    #### 4. Using the console for interactive debugging
+??? steps "Using the console for interactive debugging"
 
     - While debugging, you can interact with variables directly in the **IPython console** to verify specific values or perform calculations without modifying the script.
 
@@ -269,13 +238,14 @@ These tools are crucial for identifying and fixing bugs in your scripts, whether
 
     **Why use this?**: This feature allows you to perform ad-hoc checks on variables or run quick tests without altering your script, which is useful for exploring potential issues during debugging.
 
+!!! tip "Best practices for debugging"
+    - **Use breakpoints strategically**: Place breakpoints at critical points in your code to verify data at those stages.
+    - **Step through loops**: Use "Step Over" and "Step Into" to see how data changes inside loops.
+    - **Log important values**: If you're debugging a specific issue, add print statements to log values at various points.
+
 ### Navigating code with "Go to definition"
 
 Spyder makes it easy to navigate large codebases and understand how functions, classes, and variables are connected. Using features like "Go to definition," "Find references", object inspection, and the Documentation Viewer, you can explore and manage complex projects more efficiently.
-
-!!! tip "Pro tips for code navigation"
-    - **Use "Go to definition" to trace complex functions**: This helps you see the original implementation without scrolling through files.
-    - **Use the Variable Explorer for quick checks**: It's a faster way to spot-check variables rather than adding numerous print statements.
 
 The **Go to definition** feature allows you to quickly jump to where a function, class, or variable is defined. This is especially useful when working with large scripts or when using functions imported from other files or libraries. Instead of scrolling through the code to find a definition, you can directly jump to it.
 
@@ -312,6 +282,9 @@ The **Go to definition** feature allows you to quickly jump to where a function,
         - Spyder will take you directly to where `clean_data` is defined, allowing you to review the function without scrolling.
 
     ![Spyder Go To Definition](../../assets/spyder_definition.png)
+
+!!! tip "Pro tips for code navigation"
+    - **Use "Go to definition" to trace complex functions**: This helps you see the original implementation without scrolling through files.
 
 ### Inspecting objects
 
@@ -350,4 +323,4 @@ Spyder's object inspection feature allows you to explore the attributes and meth
 ---
 
 !!! info "Next steps"
-    Now that your environment is set up, learn how to use [version control with Git and GitHub](version-control.md) to track changes and collaborate on your projects.
+    Now that your environment is set up, learn how to use [version control](version-control.md) with Git and GitHub to track changes and collaborate on your projects.

@@ -1,38 +1,52 @@
-# Anonymize your fMRI data for sharing
+# Pseudonymisation for sharing
+
+<div class="timeline" markdown>
+
+1. [Set up your environment](fmri-setup-env.md)
+2. **BIDS conversion** *2b. Pseudonymisation for sharing*
+3. [Pre-processing and quality assessment](fmri-prepocessing-qa.md)
+4. [GLM in SPM](fmri-glm.md)
+5. [Regions of interest](fmri-rois.md)
+6. [Multivariate analysis](fmri-mvpa-python.md)
+
+</div>
 
 Before sharing an fMRI dataset (e.g., via [RDR](../../rdm/RDR_sharing.md)), you must remove all personally identifiable information (PII). This page gives you a single, clear pipeline to follow.
 
-## When to anonymize
+!!! warning "GDPR note"
+    For datasets collected in the EU: brain MRI is [special category data under GDPR Article 9](https://gdpr-info.eu/art-9-gdpr/). Even defaced MRI [may still be considered personal data](https://apertureneuro.org/article/144761-gdpr-v-open-neuroimaging-the-case-of-europe-s-data-sharing-dilemma). Use **restricted access** with a Data Use Agreement (not fully open sharing), and ensure your consent form covers data sharing. The [Open Brain Consent](https://open-brain-consent.readthedocs.io/en/stable/) templates have GDPR-compatible versions. Your S-case must mention data sharing for [RDR restricted access](../../rdm/RDR_sharing.md).
 
-Anonymize **right after [BIDS conversion](fmri-bids-conversion.md)**, before preprocessing (fMRIPrep, SPM, etc.).
+## When to pseudonymise
+
+Pseudonymise **right after [BIDS conversion](fmri-bids-conversion.md)**, before [preprocessing](fmri-prepocessing-qa.md) (fMRIPrep, SPM, etc.).
 
 !!! warning "Deface raw data, not preprocessed data"
     Defacing tools (pydeface, mri_deface, afni_refacer_run) are designed to work on **raw T1w images in native scanner coordinates**. They use face-detection algorithms calibrated for standard anatomical orientations. Running them on already-preprocessed data (fMRIPrep outputs, FreeSurfer surfaces, etc.) may fail or produce incorrect results because the coordinate system and voxel intensities have been altered.
 
     **Always deface the raw BIDS T1w images first, then run your preprocessing pipeline on the defaced data.**
 
-This is safe because:
+If your data are already analysed, deface them before you share them and say so in the README (see the note below).
 
-- [fMRIPrep](https://fmriprep.org/) was developed and tested ["almost exclusively using defaced data"](https://neurostars.org/t/is-how-much-fmriprep-freesurfer-et-al-is-resilient-to-defacing/2642) (Chris Gorgolewski, fMRIPrep developer)
-- A [multisite comparison](https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.617997/full) (Theyers et al., 2021) confirmed preprocessing results are effectively identical with defaced inputs
-- The [BIDS FAQ](https://bids.neuroimaging.io/faq/mri.html) recommends this approach
-- Preprocessing tools [do not use](https://github.com/nipreps/fmriprep/issues/2067) any of the metadata fields you will remove
+??? deflist "Why this is safe"
+    This is safe because:
 
-Anonymizing early minimises the non-anonymized surface and prevents accidental sharing of identifiable data.
+    - [fMRIPrep](https://fmriprep.org/) was developed and tested ["almost exclusively using defaced data"](https://neurostars.org/t/is-how-much-fmriprep-freesurfer-et-al-is-resilient-to-defacing/2642) (Chris Gorgolewski, fMRIPrep developer)
+    - A [multisite comparison](https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.617997/full) (Theyers et al., 2021) confirmed preprocessing results are effectively identical with defaced inputs
+    - The [BIDS FAQ](https://bids.neuroimaging.io/faq/mri.html) recommends this approach
+    - Preprocessing tools [do not use](https://github.com/nipreps/fmriprep/issues/2067) any of the metadata fields you will remove
 
-### Reproducibility note
+    Pseudonymising early minimises the non-pseudonymised surface and prevents accidental sharing of identifiable data.
 
-While the studies above show that defacing has **minimal impact** on downstream results, it is not zero. Small differences in brain extraction, spatial normalization, and cortical surface reconstruction can occur because defacing alters voxels near the face/skull boundary. These differences are typically negligible for group-level analyses but should be documented:
+??? deflist "Reproducibility note"
+    While the studies above show that defacing has **minimal impact** on downstream results, it is not zero. Small differences in brain extraction, spatial normalization, and cortical surface reconstruction can occur because defacing alters voxels near the face/skull boundary. These differences are typically negligible for group-level analyses but should be documented:
 
-- In your **RDR README**: mention that the shared raw data is defaced, and that results were originally computed from non-defaced data
-- In your **code repository**: note that reproducing the full pipeline from the shared raw data may produce small floating-point differences compared to the published results
-- In your **manuscript** (if applicable): state that data was defaced for sharing and reference the validation literature above
+    - In your **RDR README**: mention that the shared raw data are defaced. If you ran your analyses before defacing, also say that the results were computed from non-defaced data
+    - In your **code repository**: in that case, note that reproducing the full pipeline from the shared raw data may produce small floating-point differences compared to the published results
+    - In your **manuscript** (if applicable): state that data was defaced for sharing and reference the validation literature above
 
-This is standard practice — most shared fMRI datasets are defaced, and the community considers the trade-off acceptable.
+    This is standard practice — most shared fMRI datasets are defaced, and the community considers the trade-off acceptable.
 
-## The pipeline
-
-### Step 1: Deface structural images and scrub metadata with BIDSonym
+## Step 1: Deface structural images and scrub metadata with BIDSonym
 
 [BIDSonym](https://peerherholz.github.io/BIDSonym/) is a [BIDS App](https://bids-apps.neuroimaging.io/) that handles the full anonymization pipeline in one pass: defacing structural images, scrubbing PII from JSON sidecars, and cleaning NIfTI headers. It was [explicitly designed](https://peerherholz.github.io/BIDSonym/usage.html) to run right after BIDS conversion.
 
@@ -45,10 +59,13 @@ docker run -it --rm \
     -v /path/to/your/BIDS:/bids_dataset \
     peerherholz/bidsonym /bids_dataset participant \
     --deid pydeface \
-    --del_meta AcquisitionDateTime,AcquisitionTime,DeviceSerialNumber,StationName,InstitutionAddress,InstitutionalDepartmentName,ProcedureStepDescription \
+    --del_meta AcquisitionDateTime,AcquisitionTime,DeviceSerialNumber,StationName,InstitutionAddress,InstitutionalDepartmentName,ProcedureStepDescription,BidsGuess \
     --brainextraction bet \
     --check_meta
 ```
+
+!!! warning
+    **Do not remove** `RepetitionTime`, `EchoTime`, `SliceTiming`, `PhaseEncodingDirection`, `TotalReadoutTime`, `Manufacturer`, or `MagneticFieldStrength` -- these are [needed by fMRIPrep](https://fmriprep.org/en/stable/usage.html) and for methods reporting.
 
 This will:
 
@@ -57,10 +74,14 @@ This will:
 - **Check for remaining PII** in JSON files (`--check_meta` flag)
 - **Back up originals** to `sourcedata/bidsonym/` before modifying
 
-!!! note "Without Docker"
-    If Docker is not available, you can run the steps manually (see below). BIDSonym also supports [Singularity/Apptainer](https://peerherholz.github.io/BIDSonym/installation.html).
+!!! warning "The backup is not defaced"
+    BIDSonym moves the original images and sidecars to `sourcedata/bidsonym/` inside your BIDS folder. They still show the face and hold the fields you removed. Move that folder out of the dataset, to the `sourcedata/` folder of your project, before you upload or share it.
+
+If Docker is not available, you can run the steps manually (see below). BIDSonym also supports [Singularity/Apptainer](https://peerherholz.github.io/BIDSonym/installation.html).
 
 ??? info "Manual alternative (without BIDSonym)"
+
+    These scripts look for `.nii.gz` files. If your images are `.nii`, as after [BIDS conversion](fmri-bids-conversion.md#4-convert-dicom-files) with `dcm2niix -z n`, change the pattern.
 
     **1a. Deface with pydeface:**
 
@@ -97,14 +118,12 @@ This will:
             fh.write('\n')
     ```
 
-    **Do not remove** `RepetitionTime`, `EchoTime`, `SliceTiming`, `PhaseEncodingDirection`, `TotalReadoutTime`, `Manufacturer`, or `MagneticFieldStrength` -- these are [needed by fMRIPrep](https://fmriprep.org/en/stable/usage.html) and for methods reporting.
-
-### Step 2: Visually inspect defaced images
+## Step 2: Visually inspect defaced images
 
 **Always visually check every defaced image.** Open them in [MRIcroGL](https://www.nitrc.org/projects/mricrogl) or [fsleyes](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FSLeyes) and verify the face is removed while brain tissue is intact.
 
 ??? tip "Batch visual QC script"
-    Render mid-sagittal slices for all subjects to quickly spot failures:
+    Render mid-sagittal slices for all subjects to quickly spot failures (the script looks for `.nii.gz` files; change the pattern if your images are `.nii`):
 
     ```python
     import nibabel as nib
@@ -124,10 +143,10 @@ This will:
         plt.close()
     ```
 
-!!! warning "Defacing can sometimes fail"
+??? failure "Defacing can sometimes fail"
     pydeface may [remove brain tissue or leave facial features](https://neurostars.org/t/defacing-standard/18625) in rare cases, especially with [atypical populations or paediatric data](https://pmc.ncbi.nlm.nih.gov/articles/PMC8249889/). If pydeface fails on specific subjects, try [afni_refacer_run](https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/programs/@afni_refacer_run_sphx.html) (which [replaces rather than removes](https://neurostars.org/t/defacing-standard/18625) the face) on those subjects.
 
-### Step 3: Review participants.tsv
+## Step 3: Review participants.tsv
 
 Check for fields that could re-identify participants:
 
@@ -136,7 +155,7 @@ Check for fields that could re-identify participants:
 
 A [recent study](https://arxiv.org/abs/2509.15278) showed that rich clinical metadata can create unique fingerprints even in moderately sized datasets.
 
-### Step 4: Strip gzip headers (optional)
+## Step 4: Strip gzip headers (optional)
 
 If the BIDS validator warns about `GZIP_HEADER_MTIME` or `GZIP_HEADER_FILENAME`, the `.nii.gz` files contain [embedded timestamps or original filenames](https://neurostars.org/t/attention-with-anonymization-and-gzipped-files-you-might-be-publishing-subject-information/1623). Strip them:
 
@@ -156,10 +175,6 @@ for f in sorted(glob.glob('BIDS/sub-*/anat/*.nii.gz') +
 
 Files produced by [dcm2niix](https://github.com/rordenlab/dcm2niix) typically don't have this issue (it uses `-n` by default). Files from [dicm2nii](https://github.com/xiangruili/dicm2nii) (MATLAB) may.
 
-## GDPR note
-
-For datasets collected in the EU: brain MRI is [special category data under GDPR Article 9](https://gdpr-info.eu/art-9-gdpr/). Even defaced MRI [may still be considered personal data](https://apertureneuro.org/article/144761-gdpr-v-open-neuroimaging-the-case-of-europe-s-data-sharing-dilemma). Use **restricted access** with a Data Use Agreement (not fully open sharing), and ensure your consent form covers data sharing. The [Open Brain Consent](https://open-brain-consent.readthedocs.io/en/stable/) templates have GDPR-compatible versions. Your S-case must mention data sharing for [RDR restricted access](../../rdm/RDR_sharing.md).
-
 ## Checklist
 
 Before proceeding to [upload your data to RDR](../../rdm/RDR_sharing.md):
@@ -167,6 +182,6 @@ Before proceeding to [upload your data to RDR](../../rdm/RDR_sharing.md):
 - [ ] All structural images defaced and visually checked
 - [ ] PII fields removed from all JSON sidecars (via BIDSonym or manual script)
 - [ ] `participants.tsv` reviewed for re-identification risk
-- [ ] No raw DICOM files or `sourcedata/` with identifiable information
+- [ ] No raw DICOM files and no `sourcedata/` folder in what you share, including `sourcedata/bidsonym/` inside the BIDS folder
 - [ ] Gzip headers cleaned (if applicable)
-- [ ] Dataset passes `bids-validator-deno` with no errors
+- [ ] Dataset passes [`bids-validator-deno`](fmri-bids-conversion.md#10-validating-your-bids-structure) with no errors

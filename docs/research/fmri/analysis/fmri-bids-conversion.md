@@ -1,4 +1,20 @@
-# Convert your fMRI data into BIDS format
+# BIDS conversion
+
+<div class="timeline" markdown>
+
+1. [Set up your environment](fmri-setup-env.md)
+2. **BIDS conversion** *you are here*
+3. [Pre-processing and quality assessment](fmri-prepocessing-qa.md)
+4. [GLM in SPM](fmri-glm.md)
+5. [Regions of interest](fmri-rois.md)
+6. [Multivariate analysis](fmri-mvpa-python.md)
+
+</div>
+
+!!! abstract "On this page"
+    - **You need:** the DICOM files of your participants, the output of your task (log files, `.mat` files, eye-tracking files) and the tools of [Set up your environment](fmri-setup-env.md).
+    - **You get:** a dataset in BIDS format that passes the BIDS validator, ready for [Pre-processing and quality assessment](fmri-prepocessing-qa.md).
+    - **Skip step 11** if you did not record eye-tracking data.
 
 To organize our fMRI dataset, we follow the [BIDS](https://bids-specification.readthedocs.io/en/stable/introduction.html) Specification.
 
@@ -10,66 +26,54 @@ The BIDS Specification provides guidelines on how to organize all your data form
 
 At any moment, you can check your dataset for BIDS compliance. To do so, you can use the [BIDS dataset validator](https://bids-standard.github.io/bids-validator/).
 
-## Table of Contents
-
-- [Convert your fMRI data into BIDS format](#convert-your-fmri-data-into-bids-format)
-  - [Table of Contents](#table-of-contents)
-  - [BIDS Conversion Overview](#bids-conversion-overview)
-    - [1. Create the raw data directory](#1-create-the-raw-data-directory)
-    - [2. Create the subject's directory](#2-create-the-subjects-directory)
-    - [3. Organize your source files](#3-organize-your-source-files)
-    - [4. Convert DICOM files](#4-convert-dicom-files)
-    - [5. Create the BIDS directory](#5-create-the-bids-directory)
-    - [6. Organise the BIDS directory](#6-organise-the-bids-directory)
-    - [7. Create JSON sidecar files](#7-create-json-sidecar-files)
-    - [8. Create event files](#8-create-event-files)
-    - [9. Create additional BIDS files](#9-create-additional-bids-files)
-    - [10. Validating Your BIDS Structure](#10-validating-your-bids-structure)
-
 ## BIDS Conversion Overview
 
-Here's a high-level overview of the steps involved in arranging your data in a BIDS-compatible way. While this provides a general understanding, most of these steps should be performed using the code provided in each sub-section to minimize errors. After scanning participants, you'll obtain data from two primary sources:
+Here's a high-level overview of the steps involved in arranging your data in a BIDS-compatible way. Steps 2, 4 and 8 come with commands or a script; the other steps are done by hand. After scanning participants, you'll obtain data from two primary sources:
 
-1. The scanner: **functional** and **structural** outputs (`DICOM` files).
+1. [The scanner](../fmri-procedure.md#getting-your-data-xnat): **functional** and **structural** outputs (`DICOM` files).
 2. The stimulus presentation computer: **behavioural** outputs (mainly `log` files and `mat` files) and potentially eye-tracking data (`edf` files or `tsv` files).
 
 As you turn your raw data into a BIDS-compatible format, your project directory will change considerably. The folder trees below show you how each steps will affect your working directory, with changing folders and file in **bold** for each step.
 
 ---
 
-### 1. Create the raw data directory
+## 1. Create the raw data directory
 
-<pre><code>
-<b>myproject</b>
-└── <b>sourcedata</b>
-</code></pre>
+<div class="file-tree" markdown>
+
+- **`myproject`**
+    - **`sourcedata`**
+
+</div>
 
 Your first step is to organize your files in a `sourcedata` folder. Follow the structure outlined in [How to store raw data](./fmri-general.md#how-to-store-raw-data): have one main project folder (e.g. `myproject`), and a `sourcedata` folder in it.
 
 ---
 
-### 2. Create the subject's directory
+## 2. Create the subject's directory
 
-<pre><code>
-myproject
-└── sourcedata
-    └── <b>sub-01</b>
-        ├── <b>bh</b>
-        ├── <b>dicom</b>
-        ├── <b>eye</b>
-        ├── <b>dicom_anon</b>
-        └── <b>nifti</b>
-</code></pre>
+<div class="file-tree" markdown>
 
-Create the relevant sub-folders within the `sourcedata` folder: for each participant you collected data from, create a `sub-xx` folder (e.g. `sub-01`). Within the folder of each participant, create a `bh` (behaviour), `eye` (i.e. eye-tracking data), `dicom` (i.e. dicom files collected from the scanner), `dicom_anon` (i.e. anonymized dicom files collected from the scanner), and `nifti` (i.e. nifti, the format of the files after the DICOM conversion).
+- `myproject`
+    - `sourcedata`
+        - **`sub-01`**
+            - **`bh`**
+            - **`dicom`**
+            - **`dicom_anon`**
+            - **`et`**
+            - **`nifti`**
+
+</div>
+
+Create the relevant sub-folders within the `sourcedata` folder: for each participant you collected data from, create a `sub-xx` folder (e.g. `sub-01`). Within the folder of each participant, create a `bh` (behaviour), `et` (i.e. eye-tracking data), `dicom` (i.e. dicom files collected from the scanner), `dicom_anon` (i.e. anonymized dicom files collected from the scanner), and `nifti` (i.e. nifti, the format of the files after the DICOM conversion).
 
 To create these folders, open your terminal (or PowerShell if you are on Windows) and type:
 
-```base
+```bash
 cd /path/to/myproject/sourcedata
 mkdir sub-01
 mkdir sub-01/bh
-mkdir sub-01/eye
+mkdir sub-01/et
 mkdir sub-01/dicom
 mkdir sub-01/dicom_anon
 mkdir sub-01/nifti
@@ -77,179 +81,116 @@ mkdir sub-01/nifti
 
 ---
 
-### 3. Organize your source files
+## 3. Organize your source files
 
-<pre><code>
-myproject
-└── sourcedata
-    └── sub-01
-        ├── bh
-        │   ├── <b>yyyy-mm-dd-sub-01_run-01_task-{taskname}_log.tsv</b>
-        │   ├── <b>yyyy-mm-dd-sub-01_run-01_task-{taskname}.mat</b>
-        │   ├── ...
-        │   ├── <b>yyyy-mm-dd-sub-01_run-{runnumber}_task-{taskname}_log.tsv</b>
-        │   └── <b>yyyy-mm-dd-sub-01_run-{runnumber}_task-{taskname}.mat</b>
-        ├── dicom
-        │   ├── <b>IM_0001</b>
-        │   ├── <b>IM_0005</b>
-        │   ├── <b>PS_0002</b>
-        │   ├── <b>PS_0006</b>
-        │   ├── <b>XX_0003</b>
-        │   ├── <b>XX_0004</b>
-        │   └── <b>XX_0007</b>
-        ├── dicom_anon
-        ├── nifti
-        └── eye
+<div class="file-tree" markdown>
 
-</code></pre>
-
-Place the files you collected in this `sourcedata` structure: data collected from your experimental task goes into `bh` (e.g. `.mat` files and log files if you used the [fMRI task template](https://github.com/HOPLAB-LBP/fMRI-task-template)), data collected from the scanner itself (DICOM) goes in `dicom`, eye-tracking data (generally, EDF or csv files) goes in `eye`.
-
----
-
-### 4. Convert DICOM files
-
-<pre><code>
-myproject
-└── sourcedata
-    └── sub-01
-        ├── bh
-        ├── dicom
-        ├── <b>dicom_anon</b>
-        │   ├── <b>IM_0001</b>
-        │   ├── <b>IM_0005</b>
-        │   ├── <b>PS_0002</b>
-        │   ├── <b>PS_0006</b>
-        │   ├── <b>XX_0003</b>
-        │   ├── <b>XX_0004</b>
-        │   └── <b>XX_0007</b>
-        ├── <b>nifti</b>
-        │   ├── <b>dcmHeaders.mat</b>
-        │   ├── <b>sub-01_run-01.json</b>
-        │   ├── <b>sub-01_run-01.nii.gz</b>
-        │   ├── <b>sub-01_struct.json</b>
-        │   └── <b>sub-01_struct.nii.gz</b>
-        ├── dicom_anon
-        ├── nifti
-        └── eye
-</code></pre>
-
-If you have collected DICOM files from the scanner, you need to **anonymise** and **convert** them so that you can use them properly. There are several tools available that can help with this. One recommended option is [`dicm2nii`](https://github.com/xiangruili/dicm2nii), a lightweight and flexible toolbox for handling DICOM-to-NIfTI conversion.
-
-!!! question "Why `dicm2nii` and not `dcm2niix`?"
-    Although [`dcm2niix`](https://github.com/rordenlab/dcm2niix) is widely used and robust, especially for modern enhanced DICOMs and vendor-specific edge cases (like Philips), `dicm2nii` is often suggested.
-
-    For data acquired with Philips scanners, or if your DICOMs have missing metadata (e.g., `PhaseEncodingDirection`), see [this Rorden Lab guide](https://github.com/rordenlab/dcm2niix/tree/3e02980597669ed8a9db073e824b4f74cccb597a/Philips) and this [NITRC forum thread](https://www.nitrc.org/forum/forum.php?thread_id=15186&forum_id=4703) For older Philips (MR8) data, see also [Missing fields in JSON files](../fmri-mr8.md#missing-fields-in-json-files).
-
-To convert your data:
-
-<div class="steps-list" markdown>
-
-1. Navigate to your sourcedata folder
-
-    ```bash
-    cd /path/to/myproject/sourcedata
-    ```
-
-2. [Clone the repository](https://github.com/xiangruili/dicm2nii) from GitHub:
-
-    ```bash
-    git clone https://github.com/xiangruili/dicm2nii.git
-    ```
-
-3. Add the `dicm2nii` folder to your MATLAB path:
-    In **MATLAB**, run:
-
-    ```matlab
-    addpath('/path/to/dicm2nii')  % Adjust this to the actual folder path
-    ```
-
-    !!! tip
-        You can also use `uigetdir` to interactively select the folder:
-
-        ```matlab
-        addpath(uigetdir)
-        ```
-
-4. Anonymize your DICOM files
-
-    Use the `anonymize_dicm` function. This removes identifying fields and creates a safe copy for conversion:
-
-    ```matlab
-    anonymize_dicm('sub-01/dicom', 'sub-01/dicom_anon', 'sub-01')
-    ```
-
-    - First argument = path to **raw DICOM** folder
-    - Second argument = path to output **anonymized DICOM** folder
-    - Third argument = subject ID string used in metadata fields (optional but recommended)
-
-    This will create `dicom_anon` and log any changes made.
-
-5. Convert anonymized DICOMs to NIfTI
-
-    Now convert the anonymized files:
-
-    ```matlab
-    dicm2nii('sub-01/dicom_anon', 'sub-01/nifti', 'nii.gz')
-    ```
-
-    - First argument = path to anonymized DICOMs
-    - Second argument = output directory
-    - Third argument = output format (`nii`, `nii.gz`)
-
-    This will:
-
-    - Generate one `.nii.gz` file per series
-    - Produce accompanying `.json` metadata files
-    - Create a `dcmHeaders.mat` with all parsed metadata
+- `myproject`
+    - `sourcedata`
+        - `sub-01`
+            - `bh`
+                - **`yyyy-mm-dd-sub-01_run-01_task-{taskname}_log.tsv`**
+                - **`yyyy-mm-dd-sub-01_run-01_task-{taskname}.mat`**
+                - `...`
+                - **`yyyy-mm-dd-sub-01_run-{runnumber}_task-{taskname}_log.tsv`**
+                - **`yyyy-mm-dd-sub-01_run-{runnumber}_task-{taskname}.mat`**
+            - `dicom`
+                - **`...`** The DICOM files from the scanner
+            - `dicom_anon`
+            - `et`
+            - `nifti`
 
 </div>
 
+Place the files you collected in this `sourcedata` structure: data collected from your experimental task goes into `bh` (e.g. `.mat` files and log files if you used the [fMRI task template](https://github.com/HOPLAB-LBP/fMRI-task-template)), data collected from the scanner itself (DICOM) goes in `dicom`, eye-tracking data (generally, EDF or csv files) goes in `et`.
+
 ---
 
-### 5. Create the BIDS directory
+## 4. Convert DICOM files
 
-<pre><code>
-myproject
-├── <b>BIDS</b>
-│   └── <b>sub-01</b>
-│       ├── <b>anat</b>
-│       │   └── <b>sub-01_T1w.nii</b>
-│       └── <b>func</b>
-│           ├── <b>sub-01_task-{taskname}_run-01_bold.nii</b>
-│           ├── ...
-│           └── <b>sub-01_task-{taskname}_run-{runnumber}_bold.nii</b>
-└── sourcedata
-    └── sub-01
-        ├── bh
-        ├── dicom
-        ├── dicom_anon
-        └── nifti
-</code></pre>
+<div class="file-tree" markdown>
+
+- `myproject`
+    - `sourcedata`
+        - `sub-01`
+            - `bh`
+            - `dicom`
+            - `dicom_anon`
+            - `et`
+            - `nifti`
+                - **`5_ep2d_p2_s2_2.0_TR1_OBJTRA01.json`**
+                - **`5_ep2d_p2_s2_2.0_TR1_OBJTRA01.nii`** One pair of files for each series
+                - **`...`**
+
+</div>
+
+The DICOM files have to be converted to NIfTI before you can use them. For MR11 data we use [`dcm2niix`](fmri-setup-env.md#dcm2niix):
+
+```sh
+dcm2niix -z n -b y -ba y -f %s_%d -o /path/to/sourcedata/sub-01/nifti /path/to/sourcedata/sub-01/dicom_anon
+```
+
+The last argument is the folder with the DICOM files. Here it is `dicom_anon`, the folder for DICOM files without personal details. At MR11 you type pseudonymised subject and session IDs at the console, so check what you downloaded as described in [Getting your data](../fmri-procedure.md#getting-your-data-xnat) before you convert it.
+
+This will:
+
+- Write one uncompressed `.nii` file for each series, which SPM needs
+- Write a `.json` sidecar next to each image, without the participant's details
+- Name each file after the series number and the series description
+
+Each option is explained under [The options you will need](fmri-setup-env.md#dcm2niix) on the set-up page. Data from the old Philips scanner (MR8) were converted with `dicm2nii`: see the [MR8 page](../fmri-mr8.md).
+
+---
+
+## 5. Create the BIDS directory
+
+<div class="file-tree" markdown>
+
+- `myproject`
+    - **`BIDS`**
+        - **`sub-01`**
+            - **`anat`**
+                - **`sub-01_T1w.nii`**
+            - **`func`**
+                - **`sub-01_task-{taskname}_run-01_bold.nii`**
+                - `...`
+                - **`sub-01_task-{taskname}_run-{runnumber}_bold.nii`**
+    - `sourcedata`
+        - `sub-01`
+            - `bh`
+            - `dicom`
+            - `dicom_anon`
+            - `et`
+            - `nifti`
+
+</div>
 
 Create a `BIDS` folder in your main project directory, alongside the `sourcedata` folder. For each participant, create a sub folder (e.g. `BIDS/sub-01`). In the BIDS folder of each participant, place a `func` folder for functional files and a `anat` folder for anatomical files. Copy-paste your functional `.nii` files from `sourcedata` to their corresponding `func` folder, renaming them if necessary to follow BIDS format (e.g. `sub-01_task-{taskname}_run-01_bold.nii`), and similarly copy-paste your structural `.nii` files to the `anat` folder, renaming them if necessary (e.g. `sub-01_T1w.nii`).
 
 ---
 
-### 6. Organise the BIDS directory
+## 6. Organise the BIDS directory
 
-<pre><code>
-myproject
-├── BIDS
-│   └── sub-01
-│       ├── anat
-│       │   └── <b>sub-01_T1w.nii</b>
-│       └── func
-│           ├── <b>sub-01_task-{taskname}_run-01_bold.nii</b>
-│           ├── ...
-│           └── <b>sub-01_task-{taskname}_run-{runnumber}_bold.nii</b>
-└── sourcedata
-    └── sub-01
-        ├── bh
-        ├── dicom
-        ├── dicom_anon
-        └── nifti
-</code></pre>
+<div class="file-tree" markdown>
+
+- `myproject`
+    - `BIDS`
+        - `sub-01`
+            - `anat`
+                - **`sub-01_T1w.nii`**
+            - `func`
+                - **`sub-01_task-{taskname}_run-01_bold.nii`**
+                - `...`
+                - **`sub-01_task-{taskname}_run-{runnumber}_bold.nii`**
+    - `sourcedata`
+        - `sub-01`
+            - `bh`
+            - `dicom`
+            - `dicom_anon`
+            - `et`
+            - `nifti`
+
+</div>
 
 <div class="steps-list" markdown>
 
@@ -269,36 +210,43 @@ myproject
 
 ---
 
-### 7. Create JSON sidecar files
+## 7. Create JSON sidecar files
 
-<pre><code>
-myproject
-├── BIDS
-│   └── sub-01
-│       ├── anat
-│       │   ├──sub-01_T1w.nii
-│       │   └── <b>sub-01_T1w.json</b>
-│       └── func
-│           ├── <b>sub-01_task-{taskname}_run-01_bold.json</b>
-│           ├── sub-01_task-{taskname}_run-01_bold.nii
-│           ├── ...
-│           ├── <b>sub-01_task-{taskname}_run-{runnumber}_bold.json</b>
-│           └── sub-01_task-{taskname}_run-{runnumber}_bold.nii
-└── sourcedata
-    └── sub-01
-        ├── bh
-        ├── dicom
-        ├── dicom_anon
-        └── nifti
-</code></pre>
+<div class="file-tree" markdown>
+
+- `myproject`
+    - `BIDS`
+        - `sub-01`
+            - `anat`
+                - `sub-01_T1w.nii`
+                - **`sub-01_T1w.json`**
+            - `func`
+                - **`sub-01_task-{taskname}_run-01_bold.json`**
+                - `sub-01_task-{taskname}_run-01_bold.nii`
+                - `...`
+                - **`sub-01_task-{taskname}_run-{runnumber}_bold.json`**
+                - `sub-01_task-{taskname}_run-{runnumber}_bold.nii`
+    - `sourcedata`
+        - `sub-01`
+            - `bh`
+            - `dicom`
+            - `dicom_anon`
+            - `et`
+            - `nifti`
+
+</div>
 
 Create `.json` sidecar files for each functional run `.nii` file, using the output from the dicom conversion step.
 
-Each `nii` file **must** have a sidecar JSON file. Make sure you [anonymised and converted your DICOM files](./fmri-bids-conversion.md#4-convert-dicom-files) and go through the following steps:
+Each `nii` file **must** have a sidecar JSON file. Make sure you [converted your DICOM files](./fmri-bids-conversion.md#4-convert-dicom-files) and go through the following steps:
 
-  1. Locate the JSON sidecar files in `sourcedata/sub-xx/nifti/`.
-  2. Open each JSON file and Check that the `PhaseEncodingDirection` and `SliceTiming` fields are filled in (They should be automatically completed for the new Siemens scanner when using dicom2nii function in MATLAB, but they were missing in older Philips (MR8) data; see [Missing fields in JSON files](../fmri-mr8.md#missing-fields-in-json-files)).
-  3. Copy-paste the updated JSON files to accompany each NIfTI file in the `BIDS/sub-xx/func` folder: each run should have its accompanying `sub-xx_task-{taskname}_run-{runnumber}_bold.json` sidecar file.
+<div class="steps-list" markdown>
+
+1. Locate the JSON sidecar files in `sourcedata/sub-xx/nifti/`.
+2. Open each JSON file and Check that the `PhaseEncodingDirection` and `SliceTiming` fields are filled in (They are completed automatically for MR11 data converted with dcm2niix, see the box below, but they were missing in older Philips (MR8) data; see [Missing fields in JSON files](../fmri-mr8.md#missing-fields-in-json-files)).
+3. Copy-paste the updated JSON files to accompany each NIfTI file in the `BIDS/sub-xx/func` folder: each run should have its accompanying `sub-xx_task-{taskname}_run-{runnumber}_bold.json` sidecar file.
+
+</div>
 
 !!! info "MR11 data converted with dcm2niix"
     For functional runs from MR11 (Siemens, software version XA61), dcm2niix fills in `SliceTiming`, `PhaseEncodingDirection`, `TotalReadoutTime`, `EffectiveEchoSpacing` and `MultibandAccelerationFactor` by itself (checked with version 1.0.20220720), so you have nothing to add by hand. The study comment typed at the console, with the pseudonymised subject and session IDs, is kept in the `ImageComments` field.
@@ -306,37 +254,39 @@ Each `nii` file **must** have a sidecar JSON file. Make sure you [anonymised and
 ---
 
 <!--
-__TODO__: Add a utility script (or link to one) that automates the creation of events.tsv files from the fMRI task template log files. The chess-expertise-2025 repo has an example (script02_behavioural-to-BIDS.m) — document its key parameters (input/output paths, column mappings) and adapt it as a reusable template.
+__TODO__: Add a utility script (or link to one) that automates the creation of events.tsv files from the fMRI task template log files, and document its key parameters (input/output paths, column mappings).
 -->
 
-### 8. Create event files
+## 8. Create event files
 
-<pre><code>
-myproject
-├── BIDS
-│   └── sub-01
-│       ├── anat
-│       │   ├──sub-01_T1w.nii
-│       │   └── <b>sub-01_T1w.json</b>
-│       └── func
-│           ├── sub-01_task-{taskname}_run-01_bold.json
-│           ├── sub-01_task-{taskname}_run-01_bold.nii
-│           ├── <b>sub-01_task-{taskname}_run-01_events.tsv</b>
-│           ├── ...
-│           ├── sub-01_task-{taskname}_run-{runnumber}_bold.json
-│           ├── sub-01_task-{taskname}_run-{runnumber}_bold.nii
-│           └── <b>sub-01_task-{taskname}_run-{runnumber}_events.tsv</b>
-├── code
-└── sourcedata
-    └── sub-01
-        ├── bh
-        ├── dicom
-        ├── dicom_anon
-        ├── eye
-        └── nifti
-</code></pre>
+<div class="file-tree" markdown>
 
-Create one `events.tsv` file for each function run `.nii` file, using the output from your experimental task. If you used the [fMRI task template](https://github.com/HOPLAB-LBP/fMRI-task-template)), output log files can be used to create event files quite easily. More info on events files can be found [here](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/task-events.html).
+- `myproject`
+    - `BIDS`
+        - `sub-01`
+            - `anat`
+                - `sub-01_T1w.nii`
+                - `sub-01_T1w.json`
+            - `func`
+                - `sub-01_task-{taskname}_run-01_bold.json`
+                - `sub-01_task-{taskname}_run-01_bold.nii`
+                - **`sub-01_task-{taskname}_run-01_events.tsv`**
+                - `...`
+                - `sub-01_task-{taskname}_run-{runnumber}_bold.json`
+                - `sub-01_task-{taskname}_run-{runnumber}_bold.nii`
+                - **`sub-01_task-{taskname}_run-{runnumber}_events.tsv`**
+    - `code`
+    - `sourcedata`
+        - `sub-01`
+            - `bh`
+            - `dicom`
+            - `dicom_anon`
+            - `et`
+            - `nifti`
+
+</div>
+
+Create one `events.tsv` file for each function run `.nii` file, using the output from your experimental task. If you used the [fMRI task template](https://github.com/HOPLAB-LBP/fMRI-task-template), output log files can be used to create event files quite easily. More info on events files can be found [here](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/task-events.html).
 
 Event files are crucial for analysing fMRI data. They contain information about the timing and nature of stimuli or tasks during the scan. To create your event files manually:
 
@@ -350,11 +300,11 @@ Event files are crucial for analysing fMRI data. They contain information about 
 
 Each `events.tsv` file **must** contain at least three columns: `onset`, `duration`, and `trial_type`, and **can** include additional as needed for your specific analysis. It also **must** contain one row per trial (stimulus) in your experiment.
 
-If you use the [fMRI task template](https://github.com/TimManiquet/fMRI-task-template), the log files you get as output contain all the information needed to build event files in a few steps. Below is a quick overview of the steps to take to make event files from log files. Note that it might not apply perfectly to all cases, and that other approaches can be more practical to you. It can be a good idea to create your own utility script to create event files from your behavioural results.
+If you use the [fMRI task template](https://github.com/HOPLAB-LBP/fMRI-task-template), the log files you get as output contain all the information needed to build event files in a few steps. Below is a quick overview of the steps to take to make event files from log files. Note that it might not apply perfectly to all cases, and that other approaches can be more practical to you. It can be a good idea to create your own utility script to create event files from your behavioural results.
 
 To **create event files from log files**, here is what you need to do (see the example below for an example transformation):
 
-- Create the `onset` column from the onset values in the log files: in the latter, onset times (usually stored in a column called `ACTUAL_ONSET`) are aligned to the start of the run. In BIDS event files, events need to be aligned to the start of the scanning. To obtain correct onset values, one can simply shift the onset of each line from a log file so that the onset `0.0` corresponds to the first TR trigger.
+- Create the `onset` column from the onset values in the log files: in the latter, onset times (usually stored in a column called `ACTUAL_ONSET`) are aligned to the start of the run. In BIDS event files, events need to be aligned to the start of the scanning. To obtain correct onset values, shift the onset of each line of the log file so that onset `0.0` is the trigger that starts the run. At MR11 that is the first trigger.
 - Create the `duration` column from the `onset` values. Log files typically don't record the exact duration of events, as that would put some extra calculation load onto MatLab (which struggles enough already as it is). A good approach is to calculate these post-hoc from the onset values, by simply taking the difference in between successive event onsets.
 - Create the `trial_type` column with the condition names. Fill this column by extracting the information that is relevant for your experimental design. In the example below, we extract the condition names `face` and `building` from the `EVENT_ID` column, as these are the conditions we're interested in.
 - Add or keep any extra column you might need. In the example below, we keep the `event_id` columns as it might still be useful later on in the pipeline. Note that you should make a reference to these extra column in your `events.json` file.
@@ -394,6 +344,9 @@ onset           duration        trial_type     event_id
 10.022209       0.0473259       building       building_image.png
 13.072346       0.0482089       face           face_image.png
 ```
+
+The log above comes from the old MR8 scanner, which sent two triggers before a run. The run starts at the second one (`24.452093`), so the first stimulus onset is 34.474302 − 24.452093 = 10.022209.
+
 Event TSV files can also be generated from the .mat behavioural files created in each run when using the fMRI task template. Depending on your pipeline, one format may be more convenient to work with than the other. Below is an example script to create BIDS-compliant Event TSV files from the .mat behavioural files.
 
 ??? example "createEventTSVFromMatlabFile.m"
@@ -525,29 +478,32 @@ Event TSV files can also be generated from the .mat behavioural files created in
     end
 
     ```
+
 ---
 
-### 9. Create additional BIDS files
+## 9. Create additional BIDS files
 
-<pre><code>
-myproject
-├── BIDS
-│   ├── <b>dataset_description.json</b>
-│   ├── <b>events.json</b>
-│   ├── <b>participants.json</b>
-│   ├── <b>participants.tsv</b>
-│   ├── sub-01
-│   │   ├── anat
-│   │   └── func
-│   └── <b>task-taskname_bold.json</b>
-└── sourcedata
-    └── sub-01
-        ├── bh
-        ├── dicom
-        ├── dicom_anon
-        ├── eye
-        └── nifti
-</code></pre>
+<div class="file-tree" markdown>
+
+- `myproject`
+    - `BIDS`
+        - **`dataset_description.json`**
+        - **`events.json`**
+        - **`participants.json`**
+        - **`participants.tsv`**
+        - `sub-01`
+            - `anat`
+            - `func`
+        - **`task-taskname_bold.json`**
+    - `sourcedata`
+        - `sub-01`
+            - `bh`
+            - `dicom`
+            - `dicom_anon`
+            - `et`
+            - `nifti`
+
+</div>
 
 1. Create the following [modality agnostic BIDS files](https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files.html#dataset_descriptionjson) files in your `BIDS/` folder:
     - `dataset_description.json`
@@ -567,7 +523,7 @@ And set up additional components:
 
 ---
 
-### 10. Validating Your BIDS Structure
+## 10. Validating Your BIDS Structure
 
 By following these steps systematically, you'll ensure your data is properly organized in BIDS format, facilitating easier analysis and collaboration.
 
@@ -581,20 +537,28 @@ Make sure all the steps have been followed successfully by validating your BIDS 
 
 </div>
 
+??? failure "Common BIDS errors and how to fix them"
+
+    | Error | Fix |
+    |-------|-----|
+    | `JSON_INVALID` | Remove trailing commas; validate with a JSON linter |
+    | `SIDECAR_KEY_REQUIRED` / `TaskName` missing | Create a root-level `task-<label>_bold.json` with `{"TaskName": "yourtask"}` |
+    | `PARTICIPANT_ID_MISMATCH` | Ensure every `sub-XX/` directory has a matching row in `participants.tsv` |
+
 By following these detailed steps, you'll ensure your data is properly organized in BIDS format, facilitating easier analysis and collaboration.
 
 ---
 
----
+## 11. Converting Eye-Tracking Data to BIDS
 
-### 11. Converting Eye-Tracking Data to BIDS
-
-If your experiment includes eye-tracking recorded during fMRI (e.g., using an EyeLink system), you can organize this data following the BIDS convention.
+If your experiment includes [eye-tracking recorded during fMRI](../fmri-eyetracking.md) (e.g., using an EyeLink system), you can organize this data following the BIDS convention.
 
 **Pre-requisite:** Install the [EyeLink Developers Kit/API](https://www.sr-research.com/support/thread-13.html) to convert EDF files into ASC files.
 
 1. Use the EyeLink API's `edf2asc` tool to convert your `.edf` files to `.asc` format.
 2. Run your eye-tracking conversion script to organize the ASC files into the BIDS structure, placing them alongside the corresponding functional data.
+
+After this step, [validate the dataset](#10-validating-your-bids-structure) again.
 
 <!--
 __TODO__: Add the name and link to the eye-tracking conversion script (from chess-expertise-2025 or a reusable template). Include the expected BIDS output structure (folder tree with `_recording-eye_physio.tsv.gz` files) and document any key parameters.
@@ -606,6 +570,8 @@ __TODO__: Add the name and link to the eye-tracking conversion script (from ches
 ---
 
 !!! info "Next steps: Data storage"
-    Once your data is in BIDS format, make sure to follow the lab's [data management guidelines](../../rdm/SOPs.md) for storing and backing up your dataset. See the [ManGO guide](../../rdm/mango_active.md) for uploading your data to the lab's active research data storage.
+    Once your data is in BIDS format, make sure to follow the lab's [Study workflow](../../rdm/SOPs.md#2-backup-to-mango) for storing and backing up your dataset. See the [ManGO guide](../../rdm/mango_active.md) for uploading your data to the lab's active research data storage.
 
-Now that you have your data in BIDS format, we can proceed to data pre-processing and quality assessment. See the next guide for instructions. [--> Pre-processing and QA](fmri-prepocessing-qa.md)
+If you plan to share the dataset, see [Pseudonymisation for sharing](fmri-anonymization.md).
+
+Now that you have your data in BIDS format, we can proceed to data pre-processing and quality assessment. See the next guide for instructions. [--> Pre-processing and quality assessment](fmri-prepocessing-qa.md)

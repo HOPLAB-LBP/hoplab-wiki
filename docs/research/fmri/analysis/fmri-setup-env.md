@@ -1,4 +1,15 @@
-# Setting up your fMRI analysis environment
+# Set up your environment
+
+<div class="timeline" markdown>
+
+1. **Set up your environment** *you are here*
+2. [BIDS conversion](fmri-bids-conversion.md)
+3. [Pre-processing and quality assessment](fmri-prepocessing-qa.md)
+4. [GLM in SPM](fmri-glm.md)
+5. [Regions of interest](fmri-rois.md)
+6. [Multivariate analysis](fmri-mvpa-python.md)
+
+</div>
 
 Welcome to the fMRI analysis environment setup guide. This walkthrough will help you install and configure all necessary tools for our fMRI analysis workflow across Windows, macOS, and Linux platforms.
 
@@ -10,81 +21,9 @@ Welcome to the fMRI analysis environment setup guide. This walkthrough will help
     - **GPU:** NVIDIA GPU with CUDA support (optional, but beneficial)
 
 !!! tip "General coding setup"
-    For general guidance on setting up Python/Conda environments, Git, and IDE configuration, see [Coding practices](../../coding/index.md).
+    For general guidance on setting up [Python/Conda environments](../../coding/environment-setup.md#setting-up-a-conda-environment), [Git](../../coding/version-control.md), and [IDE configuration](../../coding/environment-setup.md#setting-up-spyder-for-python-projects), see [Coding practices](../../coding/index.md).
 
-## Folder Structure
-
-Our lab uses a specific folder structure for fMRI projects. Here's an overview:
-
-```bash
-Project_Name/
-├── sourcedata/
-│   └── sub-xx/
-│       ├── dicom/
-│       ├── dicom_anon/
-│       ├── bh/
-│       ├── et/
-│       └── nifti/
-├── BIDS/
-│   ├── derivatives/
-│   │   ├── deepmreye/
-│   │   ├── fastsurfer/
-│   │   ├── fmriprep/
-│   │   ├── fmriprep-mriqc/
-│   │   ├── fmriprep-spm/
-│   │   ├── fmriprep-spm-cosmomvpa/
-│   │   └── rois/
-│   └── sub-xx/
-│       ├── anat/
-│       └── func/
-├── code/
-│   ├── misc/
-│   └── utils/
-└── temp/
-    ├── temp_fmriprep/
-    ├── temp_spm/
-    ├── temp_deepmreye/
-    └── temp_mriqc/
-```
-
-- `sourcedata/`: Contains raw data for each subject
-- `BIDS/`: Organized according to BIDS specification
-- `derivatives/`: Stores processed data
-- `code/`: Contains analysis scripts and utilities
-- `temp/`: Temporary directories for various processing steps
-
-!!! tip "Create the folder structure"
-
-    To create this folder structure, you can use the following bash script:
-
-    ``` bash title="create_fmri_structure.sh" linenums="1"
-    # Create main project directory
-    mkdir -p Project_Name
-
-    # Navigate to the project directory
-    cd Project_Name
-
-    # Create sourcedata structure
-    mkdir -p sourcedata/sub-xx/{dicom,dicom_anon,nifti,bh,et}
-
-    # Create BIDS structure
-    mkdir -p BIDS/sub-xx/{anat,func}
-    mkdir -p BIDS/derivatives/{deepmreye,fastsurfer,fmriprep,fmriprep-spm,fmriprep-spm-cosmomvpa,fmriprep-mriqc,rois}
-
-    # Create code structure
-    mkdir -p code/{misc,utils}
-
-    # Create temp structure
-    mkdir -p temp/{temp_fmriprep,temp_spm,temp_deepmreye,temp_mriqc}
-
-    echo "Folder structure created successfully!"
-    ```bash
-
-    Save this script as `create_fmri_structure.sh` and run it using:
-
-    ```bash
-    bash create_fmri_structure.sh
-    ```
+Our lab's folder structure for fMRI projects, and the script that creates it, are in [How to Store Raw Data](fmri-general.md#how-to-store-raw-data).
 
 ---
 
@@ -97,7 +36,7 @@ Before you install anything, it helps to know what each tool is for:
 | **Docker Desktop** | Runs fMRIPrep, MRIQC and FastSurfer. Each of them comes as a container: a package with the tool and everything it depends on, so you do not install them one by one. |
 | **WSL** (Windows only) | A Linux system inside Windows. On most Windows computers Docker Desktop runs its containers on it, and it gives you a Linux terminal for tools that have no Windows version, such as FreeSurfer. It does not replace Docker: WSL is the Linux system, Docker is what runs the containers. |
 | **dcm2niix** | Converts the DICOM files from the scanner to NIfTI. |
-| **Miniconda** (conda) | Keeps a separate Python installation for each project, for your own analysis scripts. |
+| **Miniforge** (conda) | Keeps a separate Python installation for each project, for your own analysis scripts. |
 | **MATLAB** | Runs SPM, CoSMoMVPA and MarsBaR. |
 
 ??? question "Windows: which terminal do I use?"
@@ -105,7 +44,7 @@ Before you install anything, it helps to know what each tool is for:
 
     | To do this | Open |
     |---|---|
-    | Use conda and Python, including `fmriprep-docker` (it is installed with `pip`) | **Anaconda Prompt**, which comes with Miniconda and starts with conda ready. Activate your environment first. |
+    | Use conda and Python, including `fmriprep-docker` (it is installed with `pip`) | **Miniforge Prompt**, which comes with Miniforge and starts with conda ready. Activate your environment first. |
     | Run `docker` commands and `dcm2niix` | **PowerShell**, with Docker Desktop running |
     | Use Git | **Git Bash**, or any other terminal once Git is installed |
     | Use tools that only exist for Linux, such as FreeSurfer | The **Ubuntu (WSL)** terminal |
@@ -122,48 +61,53 @@ For up-to-date installation info, please consult the Docker Desktop installation
 
 After installation, one need to configure Docker resources.
 
-For operating systems using a WSL2 backend as its default backend for the Windows Subsystem for Linux (e.g., Windows 11 home), resource configurations must be done in a .wslconfig file.
+=== "WSL2 backend"
 
-<div class="steps-list" markdown>
+    For operating systems using a WSL2 backend as its default backend for the Windows Subsystem for Linux (e.g., Windows 11 home), resource configurations must be done in a .wslconfig file.
 
-1. create a new .wslconfig file in unix format (e.g., use Notepad++ and select unix format before saving). Here is an example of how one configuration may look:
+    <div class="steps-list" markdown>
 
-    ```bash
-    [wsl2]
-    # Specify memory - 80% of total RAM
-    memory=51GB 
-    # Number of cores: max - 2
-    processors=10
-    # Swap storage space: 25% of available RAM
-    swap=16GB
-    ```
+    1. create a new .wslconfig file in unix format (e.g., use Notepad++ and select unix format before saving). Here is an example of how one configuration may look:
 
-2. Store the .wslconfig file in Users/< username >
-3. Shut down and restart WSL (in powershell: wsl --shutdown)
+        ```bash
+        [wsl2]
+        # Specify memory - 80% of total RAM
+        memory=51GB 
+        # Number of cores: max - 2
+        processors=10
+        # Swap storage space: 25% of available RAM
+        swap=16GB
+        ```
 
-</div>
+    2. Store the .wslconfig file in Users/< username >
+    3. Shut down and restart WSL (in powershell: wsl --shutdown)
 
-For other operation systems that do not use WSL2 backend:
+    </div>
 
-<div class="steps-list" markdown>
+=== "Other operating systems"
 
-1. Open Docker Desktop settings
-2. Go to "Resources" section
-3. Allocate resources:
-    - CPUs: Set to total CPUs - 2 (e.g., if you have 8 cores, set to 6)
-    - Memory: Set to 80% of total RAM (e.g., if you have 32GB, set to 25GB)
-    - Disk image size: Set to a reasonable amount (e.g., 100GB)
-4. In the "File sharing" or "Resources > File sharing" section, add your project folder (e.g., `~/fMRI_Projects`)
+    For other operation systems that do not use WSL2 backend:
 
-</div>
+    <div class="steps-list" markdown>
+
+    1. Open Docker Desktop settings
+    2. Go to "Resources" section
+    3. Allocate resources:
+        - CPUs: Set to total CPUs - 2 (e.g., if you have 8 cores, set to 6)
+        - Memory: Set to 80% of total RAM (e.g., if you have 32GB, set to 25GB)
+        - Disk image size: Set to a reasonable amount (e.g., 100GB)
+    4. In the "File sharing" or "Resources > File sharing" section, add your project folder (e.g., `~/fMRI_Projects`)
+
+    </div>
 
 #### Installing Docker tools
 
-We use several tools via Docker for our fMRI analysis pipeline. Docker installations are strongly encouraged over "bare metal" setups for several reasons:
+??? question "Why Docker?"
+    We use several tools via Docker for our fMRI analysis pipeline. Docker installations are strongly encouraged over "bare metal" setups for several reasons:
 
-1. Docker containers come bundled with all necessary dependencies, ensuring compatibility across different systems.
-2. They provide a consistent environment, reducing "it works on my machine" issues.
-3. Docker simplifies the installation process and manages complex software interactions.
+    1. Docker containers come bundled with all necessary dependencies, ensuring compatibility across different systems.
+    2. They provide a consistent environment, reducing "it works on my machine" issues.
+    3. Docker simplifies the installation process and manages complex software interactions.
 
 Many of these tools are [BIDS-apps](https://bids-apps.neuroimaging.io/apps/), which are container images designed to work with BIDS-formatted datasets. BIDS (Brain Imaging Data Structure) is a standard for organizing and describing neuroimaging datasets. BIDS Apps have consistent command-line arguments, making them easy to run and integrate into automated platforms.
 
@@ -178,7 +122,7 @@ Below are the basic Docker pull commands for the main tools we use:
 
     [fMRIPrep](https://fmriprep.org/en/stable/) is a tool for minimal pre-processing of structural and anatomical MRI images.
 
-    To get the Docker image:
+    Install the `fmriprep-docker` wrapper with pip. It needs Python: set up [Python and Conda](#python-and-conda) first.
 
     ```bash
     python -m pip install fmriprep-docker
@@ -207,14 +151,14 @@ Below are the basic Docker pull commands for the main tools we use:
     !!! note
         FastSurfer can save you time if you have a **[CUDA-compatible GPU](https://developer.nvidia.com/cuda-gpus)**. In short, this means that your machine should have a dedicated NVIDIA GPU with CUDA installed. You can check whether CUDA is correctly installed on you machine by typing `nvidia-smi` on your terminal. If this command does not return a list of active GPUs, you either need to install and configure CUDA, or you can avoid installing this tool and rely on the `recon-all` pipeline performed with the anatomical workflow of fMRIPrep.
 
-??? deflist "DeepMReye"
+??? deflist "bidsmreye"
 
-    [DeepMReye](https://github.com/DeepMReye/DeepMReye) is a tool to perform eye-tracking data analysis when you have no eye-tracking data. It estimates eye-movements from the eyes position in your functional images. This will of course results in a (very) much lower temporal resolution than real eye-tracking data, but we found results to be good enough for some experimental paradigms.
+    [DeepMReye](https://github.com/DeepMReye/DeepMReye) is a tool to perform eye-tracking data analysis when you have no eye-tracking data. It estimates eye-movements from the eyes position in your functional images. This will of course results in a (very) much lower temporal resolution than real eye-tracking data, but we found results to be good enough for some experimental paradigms. We run it through [bidsmreye](https://github.com/cpp-lln-lab/bidsMReye), its BIDS app.
 
     To get the Docker image:
 
     ```bash
-    docker pull deepmreye/deepmreye
+    docker pull cpplab/bidsmreye:0.5.0
     ```
 
 ---
@@ -330,12 +274,12 @@ There are several ways to install dcm2niix, depending on your operating system a
 
 ### Python and Conda
 
-We use Conda to manage our Python environment.
+We use Conda to [manage our Python environment](../../coding/environment-setup.md#2-create-and-manage-a-conda-environment).
 
 <div class="steps-list" markdown>
 
-1. Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html)
-2. Create and activate the environment:
+1. Install [Miniforge](https://github.com/conda-forge/miniforge) (see [Setting up a Conda environment](../../coding/environment-setup.md#setting-up-a-conda-environment))
+2. Create the environment:
 
     ```bash
     conda create -n fmri_env python=3.9 spyder numpy scipy matplotlib nibabel nilearn scikit-learn
@@ -377,7 +321,7 @@ Install the following MATLAB toolboxes:
 
 ??? deflist "SPM"
 
-    SPM (Statistical Parametric Mapping) is used for GLM analysis.
+    SPM (Statistical Parametric Mapping) is used for [GLM analysis](fmri-glm.md).
 
     1. Download [SPM12](https://www.fil.ion.ucl.ac.uk/spm/software/download/)
     2. Unzip to a location of your choice
@@ -393,7 +337,7 @@ Install the following MATLAB toolboxes:
 
 ??? deflist "CoSMoMVPA"
 
-    CoSMoMVPA is used for multivariate pattern analysis.
+    CoSMoMVPA is used for [multivariate pattern analysis](fmri-mvpa.md).
 
     1. Download from the [official website](http://www.cosmomvpa.org/download.html)
     2. Add to MATLAB path:
@@ -405,7 +349,7 @@ Install the following MATLAB toolboxes:
 
 ??? deflist "MarsBaR"
 
-    MarsBaR is a region of interest toolbox for SPM.
+    MarsBaR is a [region of interest](fmri-rois.md) toolbox for SPM.
 
     1. Download [MarsBaR](https://marsbar-toolbox.github.io/download.html)
     2. Unzip to a location of your choice, such as `/home/myhome/marsbar-0.42/`

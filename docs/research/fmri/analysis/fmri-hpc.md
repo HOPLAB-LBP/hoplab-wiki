@@ -1,24 +1,22 @@
-# KU Leuven HPC: Getting Started
+# fMRIPrep on the HPC
 
-This guide describes how to connect to the KU Leuven/VSC HPC cluster, manage your data, and run `fMRIPrep`.
+<div class="timeline" markdown>
 
----
+1. [Set up your environment](fmri-setup-env.md)
+2. [BIDS conversion](fmri-bids-conversion.md)
+3. **Pre-processing and quality assessment** *3b. fMRIPrep on the HPC*
+4. [GLM in SPM](fmri-glm.md)
+5. [Regions of interest](fmri-rois.md)
+6. [Multivariate analysis](fmri-mvpa-python.md)
 
-!!! warning "Login Node"  
-    When you connect via SSH, you land on a *login node*. Do *not* run compute-intensive tasks here, because login nodes are shared among tens of users. Submit jobs to the *compute* (*CPU* or *GPU*) nodes via Slurm.
+</div>
 
-!!! tip "Change directory after login"
-    After a login, you land on your home directory `$VSC_HOME` which has only 3GB quota (by design).
-    This small volume is easy to fill up by mistake; hence, it is recommended to always change the working directory after login
-    to your `$VSC_DATA` (75 GB) or to your `$VSC_SCRATCH` (500 GB) upon login, e.g.:
+!!! abstract "On this page"
+    - **You need:** a VSC account with credits, a BIDS dataset and a FreeSurfer licence file (see [1. Prerequisites](#1-prerequisites)).
+    - **You get:** the fMRIPrep derivatives of your participants, computed on the cluster and downloaded to your computer.
+    - **Skip this page** if you run fMRIPrep on your own computer: see [Pre-processing and quality assessment](fmri-prepocessing-qa.md).
 
-    ```bash
-    cd $VSC_DATA
-    ```
-
-    This ensures you work in a directory with persistent storage (your files are not deleted) and sufficient disk space.
-    Beware that any files in your scratch folder which is not accessed for 30 days will be automatically deleted, and scratch
-    folder (as the name proposes) has no backup.
+This guide describes how to connect to the KU Leuven/VSC HPC cluster, manage your data, and run [`fMRIPrep`](fmri-prepocessing-qa.md).
 
 ---
 
@@ -26,23 +24,33 @@ VSC offers a [full documentation](https://docs.vscentrum.be/) of all the service
 may contact the [local support team at KU Leuven](https://docs.vscentrum.be/contact_vsc.html).
 
 !!! tip "General coding setup"
-    For general guidance on setting up Python/Conda environments and Git, see [Coding practices](../../coding/index.md).
+    For general guidance on setting up [Python/Conda environments](../../coding/environment-setup.md#setting-up-a-conda-environment) and [Git](../../coding/version-control.md), see [Coding practices](../../coding/index.md).
 
 ## 1. Prerequisites
 
-1. You have a valid VSC account (e.g., `vsc12345`). Request one [here](https://vlaams-supercomputing-centrum-vscdocumentation.readthedocs-hosted.com/en/latest/index.html).
+1. You have a valid VSC account (e.g., `vsc12345`). Request one on the [VSC account page](https://account.vscentrum.be/) ([how to](https://docs.vscentrum.be/accounts/vsc_account.html)).
 2. For Windows users, install MobaXterm (SSH client) and FileZilla or WinSCP for file transfer;
    for Mac/Linux users, it is sufficient to use the terminal (has built-in SSH) and FileZilla for file transfer.
 3. You have logged into the [HPC firewall](https://firewall.vscentrum.be/auth/login) before attempting SSH.
 4. You have requested introductory credits (2 million credits for 6 months) via [this form](https://admin.kuleuven.be/icts/onderzoek/hpc/request-introduction-credits).
+
 ---
 
 ## 2. Connecting to the Cluster
 
 Once your account is active, you may follow [these steps](https://docs.vscentrum.be/accounts/mfa_login.html) to login through Multi-Factor Authentication (MFA) depending on your choice of OS. The two main options are:
 
-- **KU Leuven OnDemand**: a browser-based graphical interface. Follow the instructions in *Login to Open OnDemand*. Once logged in, you will see a dashboard with options to launch interactive sessions, submit jobs, and manage files. Navigate to the terminal interface by clicking the *Login Server Shell Access* button.
-- **SSH-based login**: a terminal-based interface. Follow the instructions in *Connecting with an SSH agent*. Here, you connect to the cluster by directly opening the terminal interface on your local machine, using the Terminal, Powershell or whichever shell program.
+=== "KU Leuven OnDemand"
+
+    A browser-based graphical interface. Follow the instructions in *Login to Open OnDemand*. Once logged in, you will see a dashboard with options to launch interactive sessions, submit jobs, and manage files. Navigate to the terminal interface by clicking the *Login Server Shell Access* button.
+
+=== "SSH"
+
+    A terminal-based interface. Here, you connect to the cluster by directly opening the terminal interface on your local machine, using the Terminal, Powershell or whichever shell program. Get an SSH certificate as described under *Obtaining an SSH certificate*, then connect:
+
+    ```bash
+    ssh vsc12345@login.hpc.kuleuven.be
+    ```
 
 After a successful login, you will see something like:
 
@@ -57,6 +65,9 @@ Look at the last line:
 which suggests we are connected to the login node `tier2-p-login-1` as `vsc12345` (your VSC username). From now on, what we type in the terminal will be executed on the login node. Note that the login nodes are only meant to move your data around, submit and monitor your jobs, and write/edit your scripts. For all other purposes (actual computation, pre-/post-processing and software installation), you have to start an
 [interactive or batch job using Slurm](https://docs.vscentrum.be/compute/jobs/running_jobs.html).
 
+!!! warning "Login Node"
+    When you connect via SSH, you land on a *login node*. Do *not* run compute-intensive tasks here, because login nodes are shared among tens of users. Submit jobs to the *compute* (*CPU* or *GPU*) nodes via Slurm.
+
 To exit the ssh session and go back to your local terminal, type `exit`.
 
 ---
@@ -67,10 +78,23 @@ To exit the ssh session and go back to your local terminal, type `exit`.
 
 Your VSC account comes equipped with several folders, each with different characteristics. When logging in, you automatically land in your home directory, which is located at `/user/leuven/123/vsc12345`. This path is stored in the variable `VSC_HOME`, which you check by typing `echo $VSC_HOME` in the terminal. Likewise, other important directories are stored in variables names. To navigate quickly to any of these directories, you can use the `cd` command followed by the variable name, e.g., `cd $VSC_DATA` to move to your data directory.
 
+!!! tip "Change directory after login"
+    After a login, you land on your home directory `$VSC_HOME` which has only 3GB quota (by design).
+    This small volume is easy to fill up by mistake; hence, it is recommended to always change the working directory after login
+    to your `$VSC_DATA` (75 GB) or to your `$VSC_SCRATCH` (500 GB) upon login, e.g.:
+
+    ```bash
+    cd $VSC_DATA
+    ```
+
+    This ensures you work in a directory with persistent storage (your files are not deleted) and sufficient disk space.
+    Beware that any files in your scratch folder which is not accessed for 30 days will be automatically deleted, and scratch
+    folder (as the name proposes) has no backup.
+
 **Folder Structure:**
 
 - `VSC_HOME`: Small quota, do *not* use it at all.
-- `VSC_DATA`: Persistent but slow, larger capacity. Store big data, installed packages (e.g., Miniforge/Miniconda), and your project files.
+- `VSC_DATA`: Persistent but slow, larger capacity. Store big data, installed packages (e.g., Miniforge), and your project files.
   All files and folders in your data directory are snapshotted, so you can recover them if you delete them by mistake.
   For that purpose, look inside the `.snapshot` directory inside any folder in your data directory for available snapshot timestamps.
 - `VSC_SCRATCH`: Temporary storage but fast I/O. Files here will be deleted if not accessed after 30 days. Do not store your project data here!
@@ -78,21 +102,23 @@ Your VSC account comes equipped with several folders, each with different charac
 
 A typical approach is to keep a dedicated subdirectory in `VSC_DATA` for each project. For example:
 
-```bash
-VSC_DATA                    # Persistent storage
-└── fmri                    # Place to store fMRI data
-    ├── myproject           # project-specific folder
-    │   ├── BIDS                # BIDS dataset
-    │   │   ├── derivatives     # Derivatives
-    │   │   └── sub-01          # Subject data
-    │   │       ├── anat  
-    │   │       └── func  
-    │   ├── license.txt         # FreeSurfer license file  
-    │   └── sourcedata          # Raw data
-    │       └── DICOM           
-    │           └── sub-01      
-    └── fmriprep-25.0.0.sif     # Singularity container
-```
+<div class="file-tree" markdown>
+
+- `VSC_DATA` Persistent storage
+    - `fmri` Place to store fMRI data
+        - `myproject` Project-specific folder
+            - `BIDS` BIDS dataset
+                - `derivatives` Derivatives
+                - `sub-01` Subject data
+                    - `anat`
+                    - `func`
+            - `license.txt` FreeSurfer license file
+            - `sourcedata` Raw data
+        - `fmriprep-25.0.0.sif` Singularity container
+
+</div>
+
+The commands on this page follow this layout: replace `myproject` with the name of your project folder.
 
 ### 3.2. Managing storage usage
 
@@ -126,7 +152,7 @@ If you find your storage full, it is a good idea to **clean up** the files you w
 
 ## 4. Transferring Data to the HPC
 
-Once connected to the cluster, you’ll need to transfer your BIDS dataset, FreeSurfer license, and other relevant files to your `VSC_DATA` directory on the HPC system.
+Once connected to the cluster, you’ll need to transfer your BIDS dataset, FreeSurfer license, and other relevant files to your project folder in `VSC_DATA` on the HPC system. Run the transfer from your own computer, not from the cluster session.
 
 === "Windows (WinSCP)"
 
@@ -138,7 +164,7 @@ Once connected to the cluster, you’ll need to transfer your BIDS dataset, Free
         - Load your private key if needed.
 
     3. **Transfer Files:**
-        - Navigate to `/data/leuven/123/vsc12345/data/` on the remote side.
+        - Navigate to `/data/leuven/123/vsc12345/fmri/myproject/` on the remote side.
         - Drag and drop or copy/paste files from your local machine.
         - To avoid overwriting existing files, make sure to only add new content, or configure WinSCP to skip duplicates.
 
@@ -149,7 +175,7 @@ Once connected to the cluster, you’ll need to transfer your BIDS dataset, Free
     2a. Basic `scp` (secure copy):
     ```bash
     scp -r /local/path/BIDS \
-    vsc12345@login.hpc.kuleuven.be:/data/leuven/123/vsc12345/data/BIDS
+    vsc12345@login.hpc.kuleuven.be:/data/leuven/123/vsc12345/fmri/myproject/BIDS
     ```
 
     - `-r` copies directories recursively.
@@ -161,7 +187,7 @@ Once connected to the cluster, you’ll need to transfer your BIDS dataset, Free
 
     ```bash
     rsync -av --ignore-existing /local/path/BIDS \
-    vsc12345@login.hpc.kuleuven.be:/data/leuven/123/vsc12345/data/
+    vsc12345@login.hpc.kuleuven.be:/data/leuven/123/vsc12345/fmri/myproject/
     ```
 
     - `-a` preserves file attributes.
@@ -174,10 +200,19 @@ Make sure you replace `/local/path/BIDS` with your local BIDS folder, and `vsc12
 
 ## 5. Building an `fMRIPrep` Singularity Container
 
-1. **Move to `VSC_DATA`:**
+Build the container in a job, not on the login node. Start an interactive session (jobs on the `interactive` partition do not consume credits):
+
+```bash
+srun --account=intro_vsc12345 --clusters=wice --partition=interactive --ntasks=1 --time=01:00:00 --pty bash -l
+```
+
+!!! warning
+    Ensure you have enough quota and that you are not attempting this in `VSC_HOME`!
+
+1. **Move to the `fmri` folder in `VSC_DATA`:**
 
     ```
-    cd $VSC_DATA
+    cd $VSC_DATA/fmri
     ```
 
 2. **Build the Container:**
@@ -187,9 +222,6 @@ Make sure you replace `/local/path/BIDS` with your local BIDS folder, and `vsc12
     ```
 
 This fetches the Docker image and converts it to a Singularity `.sif` image.
-
-!!! warning
-    Ensure you have enough quota and that you are not attempting this in `VSC_HOME`!
 
 ---
 
@@ -202,16 +234,16 @@ To submit our job to the compute node, we will need to create a Slurm script. Th
 To create such file, type in your ssh session:
 
 ```bash
-cd $VSC_DATA
+cd $VSC_DATA/fmri/myproject
 nano run_fmriprep_job.slurm
 ```
 
 This will open a text editor. Use the following template as a guideline, but change relevant fields (such as job name, account name etc) accordingly:
 
-```
+```bash
 #!/bin/bash -l
 #SBATCH --account=intro_vsc12345
-#SBATCH --cluster=genius
+#SBATCH --clusters=wice
 #SBATCH --partition=batch
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
@@ -223,36 +255,44 @@ This will open a text editor. Use the following template as a guideline, but cha
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=your.email@kuleuven.be
 
-# Move to the data directory
-cd $VSC_DATA/data
+# Move to the project folder
+cd $VSC_DATA/fmri/myproject
+
+# Make the work folder that is bound to /scratch below
+mkdir -p $VSC_SCRATCH/fmriprep_tmp
 
 # Run fMRIPrep with Singularity
 singularity run --cleanenv \
-  -B $VSC_DATA/data/BIDS:/data:ro \
-  -B $VSC_DATA/data/BIDS/derivatives:/out \
+  -B $VSC_DATA/fmri/myproject/BIDS:/data:ro \
+  -B $VSC_DATA/fmri/myproject/BIDS/derivatives:/out \
   -B $VSC_SCRATCH/fmriprep_tmp:/scratch \
-  -B $VSC_DATA/data/license.txt:/opt/freesurfer/license.txt \
-  $VSC_DATA/fmriprep-25.0.0.sif \
+  -B $VSC_DATA/fmri/myproject/license.txt:/opt/freesurfer/license.txt \
+  $VSC_DATA/fmri/fmriprep-25.0.0.sif \
   /data /out/fmriprep participant \
   --participant-label 42 \
   --skip-bids-validation \
-  --output-spaces MNI152NLin2009cAsym:res-2 fsaverage \
+  --output-spaces MNI152NLin2009cAsym:res-2 anat fsnative \
   --work-dir /scratch \
-  --bold2anat-dof 9 \
   --nthreads 16 --omp-nthreads 16 \
   --mem-mb 20000 \
   --clean-workdir
 ```
+
+Notes on two of the options:
+
+- `--skip-bids-validation` makes fMRIPrep assume the dataset is BIDS compliant and skip the validation, so [validate it](fmri-bids-conversion.md#10-validating-your-bids-structure) before you transfer it.
+- `--clean-workdir` clears the work folder. The fMRIPrep documentation does not recommend it when several fMRIPrep processes run at the same time: give each job its own work folder if you run several subjects at once.
+
 Then press `CTRL+X` to exit and `Y` to save. Check whether your file was saved correctly:
 
 ```bash
-ls $VSC_DATA
+ls $VSC_DATA/fmri/myproject
 ```
 
 which should return:
 
 ```
-fmriprep-25.0.0.sif  data  license.txt  run_fmriprep_job.slurm
+BIDS  license.txt  run_fmriprep_job.slurm  sourcedata
 ```
 
 ### 6.2 Submitting the Job
@@ -262,7 +302,7 @@ fmriprep-25.0.0.sif  data  license.txt  run_fmriprep_job.slurm
 1. Navigate to the same directory as your script (or specify the full path):
 
     ```bash
-    cd $VSC_DATA
+    cd $VSC_DATA/fmri/myproject
     ```
 
 2. Submit:
@@ -301,7 +341,7 @@ fmriprep-25.0.0.sif  data  license.txt  run_fmriprep_job.slurm
 Congrats! Your job is now being executed on the cluster.
 
 !!! tip "Runtime"
-    Your runtime depends critically on various factors, such as the choice of hardware, the number of threads used, the amount of memory used, and your I/O pattern. You may choose one of the `batch_*` partitions from either of Genius or wICE clusters to find the most performant hardware for your workflow. Detailed information about available hardware can be found on [Ku Leuven Tier-2 specifications](https://docs.vscentrum.be/leuven/tier2_hardware.html).
+    Your runtime depends critically on various factors, such as the choice of hardware, the number of threads used, the amount of memory used, and your I/O pattern. You may choose one of the `batch_*` partitions of the wICE cluster to find the most performant hardware for your workflow. Detailed information about available hardware can be found on [Ku Leuven Tier-2 specifications](https://docs.vscentrum.be/leuven/tier2_hardware.html).
 
     From a first test on the call above (which includes the FreeSurfer workflow) on a subjects with one anatomical image and two functional scans:
     
@@ -312,7 +352,7 @@ Congrats! Your job is now being executed on the cluster.
 
 - `sbatch`: Submits a jobscript to the cluster.
 - `srun`: Start an interactive session on a compute node.
-- `squeue -M genius,wice`: Shows your jobs on both clusters.
+- `squeue -M wice`: Shows your jobs on the wICE cluster.
 - `scancel -M <cluster> <jobID>`: Cancels a job with the `<jobID>` running on `<cluster>`.
 - `sstat`: Real-time CPU/memory info on running jobs.
 - `sacct`: Shows CPU time, wall time, memory usage, and exit codes for *finished* jobs.
@@ -323,10 +363,10 @@ Congrats! Your job is now being executed on the cluster.
 
 ### 7.1 Job Queue
 
-Check the status of your running or pending jobs:
+Check the status of your running or pending jobs (the example outputs on this page are from 2025, when jobs ran on the Genius cluster, which was retired in 2026; yours will name `wice`):
 
 ```bash
-squeue -M genius,wice -u $USER
+squeue -M wice -u $USER
 ```
 
 which returns:
@@ -362,7 +402,7 @@ ls
 You should see something like:
 
 ```
-fmriprep-25.0.0.sif  data  run_fmriprep_job.slurm  slurm-58070026.out  slurm-58070026.err
+BIDS  license.txt  run_fmriprep_job.slurm  slurm-58070026.err  slurm-58070026.out  sourcedata
 ```
 
 #### Open and Read the Logs
@@ -391,17 +431,22 @@ watch -n 1 tail -n 30 slurm-58070026.out
 
 This will auto-refresh every second and is very helpful to track live progress.
 
-To exit the `watch` session Press `Ctrl+Z`.
+To exit the `watch` session press `Ctrl+C`.
+
+---
 
 ## 8. Cancelling a Job
 
-If you want to stop a running or pending job you need to provide the cluster name (defaults to Genius), and the unique `<jobID>`, e.g.:
+To stop a running or pending job, give its job ID. On the login nodes the cluster defaults to wICE; add `-M <cluster>` for another one:
 
 ```bash
-scancel 58070026
+scancel -M wice 58070026
 ```
 
 Or:
+
+!!! warning
+    This cancels **all** your jobs, running and pending.
 
 ```bash
 scancel --user=$USER
@@ -441,10 +486,10 @@ If your job failed, the first thing to do is inspect the `.out` and `.err` files
 
 <div class="steps-list" markdown>
 
-1. Go to the correct folder (usually `$VSC_DATA`):
+1. Go to the correct folder (usually your project folder):
 
     ```bash
-    cd $VSC_DATA
+    cd $VSC_DATA/fmri/myproject
     ```
 
 2. Open the output file:
@@ -478,19 +523,19 @@ If the job completed successfully, it's time to check the output files.
 In our SLURM script, the `--output` directory is bound to:
 
 ```
--B $VSC_DATA/data/BIDS/derivatives:/out
+-B $VSC_DATA/fmri/myproject/BIDS/derivatives:/out
 ```
 
 So the results will be saved under:
 
 ```
-$VSC_DATA/data/BIDS/derivatives/fmriprep
+$VSC_DATA/fmri/myproject/BIDS/derivatives/fmriprep
 ```
 
 To inspect the results:
 
 ```bash
-cd $VSC_DATA/data/BIDS/derivatives/fmriprep
+cd $VSC_DATA/fmri/myproject/BIDS/derivatives/fmriprep
 ls
 ```
 
@@ -506,41 +551,41 @@ Use the `tree` command to get a visual overview of the folder structure:
 tree -L 2 .
 ```
 
-Expected output:
+??? example "Expected output"
 
-``` { .text .nowrap }
-fmriprep/
-├── dataset_description.json
-├── logs/
-│   ├── CITATION.bib
-│   ├── CITATION.html
-│   ├── CITATION.md
-│   └── CITATION.tex
-├── sourcedata/
-│   └── freesurfer/
-│       ├── fsaverage/
-│       └── sub-42/         # FreeSurfer recon-all output
-├── sub-42/
-│   ├── anat/
-│   │   ├── sub-42_desc-preproc_T1w.nii.gz
-│   │   ├── sub-42_dseg.nii.gz
-│   │   ├── sub-42_space-MNI152NLin2009cAsym_res-2_desc-preproc_T1w.nii.gz
-│   │   └── ...
-│   ├── func/
-│   │   ├── sub-42_task-*_desc-preproc_bold.nii.gz
-│   │   ├── sub-42_task-*_desc-confounds_timeseries.tsv
-│   │   ├── sub-42_task-*_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz
-│   │   └── ...
-│   ├── figures/
-│   │   ├── sub-42_desc-summary_T1w.html
-│   │   ├── sub-42_task-*_desc-summary_bold.html
-│   │   └── ...
-│   └── log/
-│       └── <timestamped-folder>/
-│           └── fmriprep.toml
-├── sub-42.html              # Subject-level report
+    ``` { .text .nowrap }
+    fmriprep/
+    ├── dataset_description.json
+    ├── logs/
+    │   ├── CITATION.bib
+    │   ├── CITATION.html
+    │   ├── CITATION.md
+    │   └── CITATION.tex
+    ├── sourcedata/
+    │   └── freesurfer/
+    │       ├── fsaverage/
+    │       └── sub-42/         # FreeSurfer recon-all output
+    ├── sub-42/
+    │   ├── anat/
+    │   │   ├── sub-42_desc-preproc_T1w.nii.gz
+    │   │   ├── sub-42_dseg.nii.gz
+    │   │   ├── sub-42_space-MNI152NLin2009cAsym_res-2_desc-preproc_T1w.nii.gz
+    │   │   └── ...
+    │   ├── func/
+    │   │   ├── sub-42_task-*_desc-preproc_bold.nii.gz
+    │   │   ├── sub-42_task-*_desc-confounds_timeseries.tsv
+    │   │   ├── sub-42_task-*_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz
+    │   │   └── ...
+    │   ├── figures/
+    │   │   ├── sub-42_desc-summary_T1w.html
+    │   │   ├── sub-42_task-*_desc-summary_bold.html
+    │   │   └── ...
+    │   └── log/
+    │       └── <timestamped-folder>/
+    │           └── fmriprep.toml
+    ├── sub-42.html              # Subject-level report
 
-```
+    ```
 
 This confirms that `fMRIPrep` completed for subject 42 and produced its derivatives, QC figures, and logs.
 
@@ -565,7 +610,7 @@ After fMRIPrep completes successfully, you might want to retrieve the `derivativ
 
          - In WinSCP, navigate on the remote side to:
           ```bash
-          /data/leuven/123/vsc12345/data/BIDS/derivatives/fmriprep
+          /data/leuven/123/vsc12345/fmri/myproject/BIDS/derivatives/fmriprep
           ```
           (Replace `vsc12345` with your actual VSC username.)
          - On your local machine side, open (or create) a destination folder where you want to save the files.
@@ -583,7 +628,7 @@ After fMRIPrep completes successfully, you might want to retrieve the `derivativ
 
          - **Basic `scp` example**:
            ```bash
-           scp -r vsc12345@login.hpc.kuleuven.be:/data/leuven/123/vsc12345/data/BIDS/derivatives/fmriprep /local/path/
+           scp -r vsc12345@login.hpc.kuleuven.be:/data/leuven/123/vsc12345/fmri/myproject/BIDS/derivatives/fmriprep /local/path/
            ```
            - The `-r` flag copies directories recursively.
            - Replace `vsc12345` and `123` with your own account details.
@@ -592,7 +637,7 @@ After fMRIPrep completes successfully, you might want to retrieve the `derivativ
          - **`rsync` (recommended for large data)**:
            ```bash
            rsync -av --progress \
-             vsc12345@login.hpc.kuleuven.be:/data/leuven/123/vsc12345/data/BIDS/derivatives/fmriprep \
+             vsc12345@login.hpc.kuleuven.be:/data/leuven/123/vsc12345/fmri/myproject/BIDS/derivatives/fmriprep \
              /local/path/
            ```
            - `-a` preserves file attributes.
@@ -607,11 +652,13 @@ After fMRIPrep completes successfully, you might want to retrieve the `derivativ
            --include='*.svg' \
            --include='*.png' \
            --exclude='*' \
-           vsc12345@login.hpc.kuleuven.be:/data/leuven/123/vsc12345/data/BIDS/derivatives/fmriprep/ \
+           vsc12345@login.hpc.kuleuven.be:/data/leuven/123/vsc12345/fmri/myproject/BIDS/derivatives/fmriprep/ \
            /local/path/fmriprep_reports/
            ```
 
       This will download the entire `fmriprep` output folder to your Mac or Linux machine for further analysis.
+
+Next, check the reports as described in [fMRIPrep HTML Report](fmri-prepocessing-qa.md#fmriprep-html-report), then continue with [GLM in SPM - GUI](fmri-glm.md).
 
 ---
 
@@ -624,7 +671,7 @@ Sometimes you want to inspect your job in real-time to check whether it is using
 First, determine which compute node your job is running on by checking the job queue:
 
 ```bash
-squeue -M genius,wice -u $USER
+squeue -M wice -u $USER
 ```
 
 Example output:
@@ -709,31 +756,32 @@ sam-statement --account=intro_vsc12345
 
 (where `--account` is your credits account name, and *not* your username) which returns:
 
-``` { .text .nowrap }
-###############################################################################
-#
-# Includes Account=intro_vsc12345
-# Generated on Thu Jul 10 11:39:45 2025.
-# Reporting fund activity from 2022-01-01 to NOW
-#
-###############################################################################
+??? example "Output"
+    ``` { .text .nowrap }
+    ###############################################################################
+    #
+    # Includes Account=intro_vsc12345
+    # Generated on Thu Jul 10 11:39:45 2025.
+    # Reporting fund activity from 2022-01-01 to NOW
+    #
+    ###############################################################################
 
-============================================================ ==================
-Credits deposited in the given period:                                  2000000
-Credits refunded in the given period (all clusters):                          0
-Credits consumed in the given period (all clusters):                     405153
-============================================================ ==================
+    ============================================================ ==================
+    Credits deposited in the given period:                                  2000000
+    Credits refunded in the given period (all clusters):                          0
+    Credits consumed in the given period (all clusters):                     405153
+    ============================================================ ==================
 
-JobID      Cluster  Account                User     Partition   Credits
-========== ======== ====================== ======== =========== ===============
-58233013   genius   intro_vsc12345         vsc12345 batch       11
-58233014   genius   intro_vsc12345         vsc12345 batch       9
-58233068   genius   intro_vsc12345         vsc12345 batch       35545
-58233069   genius   intro_vsc12345         vsc12345 batch       17439
-58233295   genius   intro_vsc12345         vsc12345 batch       14745
-58234300   genius   intro_vsc12345         vsc12345 batch       82
-58234301   genius   intro_vsc12345         vsc12345 batch       21461
-```
+    JobID      Cluster  Account                User     Partition   Credits
+    ========== ======== ====================== ======== =========== ===============
+    58233013   genius   intro_vsc12345         vsc12345 batch       11
+    58233014   genius   intro_vsc12345         vsc12345 batch       9
+    58233068   genius   intro_vsc12345         vsc12345 batch       35545
+    58233069   genius   intro_vsc12345         vsc12345 batch       17439
+    58233295   genius   intro_vsc12345         vsc12345 batch       14745
+    58234300   genius   intro_vsc12345         vsc12345 batch       82
+    58234301   genius   intro_vsc12345         vsc12345 batch       21461
+    ```
 
 ### 11.2 Check how many credits each job used
 
@@ -759,7 +807,7 @@ This helps you estimate how much a typical run (e.g. an `fMRIPrep` job) costs. I
 
 ## 12. References and Links
 
-- [VSC Documentation](https://vlaams-supercomputing-centrum-vscdocumentation.readthedocs-hosted.com/en/latest/index.html)
+- [VSC Documentation](https://docs.vscentrum.be/)
 - [KU Leuven HPC Info](https://icts.kuleuven.be/sc/onderzoeksgegevens/hpc)
 - [Firewall Access](https://firewall.vscentrum.be/auth/login)
 - [SSH Access via MobaXterm](https://docs.vscentrum.be/compute/terminal/mobaxterm_access.html)

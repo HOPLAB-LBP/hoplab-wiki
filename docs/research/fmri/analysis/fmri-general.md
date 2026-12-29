@@ -1,28 +1,103 @@
-# General Notes
+# Organise your project folder
 
-You should land on this page after collecting your fMRI data and [converting it to BIDS](./fmri-bids-conversion.md). Here, you’ll find all the general information and FAQs about fMRI protocols.
+<div class="timeline" markdown>
 
-!!! tip "Data Storage Suggestion"
-    Bring a **dedicated hard drive** to the hospital for storing the output data. This will ensure that you have a reliable medium to transfer and secure the raw data from the scanner.
+1. **Set up your environment** *0. Organise your project folder*
+2. [BIDS conversion](fmri-bids-conversion.md)
+3. [Pre-processing and quality assessment](fmri-prepocessing-qa.md)
+4. [GLM in SPM](fmri-glm.md)
+5. [Regions of interest](fmri-rois.md)
+6. [Multivariate analysis](fmri-mvpa-python.md)
+
+</div>
+
+This page shows the folder structure we use for an fMRI project and how to store the raw data in it. Set it up before you convert your data to BIDS.
+
+!!! tip "Bring an encrypted drive"
+    Bring an encrypted SSD or USB drive to the hospital. At MR11 you download the DICOMs from XNAT at the PC in preparation room 1, and you copy your behavioural log files from the stimulus PC (see [Getting your data](../fmri-procedure.md#getting-your-data-xnat)).
 
 !!! info "Where your data come from"
     MR11 (Siemens) sends DICOMs to XNAT (see [Getting your data](../fmri-procedure.md#getting-your-data-xnat)). The 7T is a GE scanner (see [Flanders 7T](../fmri-7t.md)). Notes for older Philips datasets are on the [MR8 archive page](../fmri-mr8.md).
 
 ---
 
-## Quick Links to Resources
-
-These resources provide essential information and tutorials that can be consulted before or during your journey into SPM and fMRI analysis:
-
-- [SPM Online Documentation - fMRI Tutorials](https://www.fil.ion.ucl.ac.uk/spm/docs/tutorials/fmri/): A very nice set of tutorials for functional MRI analysis using Statistical Parametric Mapping (SPM).
-- [fMRI Prep and Analysis with Andrew Jahn](https://www.youtube.com/@AndrewJahn): A ( _The_) YouTube channel offering tutorials on fMRI preprocessing and analysis, covering various aspects of neuroimaging.
-- [SPM Programming Introduction](https://en.wikibooks.org/wiki/SPM/Programming_intro): An introduction to programming with SPM.
-- [SPM Manual](https://www.fil.ion.ucl.ac.uk/spm/doc/manual.pdf): The official SPM manual, providing in-depth information on all aspects of SPM, from installation to advanced analysis techniques.
-- [Introduction to SPM by Karl Friston](https://www.fil.ion.ucl.ac.uk/spm/doc/intro/): A brief guide to statistical parametric mapping, adapted from K. Friston’s 2003 introductory notes.
+External resources and tutorials are on the [Analysis workflow](index.md#additional-resources). For NaN values in JSON files, see [Common Issues with fMRIPrep and MRIQC](fmri-prepocessing-qa.md#common-issues-with-fmriprep-and-mriqc).
 
 ---
 
 ## How to Store Raw Data
+
+### Folder Structure
+
+Our lab uses a specific folder structure for fMRI projects. Here's an overview:
+
+<div class="file-tree" markdown>
+
+- `Project_Name/`
+    - `sourcedata/` Contains raw data for each subject
+        - `sub-xx/`
+            - `dicom/` DICOM files collected from the scanner
+            - `dicom_anon/` Anonymised DICOM files
+            - `bh/` Behaviour
+            - `et/` Eye-tracking data
+            - `nifti/` The files after the DICOM conversion
+    - `BIDS/` Organized according to BIDS specification
+        - `derivatives/` Stores processed data
+            - `bidsmreye/`
+            - `fastsurfer/`
+            - `fmriprep/`
+            - `fmriprep-mriqc/`
+            - `fmriprep-spm/`
+            - `fmriprep-spm-cosmomvpa/`
+            - `rois/`
+        - `sub-xx/`
+            - `anat/`
+            - `func/`
+    - `code/` Contains analysis scripts and utilities
+        - `misc/`
+        - `utils/`
+    - `temp/` Temporary directories for various processing steps
+        - `temp_fmriprep/`
+        - `temp_spm/`
+        - `temp_bidsmreye/`
+        - `temp_mriqc/`
+
+</div>
+
+!!! tip "Create the folder structure"
+
+    To create this folder structure, you can use the following bash script:
+
+    ``` bash title="create_fmri_structure.sh" linenums="1"
+    # Create main project directory
+    mkdir -p Project_Name
+
+    # Navigate to the project directory
+    cd Project_Name
+
+    # Create sourcedata structure
+    mkdir -p sourcedata/sub-xx/{dicom,dicom_anon,nifti,bh,et}
+
+    # Create BIDS structure
+    mkdir -p BIDS/sub-xx/{anat,func}
+    mkdir -p BIDS/derivatives/{bidsmreye,fastsurfer,fmriprep,fmriprep-spm,fmriprep-spm-cosmomvpa,fmriprep-mriqc,rois}
+
+    # Create code structure
+    mkdir -p code/{misc,utils}
+
+    # Create temp structure
+    mkdir -p temp/{temp_fmriprep,temp_spm,temp_bidsmreye,temp_mriqc}
+
+    echo "Folder structure created successfully!"
+    ```
+
+    Save this script as `create_fmri_structure.sh` and run it using:
+
+    ```bash
+    bash create_fmri_structure.sh
+    ```
+
+The project folder itself is set up in the [Study workflow](../../rdm/SOPs.md#2-create-project-folder-sharepoint).
 
 To avoid errors during BIDS conversion, store the raw data (e.g., data collected from the scanner, behavioural measures, eye-tracking) with the following folder structure:
 
@@ -54,13 +129,7 @@ sourcedata
 
 ---
 
-## Handling NaNs in JSON Files
-
-NaN values in JSON files can cause errors during the MRIQC workflow. To address NaN values, see the discussions in [this post](https://groups.google.com/g/mriqc-users/c/0v170KRJoKk), [this GitHub issue](https://github.com/nipreps/mriqc/issues/1089), and [this NeuroStars thread](https://neurostars.org/t/node-error-on-mriqc-wf-dwimriqc-computeiqms-datasink/29188).
-
----
-
-Next Step --> [Set-up your environment](fmri-setup-env.md)
+Next Step --> [Set up your environment](fmri-setup-env.md)
 
 <!--
 __TODO__: [Andrea] Add GE (7T) notes for BIDS conversion (which fields dcm2niix fills), and where to find sequence parameters on the Siemens console. The MR11 fields are on the BIDS conversion page, step 7.

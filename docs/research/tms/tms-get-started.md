@@ -1,19 +1,6 @@
-# First steps
+# First steps in TMS
 
 What to arrange before your first TMS session. The lab runs single- and paired-pulse TMS with Brainsight neuronavigation in room PSI 00.57.
-
-## How TMS works
-
-The stimulator discharges a strong current through a coil held against the head. The changing magnetic field induces an electric field in the cortex under the coil, and this field makes neurons fire. A figure-of-eight coil, like ours, concentrates the field under its centre: the stimulated area is in the order of a square centimetre, depending on the intensity ([Rossi et al., 2021](https://doi.org/10.1016/j.clinph.2020.10.003), p. 276). Bigger coils and higher intensities reach deeper but are less focal.
-
-<figure markdown="span" style="width: 100%">
-  ![Left: a seated participant with a figure-of-eight coil over the motor cortex, a dashed line from the coil to the hand and an inset with the MEP. Right: the precentral gyrus and the corticospinal pathways that contribute to the MEP](../../assets/tms/vucic2023-fig1ab.jpg){ width="100%" .img-border }
-  <figcaption style="font-size: .7rem; max-width: none">TMS over the motor cortex evokes an MEP in a hand muscle (left); the pathways from the precentral gyrus that carry it (right). From <a href="https://doi.org/10.1016/j.clinph.2023.03.010">Vucic et al. (2023)</a>, Fig. 1A and 1B. © 2023 International Federation of Clinical Neurophysiology, published by Elsevier B.V. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</figcaption>
-</figure>
-
-A single pulse over the motor cortex makes a small hand muscle on the other side of the body twitch about 20 ms later. Recorded with EMG, that twitch is the motor evoked potential (MEP), and the lowest intensity that can evoke one is the motor threshold. In paired-pulse TMS, a first pulse changes the response to a second one given shortly after it. Comparing the two shows inhibition and facilitation inside the cortex ([Edwards et al., 2024](#what-to-read-first), chapters 3 and 5).
-
-The effects of single pulses are short-lived. Repetitive TMS (rTMS) gives trains of pulses with longer-lasting effects; the lab does not use it.
 
 ## Before your first session
 
@@ -39,6 +26,37 @@ The effects of single pulses are short-lived. Repetitive TMS (rTMS) gives trains
 
 ???+ steps "Book your sessions"
     Book **PSI 00.57 TMS Room** in Calira for every session, including pilots and practice. Leave time before the session to set up neuronavigation, and time after it to clean up and shut down (see [Session procedure](tms-procedure.md)).
+
+## Plan your study
+
+???+ deflist "What to measure and report"
+    [Chipchase et al., (2012): A checklist for assessing the methodological quality of studies using transcranial magnetic stimulation to study the motor system: An international consensus study](https://www.sciencedirect.com/science/article/pii/S1388245712003355)
+
+    Goes over what needs to be reported (and thus measured or considered at the time of testing) for TMS studies. Helpful when designing a study and when writing up the paper.
+
+???+ deflist "Why we use neuronavigation"
+    [Caulfield et al., 2022: Neuronavigation maximizes accuracy and precision in TMS positioning: Evidence from 11,230 distance, angle, and electric field modeling measurements](https://doi.org/10.1016/j.brs.2022.08.013)
+
+    Covers neuronavigation as a method.
+
+## Who to contact
+
+- **Matilda Gordon** ([matilda.gordon@kuleuven.be](mailto:matilda.gordon@kuleuven.be)) is the lab's TMS contact. Ask her about anything you are unsure of during screening (especially medications), before you change any cable or part of the set-up, and straight away after any adverse event.
+- **Hans Op de Beeck** is informed together with Matilda after an adverse event, such as a participant fainting. They take care of the follow-up, including a call to the participant later that day.
+- **Klara Schevenels** ([klara.schevenels@kuleuven.be](mailto:klara.schevenels@kuleuven.be)) sends the Calira invitation link you need to book the room.
+
+## How TMS works
+
+The stimulator discharges a strong current through a coil held against the head. The changing magnetic field induces an electric field in the cortex under the coil, and this field makes neurons fire. A figure-of-eight coil, like ours, concentrates the field under its centre: the stimulated area is in the order of a square centimetre, depending on the intensity ([Rossi et al., 2021](https://doi.org/10.1016/j.clinph.2020.10.003), p. 276). Bigger coils and higher intensities reach deeper but are less focal.
+
+<figure markdown="span" style="width: 100%">
+  ![Left: a seated participant with a figure-of-eight coil over the motor cortex, a dashed line from the coil to the hand and an inset with the MEP. Right: the precentral gyrus and the corticospinal pathways that contribute to the MEP](../../assets/tms/vucic2023-fig1ab.jpg){ width="100%" .img-border }
+  <figcaption style="font-size: .7rem; max-width: none">TMS over the motor cortex evokes an MEP in a hand muscle (left); the pathways from the precentral gyrus that carry it (right). From <a href="https://doi.org/10.1016/j.clinph.2023.03.010">Vucic et al. (2023)</a>, Fig. 1A and 1B. © 2023 International Federation of Clinical Neurophysiology, published by Elsevier B.V. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</figcaption>
+</figure>
+
+A single pulse over the motor cortex makes a small hand muscle on the other side of the body twitch about 20 ms later. Recorded with EMG, that twitch is the motor evoked potential (MEP), and the lowest intensity that can evoke one is the motor threshold. In paired-pulse TMS, a first pulse changes the response to a second one given shortly after it. Comparing the two shows inhibition and facilitation inside the cortex ([Edwards et al., 2024](#what-to-read-first), chapters 3 and 5).
+
+The effects of single pulses are short-lived. Repetitive TMS (rTMS) gives trains of pulses with longer-lasting effects; the lab does not use it.
 
 ## What to read first
 
@@ -81,28 +99,36 @@ Two overview references for starting out with TMS. They cover a range of topics 
             2. TMS Clinical Applications: Diagnostics
             3. A Review of Current Clinical Practice in the Treatment of Major Depression
 
-3. The lab's [Safety and emergencies](tms-safety.md) page, in full.
-4. Sections 4 (side effects) and 8 (training) of [Rossi et al. (2021)](https://doi.org/10.1016/j.clinph.2020.10.003), the international safety guidelines (open access).
-
 </div>
 
-## Plan your study
+Then read:
 
-???+ deflist "What to measure and report"
-    [Chipchase et al., (2012): A checklist for assessing the methodological quality of studies using transcranial magnetic stimulation to study the motor system: An international consensus study](https://www.sciencedirect.com/science/article/pii/S1388245712003355)
+- The lab's [Safety and emergencies](tms-safety.md) page, in full.
+- Sections 4 (side effects) and 8 (training) of [Rossi et al. (2021)](https://doi.org/10.1016/j.clinph.2020.10.003), the international safety guidelines (open access).
 
-    Goes over what needs to be reported (and thus measured or considered at the time of testing) for TMS studies. Helpful when designing a study and when writing up the paper.
+## Where next?
 
-???+ deflist "Why we use neuronavigation"
-    [Caulfield et al., 2022: Neuronavigation maximizes accuracy and precision in TMS positioning: Evidence from 11,230 distance, angle, and electric field modeling measurements](https://doi.org/10.1016/j.brs.2022.08.013)
+<div class="grid cards" markdown>
 
-    Covers neuronavigation as a method.
+- :material-shield-check:{ .lg .middle } __[Safety and emergencies](tms-safety.md)__
 
-## Who to contact
+    ---
 
-- **Matilda Gordon** ([matilda.gordon@kuleuven.be](mailto:matilda.gordon@kuleuven.be)) is the lab's TMS contact. Ask her about anything you are unsure of during screening (especially medications), before you change any cable or part of the set-up, and straight away after any adverse event.
-- **Hans Op de Beeck** is informed together with Matilda after an adverse event, such as a participant fainting. They take care of the follow-up, including a call to the participant later that day.
-- **Klara Schevenels** ([klara.schevenels@kuleuven.be](mailto:klara.schevenels@kuleuven.be)) sends the Calira invitation link you need to book the room.
+    Who cannot take part, and what to do if a participant feels unwell, gets a headache or has a seizure.
+
+- :material-tools:{ .lg .middle } __[Lab and equipment](tms-equipment.md)__
+
+    ---
+
+    The stimulator and coil, the neuronavigation, start-up and shut-down, troubleshooting.
+
+- :material-play-circle:{ .lg .middle } __[Session procedure](tms-procedure.md)__
+
+    ---
+
+    How a TMS session runs in the lab, from preparing the neuronavigation to shutting down.
+
+</div>
 
 <!--
 __TODO__: [Matilda] Where is the screening form, and what must a new study add to the ethics protocol (amendment, new protocol)? (Not asked yet.)

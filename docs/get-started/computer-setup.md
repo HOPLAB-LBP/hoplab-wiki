@@ -1,4 +1,9 @@
-# Setting up your digital working environment
+# Computer set-up
+
+!!! abstract "On this page"
+    - **You need**: your KU Leuven account (u-number, or r-number if you are a student) and, for a faculty computer, its hostname (GHUM-…).
+    - **You get**: a computer that logs in, reaches the network and the printers, and has the software the lab uses.
+    - **Skip this page** if your computer is already set up. The lab's channels and mailing lists are on [Mailing lists and channels](mailing-lists.md).
 
 Please have a look at the [Quick Start ICT Onboarding website](https://ghum.kuleuven.be/EN/icthw/ict-hw-helpdesk) to get up and running with ICT at our faculty (logging in, printing, installing software, and IT security).
 
@@ -8,17 +13,20 @@ In case of (other) ICT-related problems, make sure to check the [FAQ page of PPW
 
 Faculty issued computers can be recognized by their name starting with GHUM. To set you up, go through the following:
 
-??? numlist "Login"
+???+ numlist "Login"
     - You can log in to faculty issued computers with your intranet account.
     - Use your u-number (or r-number in case you are a student) and the password of your e-mail address to do so.
 
-??? numlist "Internet access"
+???+ numlist "Internet access"
     - To access [the university's wireless network](https://admin.kuleuven.be/icts/english/services/wifi), look for *campusroam* in the list of available networks. This network offers the broadest access to faculty resources but only accepts u-numbers. When asked to authenticate, enter your u-number followed by *@kuleuven.be* and your intranet password. If you have an r-number, you can connect to the *eduroam* network, but this network does not allow access to PPW faculty file shares or printers.
     - To gain access to the wired network in the PPW-buildings, get your network outlet activated by completing [this form](https://ppw.kuleuven.be/home/ppw-dict/forms/activating-network-outlets) (in case it is not pre-activated).
 
 ??? numlist "Administrator access"
-    - If you are not already, contact dICT (*<dict@ppw.kuleuven.be>*) to make you administrator for the computer you are going to work on. You need to provide them the hostname of your pc (GHUM-…) and your u-number.
+    - If you are not already, contact the [dICT service desk](https://ppw.kuleuven.be/ppw-dict) to make you administrator for the computer you are going to work on. You need to provide them the hostname of your pc (GHUM-…) and your u-number.
     - Alternatively, if someone else is already administrator, ask them to add you (Windows control panel > Change account type > Add > Add a new LUNA account).
+
+??? question "Where do I find the hostname of my pc?"
+    The hostname is usually printed on a sticker on the computer. If not, go to Start, right click on "This PC", choose properties, and check the "Device name" field.
 
 ??? numlist "Multi-factor authentication"
     - To access KU Leuven intranet pages, you will need to log in with [KU Leuven Authenticator](https://admin.kuleuven.be/icts/english/mfa). You can register your device with a smartphone or tablet via the KU Leuven Authenticator App ([read the instructions](https://admin.kuleuven.be/icts/english/mfa/startwithmfa#smartphone)).
@@ -27,9 +35,6 @@ Faculty issued computers can be recognized by their name starting with GHUM. To 
 ??? numlist "Downloading software"
     - Before downloading software, make sure you acquired administrator access. You can request administrator rights by double clicking the "Make Me Admin" icon on your Windows, providing ICT with a short reason on why you need this access. Follow the further instructions to get temporary administrator rights on your computer.
     - Software should always be installed in `C:\Workdir\MyApps\`. If software is installed elsewhere, the system will block these programs from running. Please contact the [ICT helpdesk](https://ppw.kuleuven.be/ppw-dict) if a problem occurs.
-
-??? question "Where do I find the hostname of my pc?"
-    The hostname is usually printed on a sticker on the computer. If not, go to Start, right click on "This PC", choose properties, and check the "Device name" field.
 
 ## Using a Mac (OS X) pc
 
@@ -80,7 +85,7 @@ The installation process differs for students and personnel. Please follow the i
 Here are some programs we frequently use in the lab, which you might find useful to download:
 
 ??? deflist "TeamViewer"
-    For remote access to a desktop PC, e.g. the fMRI PC to run your analyses.
+    For remote access to a desktop PC, e.g. a lab desktop PC that runs your analyses.
 
     1. Download the free **private** version from the [official website](https://www.teamviewer.com/en/download/windows/).
     2. Create an account:
@@ -102,7 +107,7 @@ Here are some programs we frequently use in the lab, which you might find useful
     A good alternative if TeamViewer is inaccessible. [Install the free private version](https://anydesk.com/en). It is advisable to install and configure both TeamViewer and AnyDesk to avoid being locked out if one of them is not accessible.
 
 ??? deflist "Google Chrome"
-    This is the preferred web browser. For example, the MR calendar is only compatible with this browser.
+    This is the preferred web browser.
 
 ??? deflist "Microsoft Teams"
     KU Leuven offers [MS Teams](https://admin.kuleuven.be/icts/english/teams/index) for co-working and communication purposes. For most people, it is possible to reach other MS Teams users, but not to call (or be called by) external telephone numbers (landline and mobile). If you do need this functionality, you can request a phone number with ICTS (see [this page](https://admin.kuleuven.be/icts/english/teams/calling-in-teams/teams_calling)).
@@ -132,28 +137,44 @@ Beyond the lab essentials listed above, here are tools commonly used for researc
 | Category | Tools |
 |----------|-------|
 | **Reference managers** | [Zotero](https://www.zotero.org/) (recommended), [Mendeley](https://www.mendeley.com/) |
-| **Text editors / IDEs** | [VSCode](https://code.visualstudio.com/) (recommended for most use cases) |
-| **Programming** | [Python](https://www.python.org/) (via [Miniconda](https://docs.conda.io/en/latest/miniconda.html)), [R](https://www.r-project.org/) + [RStudio](https://posit.co/products/open-source/rstudio/) |
-| **Experiment building** | [PsychoPy](https://www.psychopy.org/), [jsPsych](https://www.jspsych.org/) |
+| **Text editors / IDEs** | [Spyder](../research/coding/environment-setup.md#setting-up-spyder-for-python-projects) (Python analysis, what the wiki teaches), [VSCode](https://code.visualstudio.com/) (web experiments, general editing) |
+| **Programming** | [Python](https://www.python.org/) (via Miniforge), [R](https://www.r-project.org/) + [RStudio](https://posit.co/products/open-source/rstudio/); see [Environment & editor setup](../research/coding/environment-setup.md#setting-up-a-conda-environment) |
+| **Experiment building** | [PsychoPy](https://www.psychopy.org/), [jsPsych](https://www.jspsych.org/); see [Set up your experiment](../research/behaviour/experimental-setup/index.md) |
 | **EEG acquisition** | [BioSemi ActiView](https://www.biosemi.com/products.htm) (for BioSemi ActiveTwo systems) |
-| **Version control** | [Git](https://git-scm.com/) + [GitHub Desktop](https://desktop.github.com/) (optional GUI) |
+| **Version control** | [Git](https://git-scm.com/) + [GitHub Desktop](https://desktop.github.com/) (optional GUI); see [Version control](../research/coding/version-control.md) |
 | **Writing** | [Overleaf](https://www.overleaf.com/) (see above), <span class="latex">L<sup>a</sup>T<sub>e</sub>X</span> |
 | **Image editing** | [GIMP](https://www.gimp.org/) (raster), [Inkscape](https://inkscape.org/) (vector) |
 | **Literature search** | [Semantic Scholar](https://www.semanticscholar.org/), [Elicit](https://elicit.com/), [Google Scholar](https://scholar.google.com/) |
 
-!!! tip
+!!! tip "KU Leuven software catalogue"
     KU Leuven provides access to a range of software packages through campus licences. For an overview of available software and information on licences and installation, see the [KU Leuven software catalogue](https://admin.kuleuven.be/icts/english/services/software).
 
     For an overview of research software and tools used specifically within the **Faculty of Psychology and Educational Sciences (PPW)**, see the [PPW Research Infrastructure Teams channel](https://teams.microsoft.com/l/entity/0d820ecd-def2-4297-adad-78056cde7c78/_djb2_msteams_prefix_3935117037?context=%7B%22channelId%22%3A%2219%3A5b7757aa9d98480a9c2915a7c9c9b613%40thread.tacv2%22%7D&tenantId=3973589b-9e40-4eb5-800e-b0b6383d1621).
 
-!!! tip
+!!! tip "Zotero storage"
     Zotero storage under a free account is limited to 300 MB. Instead of turning over to a subscription you can save PDFs to your own OneDrive/Sharepoint while still keeping the references in Zotero connected. To do so, follow the instructions [here](https://onderzoektips.ugent.be/en/tips/00002290/)
+
+## Data visualisation tools
+
+A selection of tools for creating figures, charts, and visualisations for publications and presentations:
+
+- **[BioRender](https://www.biorender.com/)** — Create scientific figures and diagrams with a drag-and-drop interface. Free for educational use; paid plans for publication-quality exports.
+- **[Datawrapper](https://www.datawrapper.de/)** — Build clean, responsive charts and maps directly in your browser. Great for quick, publication-ready visualisations.
+- **[Flourish](https://flourish.studio/)** — Create interactive and animated visualisations (bar charts, scatter plots, story-driven graphics).
+- **[matplotlib](https://matplotlib.org/)** / **[seaborn](https://seaborn.pydata.org/)** — Python libraries for static and statistical plots. Seaborn builds on matplotlib with a higher-level interface and attractive defaults.
+- **[ggplot2](https://ggplot2.tidyverse.org/)** — The go-to R plotting library, based on the Grammar of Graphics. Excellent for publication-quality figures.
+- **[Inkscape](https://inkscape.org/)** — Free, open-source vector graphics editor. Useful for post-processing figures (adjusting layouts, fonts, and colours for publication).
+- **[GIMP](https://www.gimp.org/)** — Free raster image editor for photo editing and bitmap manipulation.
+
+<!--
+__TODO__: Verify and expand the Data Visualisation Tools section above. Confirm the tool list is still relevant, add any tools commonly used in the lab, and remove any that are not recommended.
+-->
 
 ## Email forwarding for PhD students
 
 If you have both a student address (`@student.kuleuven.be`) and a professional address (`@kuleuven.be`), you can set up automatic forwarding so you never miss messages sent to the wrong address.
 
-??? tip "Forward your student email to your professional address"
+???+ tip "Forward your student email to your professional address"
     <div class="steps-list" markdown>
 
     1. Go to [KU Leuven Outlook Web Access](https://outlook.office.com/) and sign in with your **student** account (r-number).
@@ -169,23 +190,42 @@ If you have both a student address (`@student.kuleuven.be`) and a professional a
 
 ## Communication channels
 
-In Hoplab, several communication channels are used, on different levels. Here is an overview:
+The overview of the lab's channels, with who gives access to each, is on [Mailing lists and channels](mailing-lists.md#communication-channels).
 
-| Channel | Level | Purpose | How to get access |
-|---------|-------|---------|-------------------|
-| **Google Calendar** | Hoplab | Share group meetings, events, holidays, and days you work from home or abroad | Ask [Andrea](https://www.kuleuven.be/wieiswie/en/person/00152046) or [Klara](https://www.kuleuven.be/wieiswie/nl/person/00116743) |
-| **Slack LBP workspace** | Hoplab | Quick (disappearing) communication | Ask any lab member |
-| **Hoplab mailing list** | Hoplab | More formal communication | See [this page](mailing-lists.md#some-useful-mailing-lists) |
-| **Hoplab Teams** | Hoplab | Shared documents | Ask [Andrea](https://www.kuleuven.be/wieiswie/en/person/00152046), [Klara](https://www.kuleuven.be/wieiswie/nl/person/00116743) or [Silke](https://www.kuleuven.be/wieiswie/en/person/00170487) |
-| **Slack NeuroSPACE workspace** | NeuroSPACE | Quick (disappearing) communication | Ask any lab member |
-| **NeuroSPACE Teams** | NeuroSPACE | Shared documents | Ask [Andrea](https://www.kuleuven.be/wieiswie/en/person/00152046), [Klara](https://www.kuleuven.be/wieiswie/nl/person/00116743) or [Silke](https://www.kuleuven.be/wieiswie/en/person/00170487) |
-| **NeuroSPACE mailing list** | NeuroSPACE | More formal communication | See [this page](mailing-lists.md#some-useful-mailing-lists) |
-| **LBP mailing list** | LBP | Administrative announcements | See [this page](mailing-lists.md#some-useful-mailing-lists) |
-
-### Encrypting external hard drives
+## Encrypting external hard drives
 
 When storing research data on external drives, encryption is strongly recommended to protect sensitive information (e.g., participant data).
-For more information on hard drive encryption see: [Study workflow > Store raw data](../research/rdm/SOPs.md#5-store-raw-data).
+This can be done as follows:
+
+=== "Windows (BitLocker)"
+
+    On KU Leuven managed PCs, BitLocker is typically pre-enabled. To encrypt an external drive:
+
+    <div class="steps-list" markdown>
+
+    1. Insert the external hard drive.
+    2. Open **File Explorer**, right-click the drive, and select **Turn on BitLocker**.
+    3. Choose how you want to unlock the drive (password is the simplest option).
+    4. Save or print the **recovery key** — store it securely (e.g., in your OneDrive or a password manager). Without this key, you cannot recover data if you forget the password.
+    5. Choose **Encrypt entire drive** and click **Start encrypting**.
+
+    </div>
+
+=== "Mac (Disk Utility)"
+
+    !!! warning
+        Erasing the drive will delete all existing data. Back up any important files before encrypting.
+
+    <div class="steps-list" markdown>
+
+    1. Insert the external hard drive.
+    2. Open **Disk Utility** (Applications > Utilities > Disk Utility).
+    3. Select the external drive in the sidebar and click **Erase**.
+    4. Set the **Format** to **APFS (Encrypted)** or **Mac OS Extended (Journaled, Encrypted)**.
+    5. Enter and confirm a password. Store this password securely.
+    6. Click **Erase** to format and encrypt the drive.
+
+    </div>
 
 ## Printing
 
@@ -198,32 +238,10 @@ On the second floor, the printer names are:
 
 Downstairs on the ground floor, the printer names are:
 
-- PRLEP1 (Black & White printer near kitchen LEP) --> currently out of service
-- PRLEP3 (Color printer near kitchen LEP) --> currently out of service
+- PRLEP1 (Black & White printer near kitchen LEP) (out of service, noted March 2026)
+- PRLEP3 (Color printer near kitchen LEP) (out of service, noted March 2026)
 - PRLEP (Color printer in downstairs hallway)
 
 If the installation doesn’t work, or you are using a windows desktop or laptop not connected to the KU Leuven or faculty network, use a USB key to print on the black and white printer in room 02.28. You can also get permanent access by asking [Manou](https://www.kuleuven.be/wieiswie/en/person/00160497) to add you to the list of users. Alternatively, you can try out the [KU Leuven Web Print](https://ghum.kuleuven.be/EN/icthw/printing-through-ku-leuven-web-print).
 
 For **Mac users**, follow the instructions on [this page](https://ppw.kuleuven.be/ppw-dict/dictservicedesk/mac-osx-configuration) to print from your personal computer.
-
-<style>
-.latex {
-  font-family: "Computer Modern", serif;
-}
-.latex sup {
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 0.85em;
-  vertical-align: 0.15em;
-  margin-left: -0.36em;
-  margin-right: -0.15em;
-}
-.latex sub {
-  text-transform: uppercase;
-  vertical-align: -0.5ex;
-  margin-left: -0.1667em;
-  margin-right: -0.125em;
-  font-size: 1em;
-}
-
-</style>

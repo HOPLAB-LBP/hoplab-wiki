@@ -15,7 +15,7 @@ For anything not here or in the gallery, see the [MkDocs Material reference](htt
 
 Link to another wiki page with its path from the page you are editing, ending in `.md`. Say the page you edit is `docs/research/eeg/eeg-analysis.md`:
 
-- A page in the same folder: `[Creating EEG tasks](eeg-task.md)`
+- A page in the same folder: `[Preparing an EEG task](eeg-task.md)`
 - A page in a subfolder: `[EEG preprocessing](analysis/eeg-preprocessing.md)`
 - A page in another folder: `[fMRI](../fmri/index.md)` (each `../` goes up one folder)
 - A section of a page: `[Sending triggers](eeg-task.md#sending-triggers)`. To get the part after `#`, hover over the heading on the live wiki, click the link symbol next to it and copy the end of the address.
@@ -69,7 +69,7 @@ NOTE: [Tim] The scanner booking system changed in 2025.
 -->
 ```
 
-Only capitals count: `Todo` or `note` are ignored. A tag outside a comment (for example `- TODO: ...` as a bullet) is collected too, but readers see it.
+Only capitals count: `Todo` or `note` are ignored. Many existing pages write the tag between underscores (`__TODO__:`); the bot collects that form too. A tag outside a comment (for example `- TODO: ...` as a bullet) is collected too, but readers see it.
 
 When a task is done, delete its line. The bot updates the issue on the next merge and closes it when the page has no tags left.
 

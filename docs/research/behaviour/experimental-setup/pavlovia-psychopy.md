@@ -9,7 +9,7 @@ This page covers the full workflow for creating and running online experiments o
 
 ## Installing PsychoPy Builder
 
-To design a [PsychoPy](https://www.psychopy.org/) task in the PsychoPy Builder the first step will be to install the (free) PsychoPy Desktop application. Installation instructions can be found [here](https://www.psychopy.org/download.html).
+To design a [PsychoPy](https://www.psychopy.org/) task in the PsychoPy Builder the first step will be to install the (free) PsychoPy Desktop application. See the [installation instructions](https://www.psychopy.org/download.html).
 After installation you will automatically have three PsychoPy applications/interfaces: the [Builder](https://www.psychopy.org/builder/), the Coder and the Runner. Here we will mostly work in the Builder, however you can test the experiment offline using e.g. the Runner interface.
 
 ---
@@ -30,7 +30,7 @@ Follow the steps below to successfully upload your experiment to Pavlovia.
 
 </div>
 
-![PsychoPy Builder main window screenshot](../../../assets/bh-psychopy-builder1.png)
+![Experiment page on Pavlovia with the View code, Pilot and Run buttons and the status boxes](../../../assets/bh-psychopy-builder1.png)
 
 !!! tip
     If the experiment doesn't run, click **view code**. If the repository is empty, retry the sync from the Builder.
@@ -38,7 +38,21 @@ Follow the steps below to successfully upload your experiment to Pavlovia.
 !!! info "Running experiments with lab credits"
     To run experiments beyond piloting, you may need credits. We have a Hoplab account for this purpose. Ask Klara or Silke how to get access to it.
 
-More information can be found on the PsychoPy website on [this page](https://www.psychopy.org/online/usingPavlovia.html) and [this page](https://www.psychopy.org/online/fromBuilder.html).
+More information can be found on the PsychoPy website, on the pages about [using Pavlovia](https://www.psychopy.org/online/usingPavlovia.html) and about [going online from the Builder](https://www.psychopy.org/online/fromBuilder.html).
+
+---
+
+## Writing custom code
+
+Add custom code through the **Components > Custom > Code** tab in the Builder, and **do not add code directly in Coder**.
+
+![Code component window and the Code icon under Custom in the Components panel](../../../assets/bh-pavlovia2.png)
+
+For phase-specific code snippets, add them to the appropriate section in the Code Component (e.g., `Begin Experiment`, `Begin Routine`, `Each Frame`).
+
+Ensure that **Python code** is entered in the box on the left and **JavaScript code** (or both) in the box on the right. Use the `Code Type` option to specify the language.
+
+Consult the [PsychoPy Python-to-JavaScript crib sheet](https://discourse.psychopy.org/t/psychopy-python-to-javascript-crib-sheet/14601) for additional guidance.
 
 ---
 
@@ -55,7 +69,7 @@ To ensure consistent display sizes across different screens, follow these [image
 Pavlovia supports standard video formats, such as **.mp4**. If your videos are in a different format, convert them using free software like **Handbrake**.
 
 - Set the video to play **every repeat** in the Builder. If videos need to repeat, Pavlovia will only display the last frame unless reset.
-- To reset the video between trials, use a code snippet. For details, check the [PsychoPy community guide](https://discourse.psychopy.org/t/videos-are-not-played-multiple-times-in-pavlovia/11284/14) and [this link](https://discourse.psychopy.org/t/video-is-not-played-but-stays-static-in-pavlovia/13331).
+- To reset the video between trials, use a code snippet. For details, check the [PsychoPy community guide](https://discourse.psychopy.org/t/videos-are-not-played-multiple-times-in-pavlovia/11284/14) and [this forum thread on videos that stay static](https://discourse.psychopy.org/t/video-is-not-played-but-stays-static-in-pavlovia/13331).
 
 !!! tip "Video troubleshooting"
     If your videos don't display, try adjusting the **Units** setting to `pix` or another compatible format.
@@ -72,13 +86,13 @@ Pavlovia supports standard video formats, such as **.mp4**. If your videos are i
 
 ### Rest trials and breaks
 
-To introduce rest trials or breaks, add a code snippet under **Each Frame**. For specific approaches, refer to [this guide](https://discourse.psychopy.org/t/pause-trial-does-not-work-online-pavlovia/13379/5) and [this page](https://discourse.psychopy.org/t/take-a-break-works-locally-but-not-online/11785/22).
+To introduce rest trials or breaks, add a code snippet under **Each Frame**. For specific approaches, refer to the forum threads on [pause trials online](https://discourse.psychopy.org/t/pause-trial-does-not-work-online-pavlovia/13379/5) and on [breaks that work locally but not online](https://discourse.psychopy.org/t/take-a-break-works-locally-but-not-online/11785/22).
 
 ---
 
 ## Informed consent
 
-Online experiments require participants to give informed consent before starting. Since PsychoPy's **Form component does not work on Pavlovia**, you need an alternative approach. The two most common methods are:
+Online experiments require participants to give informed consent before starting. The two most common methods are:
 
 ### Option 1: Button-based consent screen (recommended)
 
@@ -91,7 +105,7 @@ Build a consent routine in the Builder using text and shape components:
 3. Add a **Mouse** component and a **Code** component to detect clicks:
 
     ```python
-    # Begin Routine
+    # Begin Experiment
     consent_given = False
 
     # Each Frame
@@ -103,21 +117,33 @@ Build a consent routine in the Builder using text and shape components:
         continueRoutine = False
     ```
 
-4. After the consent routine, use a **Code** component to end the experiment if consent was not given:
+    !!! warning
+        Make sure to define `consent_given = False` in the **Begin Experiment** tab to avoid undefined variable errors on Pavlovia.
+
+4. After the consent routine, use a **Code** component with `Code Type` set to **Both** to end the experiment if consent was not given. Python box (left):
 
     ```python
     # Begin Routine (in the next routine)
     if not consent_given:
         thisExp.addData('consent', 'refused')
-        psychoJS.quit()  # online
+        core.quit()
     else:
         thisExp.addData('consent', 'given')
     ```
 
-</div>
+    JavaScript box (right):
 
-!!! warning
-    Make sure to define `consent_given = False` in the **Begin Experiment** tab to avoid undefined variable errors on Pavlovia.
+    ```javascript
+    // Begin Routine (in the next routine)
+    if (!consent_given) {
+        psychoJS.experiment.addData('consent', 'refused');
+        quitPsychoJS('You did not give consent. The experiment has ended.', false);
+    } else {
+        psychoJS.experiment.addData('consent', 'given');
+    }
+    ```
+
+</div>
 
 ### Option 2: Embedded HTML consent form
 
@@ -155,16 +181,6 @@ To ensure compatibility, follow these conventions:
 
 </div>
 
-### Writing custom code
-
-Add custom code through the **Components > Custom > Code** tab in the Builder, and **do not add code directly in Coder**.
-
-For phase-specific code snippets, add them to the appropriate section in the Code Component (e.g., `Begin Experiment`, `Begin Routine`, `Each Frame`).
-
-Ensure that **Python code** is entered in the box on the left and **JavaScript code** (or both) in the box on the right. Use the `Code Type` option to specify the language.
-
-Consult the [PsychoPy Python-to-JavaScript crib sheet](https://discourse.psychopy.org/t/psychopy-python-to-javascript-crib-sheet/14601) for additional guidance.
-
 ### Python-to-JavaScript translation
 
 Some Python code does not automatically translate to JavaScript. Generally, **automatic translation to JS works well if you configure everything in the Builder's GUI**. However, directly coding or modifying code snippets can sometimes lead to translation failures, particularly if you need to:
@@ -187,11 +203,11 @@ If you want to track a fixed number of trials, you can create a list and remove 
 - **Python**: `.pop(0)`
 - **JavaScript**: `.shift()`
 
+### Stopping a loop
+
 To stop a loop, JavaScript does not recognize specific loop names. For instance, if stopping a loop named `preparation`, this will translate as `preparation.finished` in JavaScript. Change this in the right box to `trials.finished`.
 
-- **Stopping Nested Loops**: `trials.finished` only stops the inner loop. To stop an outer loop (e.g., `PreparationBlock`), you may need a different solution, as stopping nested loops is limited in Pavlovia.
-
-![Pavlovia dashboard screenshot](../../../assets/bh-pavlovia2.png)
+**Stopping Nested Loops**: `trials.finished` only stops the inner loop. To stop an outer loop (e.g., `PreparationBlock`), you may need a different solution, as stopping nested loops is limited in Pavlovia.
 
 ??? example "Common JS definitions to add at experiment start"
     For Python commands that do not exist in JavaScript, define them at the beginning of the experiment in a JS-only code chunk to simplify translation. Note that some of these commands may still need manual translation per code chunk.
@@ -241,17 +257,28 @@ To stop a loop, JavaScript does not recognize specific loop names. For instance,
 
 ### Language selection and conditional loops
 
-1. Place the **code component** in a separate routine from the key press defining the selection.
-2. To create conditional loops based on key press selection, refer to [this guide](https://discourse.psychopy.org/t/conditional-loop-not-working-in-pavlovia/11749/6).
+- Place the **code component** in a separate routine from the key press defining the selection.
+- To create conditional loops based on key press selection, refer to [this forum thread on conditional loops](https://discourse.psychopy.org/t/conditional-loop-not-working-in-pavlovia/11749/6).
 
 **Example for language selection** (e.g., 'e' for English, 'n' for Dutch):
 
 - Store the chosen key in a variable.
 - Add a code component, set `nReps` to a variable based on the selection, and configure the loop accordingly.
 
-![Pavlovia configuration screenshot 1](../../../assets/bh-pavlovia5.png)
-![Pavlovia configuration screenshot 2](../../../assets/bh-pavlovia6.png)
-![Pavlovia configuration screenshot 3](../../../assets/bh-pavlovia7.png)
+<figure markdown="span">
+  ![Keyboard component key_language with allowed keys 'e' and 'n'](../../../assets/bh-pavlovia5.png)
+  <figcaption>Keyboard component <code>key_language</code>: allowed keys <code>'e'</code> and <code>'n'</code>, store the last key, correct answer <code>'e'</code>.</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Code component code_language_2, Begin Experiment tab](../../../assets/bh-pavlovia6.png)
+  <figcaption>Code component <code>code_language_2</code>, Begin Experiment tab: <code>nRepsCorr = 0</code> and <code>nRepsIncorr = 1</code>.</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Code component code_language_2, Begin Routine tab](../../../assets/bh-pavlovia7.png)
+  <figcaption>The same Code component, Begin Routine tab: <code>nRepsCorr</code> and <code>nRepsIncorr</code> are set from <code>key_language.corr</code>.</figcaption>
+</figure>
 
 ### Mobile device detection
 
@@ -262,6 +289,14 @@ if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(naviga
     quitPsychoJS('Mobile device detected. Goodbye!', false);
 }
 ```
+
+---
+
+## Where next?
+
+- [Behavioural tasks](../bh-tasks.md): templates to start from.
+- [Find participants](../bh-participants.md): recruitment channels, credits and payment.
+- [Store raw data](../../rdm/SOPs.md#5-store-raw-data): export the data from Pavlovia and store them.
 
 <!--
 __TODO__: [Klara] Upload Christophe Bossens' workshop materials on online experimentation to the Hoplab Teams folder and add a link in the "Learning resources" or introductory section of this page.

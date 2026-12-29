@@ -1,7 +1,7 @@
 # Set up and pick a model
 
 !!! abstract "On this page"
-    - **You need:** conda ([Miniforge](https://github.com/conda-forge/miniforge) or Anaconda) and about 7 GB of free disk space. A GPU helps but is not required for the toy examples.
+    - **You need:** [conda](../coding/environment-setup.md#setting-up-a-conda-environment) ([Miniforge](https://github.com/conda-forge/miniforge)) and about 7 GB of free disk space. A GPU helps but is not required for the toy examples.
     - **You get:** a working Python environment, the pixel-art toy kit, and a pretrained network that runs on it.
     - **Next:** [train or fine-tune](dnn-train.md) if the model needs to learn your images, or go straight to [extract activations](dnn-extract.md).
 
@@ -54,7 +54,7 @@ The first install downloads everything and takes a while.
 
 === "VSC cluster"
 
-    For large models or datasets, run on the GPU nodes of the VSC cluster. The [HPC page](../fmri/analysis/fmri-hpc.md) explains how to log in, where to store data and how to submit jobs with Slurm. Install the same environment there. If it does not work with the cluster's GPUs, split it as in the previous tab.
+    For large models or datasets, run on the GPU nodes of the VSC cluster. The page [fMRIPrep on the HPC](../fmri/analysis/fmri-hpc.md) explains [how to log in](../fmri/analysis/fmri-hpc.md#2-connecting-to-the-cluster), [where to store data](../fmri/analysis/fmri-hpc.md#3-data-management-on-the-hpc) and [how to submit jobs with Slurm](../fmri/analysis/fmri-hpc.md#63-slurm-basics-you-will-need). For the GPU partitions, see the VSC guide [Submit to a GPU node](https://docs.vscentrum.be/leuven/wice_quick_start.html#submit-to-a-gpu-node). Install the same environment there. If it does not work with the cluster's GPUs, split it as in the previous tab.
 
 Check that everything imports and whether PyTorch sees a GPU:
 
@@ -74,7 +74,7 @@ print("GPU available:", torch.cuda.is_available())
     - Install packages in the project environment only, never with `pip install --user`. Packages in `~/.local` can silently override the ones in your environment. Setting `export PYTHONNOUSERSITE=1` in your shell makes Python ignore them.
     - Once the analysis works, save the exact versions with `conda env export > environment.lock.yml` and commit that file with your code.
     - Importing thingsvision also loads TensorFlow, which prints a few lines of warnings. `export TF_CPP_MIN_LOG_LEVEL=3` silences them.
-    - See [Coding practices](../coding/index.md) for editors, Git and general Python set-up.
+    - See [Coding practices](../coding/index.md) for [editors](../coding/environment-setup.md#setting-up-spyder-for-python-projects), [Git](../coding/version-control.md) and [general Python set-up](../coding/environment-setup.md#setting-up-a-conda-environment).
 
 ---
 
@@ -96,14 +96,16 @@ dnn-toy-kit/
     └── sub-10.npz
 ```
 
-!!! warning "The brain data in the kit are simulated"
+!!! info "The brain data in the kit are simulated"
     These pages start *after* the brain analysis, with one activity pattern per image and run from each region of interest (see the [fMRI analysis workflow](../fmri/analysis/index.md); [Compare with human data](dnn-compare.md#load-and-line-up-the-data) shows how to read them from an SPM GLM). The kit's patterns are simulated with [PcmPy](https://pcm-toolbox-python.readthedocs.io/) for ten participants with six runs each, in two regions of interest called `V1` and `IT`.
 
 Every file lists the images in the same order, the order of `manifest.csv`. Your own data should follow the same structure, so that the code on these pages works on it unchanged:
 
 ![The toy kit lists the images in one order: the manifest, the stimuli and the brain data of every participant](../../assets/dnn/dnn-data-layout.png)
 
-The manifest has one row per image. The `category`, `scene` and `position` columns are the three properties we test on the next pages. The `sprite` column names the object, so that all six versions of a sprite stay together when you split the images into a training and a test set. In each participant's file, the arrays `V1` and `IT` hold the patterns as runs × images × voxels, and `image_id` stores the image order. The two ROIs have different numbers of voxels. Your own ROIs can have any number of runs and voxels, as long as the image axis follows the manifest.
+The manifest has one row per image. The `category`, `scene` and `position` columns are the three properties we test on the next pages. The `sprite` column names the object, so that all six versions of a sprite stay together when you split the images into a training and a test set.
+
+In each participant's file, the arrays `V1` and `IT` hold the patterns as runs × images × voxels, and `image_id` stores the image order. The two ROIs have different numbers of voxels. Your own ROIs can have any number of runs and voxels, as long as the image axis follows the manifest.
 
 Load the manifest:
 
@@ -176,11 +178,65 @@ If neural networks are new to you, start here. The animation shows what the rest
 
 ![Animation: a filter of AlexNet's first layer slides over the cat on the meadow and builds a channel map; the 64 maps of 55 × 55 are laid end to end into one vector; the same is done for a duck on the meadow, a pizza and a banana in the room, and a ghost and a pumpkin at night, and the 6 × 6 RDM fills with 1 − Pearson r between the vectors, with the critter, food and spooky blocks marked](../../assets/dnn/dnn-conv-to-rdm.gif)
 
-Each filter of AlexNet's first layer slides over the image and gives one map of responses, and the ReLU sets the negative responses to zero. The 64 maps of 55 × 55 are laid end to end into one vector of 193,600 numbers per image, and the RDM holds 1 − Pearson r between the vectors of every pair of images. The bars are only a preview of each vector, while the RDM uses all its values. Each pair of sprites in the animation shares a scene, the critters on the meadow, the food in the room and the spooky sprites at night, so the three dark blocks of the RDM can come from the scene as much as from the category. The kit crosses the two, and [Compare with a model](dnn-model.md) shows how to tell them apart. The animation uses AlexNet, whose first layer is the simplest to show. The rest of this section uses ResNet-50, which works the same way with more layers.
+Each filter of AlexNet's first layer slides over the image and gives one map of responses, and the ReLU sets the negative responses to zero. The 64 maps of 55 × 55 are laid end to end into one vector of 193,600 numbers per image, and the representational dissimilarity matrix (RDM) holds 1 − Pearson r between the vectors of every pair of images. The bars are only a preview of each vector, while the RDM uses all its values.
+
+Each pair of sprites in the animation shares a scene, the critters on the meadow, the food in the room and the spooky sprites at night, so the three dark blocks of the RDM can come from the scene as much as from the category. The kit crosses the two, and [Test hypotheses about the layers](dnn-model.md) shows how to tell them apart.
+
+The animation uses AlexNet, whose first layer is the simplest to show. The rest of this section uses ResNet-50, which works the same way with more layers.
 
 ---
 
-## 3. Pick a model
+## 3. Run the model on the sprites
+
+Before any analysis, check that the model runs on your images and that the preprocessing matches what it was trained on. The example network on these pages is ResNet-50. What does it see in our sprites?
+
+```python
+from pathlib import Path
+
+import torch
+from PIL import Image
+from torchvision import models, transforms
+
+KIT = Path("dnn-toy-kit")
+weights = models.ResNet50_Weights.IMAGENET1K_V2  # (1)!
+model = models.resnet50(weights=weights).eval()  # (2)!
+
+preprocess = transforms.Compose([
+    transforms.Resize(224, interpolation=transforms.InterpolationMode.NEAREST),  # (3)!
+    transforms.ToTensor(),
+    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),  # (4)!
+])
+
+for sprite in ["cat", "banana", "ghost", "pizza"]:
+    img = Image.open(KIT / f"stimuli/{sprite}_meadow_centre.png").convert("RGB")
+    with torch.no_grad():  # (5)!
+        # unsqueeze(0): a batch of one image; softmax: the 1000 outputs as probabilities
+        probs = model(preprocess(img).unsqueeze(0)).softmax(dim=1)
+    p, idx = probs.max(dim=1)  # the most likely ImageNet class and its probability
+    print(f"{sprite:>7} -> {weights.meta['categories'][idx.item()]} ({p.item():.0%})")
+```
+
+1. For this quick check we use torchvision directly. The weights object knows the preprocessing the model was trained with (`weights.transforms()`) and the names of the 1000 ImageNet classes (`weights.meta["categories"]`).
+2. `.eval()` makes batch normalisation use the statistics stored during training (and switches off dropout, in networks that have it). Always use it when you only run images through a model.
+3. ImageNet models expect 224 × 224 pixels. Nearest-neighbour upsampling keeps the pixel art sharp. For photographs, use `weights.transforms()`.
+4. The mean and standard deviation of the ImageNet images. Every model has its own, so check the documentation of the weights you use.
+5. No gradients are needed to run a model, and skipping them saves memory and time.
+
+The output is:
+
+```text
+    cat -> picket fence (3%)
+ banana -> picket fence (5%)
+  ghost -> envelope (3%)
+  pizza -> picket fence (12%)
+```
+
+???+ question "Why does ResNet-50 get these wrong?"
+    ResNet-50 learned from photographs. Cartoons of 48 by 48 pixels are far from anything it has seen, so its 1000 ImageNet classes do not fit. This is common with experimental stimuli (line drawings, chess boards, scrambled images). You can still record its layers and compare them with the brain, because the early layers respond to edges and colours whatever the image. If you need the network to *know* your categories, [train or fine-tune it](dnn-train.md).
+
+---
+
+## 4. Pick a model
 
 You rarely need to train a network yourself. Many trained models are public, and studies often compare several of them with the brain. Each card below says when a model is a good choice and shows what it does with our cat sprite. You see its first layer (four filters and their responses, or a view of the whole layer for models without shared filters) and the RDMs of its first and last layers over all 144 images, with the critter, food and spooky blocks marked.
 
@@ -642,56 +698,6 @@ On the left, each unit's preferred orientation, measured with gratings as in the
     2. The input layer has a fixed batch size, so set it before the model is built. Images go in as 150 × 150 RGB, scaled to the range −1 to 1, and `activities_model` returns the response of each of the six sheets.
 
 </details>
-
----
-
-## 4. Run the model on the sprites
-
-Before any analysis, check that the model runs on your images and that the preprocessing matches what it was trained on. The example network on these pages is ResNet-50. What does it see in our sprites?
-
-```python
-from pathlib import Path
-
-import torch
-from PIL import Image
-from torchvision import models, transforms
-
-KIT = Path("dnn-toy-kit")
-weights = models.ResNet50_Weights.IMAGENET1K_V2  # (1)!
-model = models.resnet50(weights=weights).eval()  # (2)!
-
-preprocess = transforms.Compose([
-    transforms.Resize(224, interpolation=transforms.InterpolationMode.NEAREST),  # (3)!
-    transforms.ToTensor(),
-    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),  # (4)!
-])
-
-for sprite in ["cat", "banana", "ghost", "pizza"]:
-    img = Image.open(KIT / f"stimuli/{sprite}_meadow_centre.png").convert("RGB")
-    with torch.no_grad():  # (5)!
-        # unsqueeze(0): a batch of one image; softmax: the 1000 outputs as probabilities
-        probs = model(preprocess(img).unsqueeze(0)).softmax(dim=1)
-    p, idx = probs.max(dim=1)  # the most likely ImageNet class and its probability
-    print(f"{sprite:>7} -> {weights.meta['categories'][idx.item()]} ({p.item():.0%})")
-```
-
-1. For this quick check we use torchvision directly. The weights object knows the preprocessing the model was trained with (`weights.transforms()`) and the names of the 1000 ImageNet classes (`weights.meta["categories"]`).
-2. `.eval()` makes batch normalisation use the statistics stored during training (and switches off dropout, in networks that have it). Always use it when you only run images through a model.
-3. ImageNet models expect 224 × 224 pixels. Nearest-neighbour upsampling keeps the pixel art sharp. For photographs, use `weights.transforms()`.
-4. The mean and standard deviation of the ImageNet images. Every model has its own, so check the documentation of the weights you use.
-5. No gradients are needed to run a model, and skipping them saves memory and time.
-
-The output is:
-
-```text
-    cat -> picket fence (3%)
- banana -> picket fence (5%)
-  ghost -> envelope (3%)
-  pizza -> picket fence (12%)
-```
-
-??? question "Why does ResNet-50 get these wrong?"
-    ResNet-50 learned from photographs. Cartoons of 48 by 48 pixels are far from anything it has seen, so its 1000 ImageNet classes do not fit. This is common with experimental stimuli (line drawings, chess boards, scrambled images). You can still record its layers and compare them with the brain, because the early layers respond to edges and colours whatever the image. If you need the network to *know* your categories, [train or fine-tune it](dnn-train.md).
 
 ---
 

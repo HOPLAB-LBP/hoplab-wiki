@@ -1,14 +1,31 @@
-# General linear model in SPM
+# GLM in SPM - GUI
 
-You should land on this page after having collected your fMRI data, [converted it to BIDS](./fmri-bids-conversion.md) and [preprocessed it](./fmri-prepocessing-qa.md). Your goal now is to model the BOLD activity with a Generalised Linear Model (GLM), in order to obtain the beta values on which to apply further analyses.
+<div class="timeline" markdown>
 
-You should start here if you are not yet familiar with SPM and what it does. Before scripting your analysis pipeline, take your time to understand the different steps taken by SPM and what they do. Once you're confident with it, move ahead and write your analysis in code (see [First-level analysis - scripting](./fmri-glm-script.md)).
+1. [Set up your environment](fmri-setup-env.md)
+2. [BIDS conversion](fmri-bids-conversion.md)
+3. [Pre-processing and quality assessment](fmri-prepocessing-qa.md)
+4. **GLM in SPM** *4a. GUI*
+5. [Regions of interest](fmri-rois.md)
+6. [Multivariate analysis](fmri-mvpa-python.md)
+
+</div>
+
+!!! abstract "On this page"
+    - **You need:** the fMRIPrep output of your BIDS dataset, and MATLAB with SPM.
+    - **You get:** a first-level GLM fitted in the SPM GUI, with beta images and contrast maps for each participant, and a second-level analysis across the group.
+    - **Skip this page** if you already know SPM: [GLM in SPM - scripting](fmri-glm-script.md) runs the same steps from a script.
+
+Your goal now is to model the BOLD activity with a General Linear Model (GLM), in order to obtain the beta values on which to apply further analyses.
+
+You should start here if you are not yet familiar with SPM and what it does. Before scripting your analysis pipeline, take your time to understand the different steps taken by SPM and what they do. Once you're confident with it, move ahead and write your analysis in code (see [GLM in SPM - scripting](./fmri-glm-script.md)).
 
 In this section, we will use the [Statistical Parametric Mapping](https://www.fil.ion.ucl.ac.uk/spm/) (SPM) package to construct the GLM. Here’s an overview of the steps:
 
 1. **Data Preparation**: Get your files ready for SPM.
 2. **Design Matrix Setup**: Define the model for your analysis.
 3. **Model Estimation & Results**: Estimate your model and analyze contrasts.
+4. **Second-Level (Group) Analysis**: Test for effects at the group level.
 
 This page will accompany you through the steps and can be used as a guide to the input and output of each function of SPM. It is not a complete tutorial on SPM, however, and there are more extensive resources out there. It can be a good idea to cover the tutorials from [Andy Jahn](https://andysbrainbook.readthedocs.io/en/latest/index.html), for instance, as they go in depth into SPM and how it works.
 
@@ -21,7 +38,7 @@ Before running the GLM, we need to make sure the data is compatible with SPM. Th
 1. **gunzipping** (de-compressing `.nii.gz` files, which SPM can't handle natively)
 2. **smoothing** (mostly for localizer runs).
 
-The suggested way of proceeding is to create a `derivatives/pre-SPM` folder where to store a `gunzipped` output folder and a `smoothed` output folder.
+The suggested way of proceeding is to create a [`temp/temp_spm` folder](#before-glm-after-preprocessing) in your project folder where to store a `gunzipped` output folder and a `smoothed` output folder.
 
 ### Decompressing NIfTI Files
 
@@ -32,7 +49,7 @@ SPM cannot process `.nii.gz` files directly, so we first need to decompress them
 1. Create a directory for pre-processed files:
 
     ```bash
-    mkdir derivatives/pre-SPM
+    mkdir -p temp/temp_spm
     ```
 
 2. Decompress the files using `gunzip` in the terminal:
@@ -41,7 +58,7 @@ SPM cannot process `.nii.gz` files directly, so we first need to decompress them
     gunzip path/to/your/files/*.nii.gz
     ```
 
-    - Store the decompressed files in a subdirectory called `gunzipped` inside `derivatives/pre-SPM`.
+    - Store the decompressed files in a subdirectory called `gunzipped` inside `temp/temp_spm`.
 
 </div>
 
@@ -50,7 +67,7 @@ SPM cannot process `.nii.gz` files directly, so we first need to decompress them
 
 ### Smoothing functional data
 
-Smoothing is required to increase signal-to-noise ratio, especially for localizer runs. Follow these steps:
+Smoothing increases the signal-to-noise ratio for univariate analyses, such as localiser contrasts and group maps. Do not smooth the runs you will use for MVPA or RSA: it blurs the fine-grained patterns these analyses read (see [What you need before you start](fmri-mvpa-python.md#what-you-need-before-you-start)). Follow these steps:
 
 <div class="steps-list" markdown>
 
@@ -63,12 +80,12 @@ Smoothing is required to increase signal-to-noise ratio, especially for localize
 2. In the GUI, click on `Smooth`.
 3. Select the decompressed `.nii` files.
 4. Set the **FWHM** (Full Width at Half Maximum) to `[4 4 4]` or `[6 6 6]` for moderate smoothing.
-5. Save the smoothed output in `derivatives/pre-SPM/smoothed`.
+5. Save the smoothed output in `temp/temp_spm/smoothed`.
 
 </div>
 
 !!! tip "Automated Preprocessing"
-    You can integrate the decompression and smoothing steps into a script to streamline your workflow, avoiding manual steps (see the [Analysis Workflow](fmri-andrea-workflow.md) for an example).
+    You can integrate the decompression and smoothing steps into a script to streamline your workflow, avoiding manual steps (see the [fMRI workflow example](fmri-andrea-workflow.md) for an example).
 
 ---
 
@@ -76,68 +93,31 @@ Smoothing is required to increase signal-to-noise ratio, especially for localize
 
 To run a GLM, you need to create a design matrix that links the timing of experimental conditions to the observed BOLD response. The design matrix is specified in SPM’s `Specify 1st level` interface. While this can be done manually for simpler designs, for complex designs with many conditions, it’s more efficient to use externally generated **onset time** and **confounds** files.
 
+!!! note "BIDS-Compliant Naming"
+    Ensure the files are saved with names that include:
+
+    - `sub-xx`: subject identifier.
+    - `task-<task>`: task name.
+    - `run-x`: run identifier.
+    - `confoundsspm` or `eventsspm` for confounds and timings, respectively.
+
 ### Creating onset files
 
 For complex designs, you should create one onset file per run per subject, containing information about event *types*, *onsets*, and *durations*. The `eventsBIDS2SPM` function can help convert BIDS-formatted event files into the onset files that SPM requires.
 
 1. Use the `eventsBIDS2SPM` function to convert event files.
 2. Store the onset files in the following structure:
-    - `BIDS/sub-xx/func/sub-xx_run-x_eventsspm.mat`.
+    - `BIDS/sub-xx/func/sub-xx_task-<task>_run-x_eventsspm.mat`.
 
     ```bash
     BIDS/
     ├── sub-01/
     │   └── func/
-    │       ├── sub-01_run-1_eventsspm.mat
-    │       └── sub-01_run-2_eventsspm.mat
+    │       ├── sub-01_task-exp_run-1_eventsspm.mat
+    │       └── sub-01_task-exp_run-2_eventsspm.mat
     ```
 
-??? example "eventsBIDS2SPM"
-    ```matlab  linenums="1"
-    function new_df = eventsBIDS2SPM(tsv_file)
-        % eventsBIDS2SPM - Convert BIDS event files to SPM format
-        % This function reads a BIDS event file and converts it to the format required by SPM.
-        % It extracts the unique trial types and their onsets and durations and stores them in a
-        % Matlab structure.
-        %
-        % Author: Andrea Costantino
-        % Date: 23/1/2023
-        %
-        % Usage:
-        %   mat_dict = eventsBIDS2SPM(tsv_file, run_id)
-        %
-        % Inputs:
-        %   tsv_file - string, path to the tsv file containing the events
-        %
-        % Outputs:
-        %   mat_dict - struct, a Matlab structure containing the events in the format
-        %              required by SPM. The structure contains three fields:
-        %                - 'names': cell array of string, the names of the trial types
-        %                - 'onsets': cell array of double, onset times of the trials
-        %                - 'durations': cell array of double, duration of the trials
-        %
-        % This function reads a BIDS event file and converts it to the format required by SPM.
-        % It extracts the unique trial types and their onsets and durations and stores them in a
-        % Matlab structure
-
-        % read the tsv file
-        df = readtable(tsv_file,'FileType','text');
-        % Select unique trial type name
-        unique_names = unique(df.trial_type);
-        % Make new table in a form that SPM can read
-        new_df = table('Size',[length(unique_names),3],'VariableTypes',{'cellstr', 'cellstr', 'cellstr'},'VariableNames',{'names', 'onsets', 'durations'});
-        % For each trial type (i.e., condition)
-        for k = 1:length(unique_names)
-            % Select rows belonging to that condition
-            filtered = df(strcmp(df.trial_type,unique_names{k}),:);
-            % Copy trial name, onset and duration to the new table
-            new_df.names(k) = unique(filtered.trial_type);
-            new_df.onsets(k) = {filtered.onset};
-            new_df.durations(k) = {filtered.duration};
-        end
-        new_df = sortrows(new_df, 'names');
-    end
-    ```
+The code of `eventsBIDS2SPM` is on [GLM in SPM - scripting](fmri-glm-script.md#6-full-code-example), in the box `eventsBIDS2SPM.m`.
 
 ### Creating confounds files
 
@@ -145,213 +125,9 @@ Head motion and other confound regressors from fMRIPrep need to be formatted to 
 
 1. Use the `fMRIprepConfounds2SPM` function to convert confounds from fMRIPrep.
 2. Store the confounds files in the BIDS structure with SPM-compatible names:
-    - `BIDS/sub-xx/func/sub-xx_run-x_confoundsspm.mat`.
+    - `BIDS/sub-xx/func/sub-xx_task-<task>_run-x_confoundsspm.mat`.
 
-??? example "fMRIprepConfounds2SPM"
-    ```matlab  linenums="1"
-    function confounds = fMRIprepConfounds2SPM(json_path, tsv_path, pipeline)
-        % fMRIprepConfounds2SPM - Extracts and formats fMRI confounds for SPM analysis
-        %
-        % This function processes confound data from fMRIprep outputs, suitable for
-        % Statistical Parametric Mapping (SPM) analysis. It reads a JSON file with
-        % confound descriptions and a TSV file with confound values, then selects and
-        % formats the required confounds based on the specified denoising pipeline.
-        %
-        % Usage:
-        %   confounds = fMRIprepConfounds2SPM(json_path, tsv_path, pipeline)
-        %
-        % Inputs:
-        %   json_path (string): Full path to the JSON file. This file contains metadata
-        %                       about the confounds, such as their names and properties.
-        %
-        %   tsv_path (string):  Full path to the TSV file. This file holds the actual
-        %                       confound values in a tabular format for each fMRI run.
-        %
-        %   pipeline (cell array of strings): Specifies the denoising strategies to be
-        %                                     applied. Each element is a string in the
-        %                                     format 'strategy-number'. For example,
-        %                                     'HMP-6' indicates using 6 head motion
-        %                                     parameters. Valid strategies include:
-        %             'HMP': Head Motion Parameters, options: 6, 12, 24
-        %             'GS': Global Signal, options: 1, 2, 4
-        %             'CSF_WM': CSF and White Matter signals, options: 2, 4, 8
-        %             'aCompCor': CompCor, options: 10, 50
-        %             'MotionOutlier': Motion Outliers, options: FD > 0.5, DVARS > 1.5
-        %             'Cosine': Discrete Cosine Transform based regressors for HPF
-        %             'FD': Framewise Displacement, a raw non-binary value
-        %             'Null': Returns an empty table if no confounds are to be applied
-        %
-        % Outputs:
-        %   confounds (table): A table containing the selected confounds, formatted for
-        %                      use in SPM. Each column represents a different confound,
-        %                      and each row corresponds to a time point in the fMRI data.
-        %
-        % Author: Andrea Costantino
-        % Date: 23/1/2023
-        %
-        % Example:
-        %   confounds = fMRIprepConfounds2SPM('path/to/json', 'path/to/tsv', {'HMP-6', 'GS-4'});
-        %
-        % This example would extract and format 6 head motion parameters and the global
-        % signal (with raw, derivative, and squared derivative) for SPM analysis.
-
-        % Read the TSV file containing the confound values
-        tsv_run = readtable(tsv_path, 'FileType', 'text');
-
-        % Open and read the JSON file, then parse it into a MATLAB structure
-        fid = fopen(json_path); 
-        raw = fread(fid, inf); 
-        str = char(raw'); 
-        fclose(fid); 
-        json_run = jsondecode(str);
-
-        % Initialize an empty cell array to store the keys of the selected confounds
-        selected_keys = {};
-
-        % If 'Null' is found in the pipeline, return an empty table and exit the function
-        if any(strcmp(pipeline, 'Null'))
-            disp('"Null" found in the pipeline. Returning an empty table.')
-            return;
-        else
-            % Process each specified strategy in the pipeline
-
-            % Head Motion Parameters (HMP)
-            if any(contains(pipeline, 'HMP'))
-                % Extract and validate the specified number of head motion parameters
-                idx = find(contains(pipeline, 'HMP'));
-                conf_num_str = pipeline(idx(1)); 
-                conf_num_str_split = strsplit(conf_num_str{1}, '-');
-                conf_num = str2double(conf_num_str_split(2));
-                if ~any([6, 12, 24] == conf_num)
-                    error('HMP must be 6, 12, or 24.');
-                else
-                    % Add the appropriate head motion parameters to selected_keys
-                    hmp_id = floor(conf_num / 6);
-                    if hmp_id > 0
-                        selected_keys = [selected_keys, {'rot_x', 'rot_y', 'rot_z', 'trans_x', 'trans_y', 'trans_z'}];
-                    end
-                    if hmp_id > 1
-                        selected_keys = [selected_keys, {'rot_x_derivative1', 'rot_y_derivative1', 'rot_z_derivative1', 'trans_x_derivative1', 'trans_y_derivative1', 'trans_z_derivative1'}];
-                    end
-                    if hmp_id > 2
-                        selected_keys = [selected_keys, {'rot_x_power2', 'rot_y_power2', 'rot_z_power2', 'trans_x_power2', 'trans_y_power2', 'trans_z_power2', 'rot_x_derivative1_power2', 'rot_y_derivative1_power2', 'rot_z_derivative1_power2', 'trans_x_derivative1_power2', 'trans_y_derivative1_power2', 'trans_z_derivative1_power2'}];
-                    end
-                end
-            end
-
-            % Global Signal (GS)
-            if any(contains(pipeline, 'GS'))
-                % Extract and validate the specified level of global signal processing
-                idx = find(contains(pipeline, 'GS'));
-                conf_num_str = pipeline(idx(1)); 
-                conf_num_str_split = strsplit(conf_num_str{1}, '-');
-                conf_num = str2double(conf_num_str_split(2));
-                if ~any([1, 2, 4] == conf_num)
-                    error('GS must be 1, 2, or 4.');
-                else
-                    % Add the global signal parameters to selected_keys based on the specified level
-                    gs_id = conf_num;
-                    if gs_id > 0
-                        selected_keys = [selected_keys, {'global_signal'}];
-                    end
-                    if gs_id > 1
-                        selected_keys = [selected_keys, {'global_signal_derivative1'}];
-                    end
-                    if gs_id > 2
-                        selected_keys = [selected_keys, {'global_signal_derivative1_power2', 'global_signal_power2'}];
-                    end
-                end
-            end
-
-            % CSF and WM masks global signal (CSF_WM)
-            if any(contains(pipeline, 'CSF_WM'))
-                % Extract and validate the specified level of CSF/WM signal processing
-                idx = find(contains(pipeline, 'CSF_WM'));
-                conf_num_str = pipeline(idx(1)); 
-                conf_num_str_split = strsplit(conf_num_str{1}, '-');
-                conf_num = str2double(conf_num_str_split(2));
-                if ~any([2, 4, 8] == conf_num)
-                    error('CSF_WM must be 2, 4, or 8.');
-                else
-                    % Add the CSF and WM parameters to selected_keys based on the specified level
-                    phys_id = floor(conf_num / 2);
-                    if phys_id > 0
-                        selected_keys = [selected_keys, {'white_matter', 'csf'}];
-                    end
-                    if phys_id > 1
-                        selected_keys = [selected_keys, {'white_matter_derivative1', 'csf_derivative1'}];
-                    end
-                    if phys_id > 2
-                        selected_keys = [selected_keys, {'white_matter_derivative1_power2', 'csf_derivative1_power2', 'white_matter_power2', 'csf_power2'}];
-                    end
-                end
-            end
-
-            % aCompCor
-            if any(contains(pipeline, 'aCompCor'))
-                % Extract and format aCompCor confounds based on the specified number
-                csf_50_dict = json_run(ismember({json_run.Mask}, 'CSF') & ismember({json_run.Method}, 'aCompCor') & ~contains({json_run.key}, 'dropped'));
-                wm_50_dict = json_run(ismember({json_run.Mask}, 'WM') & ismember({json_run.Method}, 'aCompCor') & ~contains({json_run.key}, 'dropped'));
-                idx = find(contains(pipeline, 'aCompCor'));
-                conf_num_str = pipeline{idx(1)}; 
-                conf_num_str_split = strsplit(conf_num_str{1}, '-');
-                conf_num = str2double(conf_num_str_split(2));
-                if ~any([10, 50] == conf_num)
-                    error('aCompCor must be 10 or 50.');
-                else
-                    % Select the appropriate aCompCor components and add them to selected_keys
-                    if conf_num == 10
-                        csf = sort(cell2mat(csf_50_dict.keys()));
-                        csf_10 = csf(1:5);
-                        wm = sort(cell2mat(wm_50_dict.keys()));
-                        wm_10 = wm(1:5);
-                        selected_keys = [selected_keys, csf_10, wm_10];
-                    elseif conf_num == 50
-                        csf_50 = cell2mat(csf_50_dict.keys());
-                        wm_50 = cell2mat(wm_50_dict.keys());
-                        selected_keys = [selected_keys, csf_50, wm_50];
-                    end
-                end
-            end
-
-            % Cosine
-            if any(contains(pipeline, 'Cosine'))
-                % Extract cosine-based regressors for high-pass filtering
-                cosine_keys = tsv_run.Properties.VariableNames(contains(tsv_run.Properties.VariableNames, 'cosine'));
-                selected_keys = [selected_keys, cosine_keys];
-            end
-
-            % MotionOutlier
-            if any(contains(pipeline, 'MotionOutlier'))
-                % Process motion outliers, either using pre-computed values or calculating them
-                motion_outlier_keys = tsv_run.Properties.VariableNames(find(contains(tsv_run.Properties.VariableNames, {'non_steady_state_outlier', 'motion_outlier'})));
-                selected_keys = [selected_keys, motion_outlier_keys];
-            end
-
-            % Framewise Displacement (FD)
-            if any(contains(pipeline, 'FD'))
-                % Add raw framewise displacement values to selected_keys
-                % If the first row is 'n/a', replace it with 0
-                fd_values = tsv_run.framewise_displacement;
-                if isnan(fd_values(1))
-                    fd_values(1) = 0;
-                end
-                tsv_run.framewise_displacement = fd_values;
-                selected_keys = [selected_keys, {'framewise_displacement'}];
-            end
-
-            % Retrieve the selected confounds and convert them into a table
-            confounds_table = tsv_run(:, ismember(tsv_run.Properties.VariableNames, selected_keys));
-            confounds = fillmissing(confounds_table, 'constant', 0);
-    end
-    ```
-
-!!! note "BIDS-Compliant Naming"
-    Ensure the files are saved with names that include:
-
-    - `sub-xx`: subject identifier.
-    - `run-x`: run identifier.
-    - `confoundsspm` or `eventsspm` for confounds and timings, respectively.
+The code of `fMRIprepConfounds2SPM` is on [GLM in SPM - scripting](fmri-glm-script.md#6-full-code-example), in the box `fMRIprepConfounds2SPM.m`.
 
 ### Using the Functions in a Script
 
@@ -364,12 +140,13 @@ Both `eventsBIDS2SPM` and `fMRIprepConfounds2SPM` are MATLAB functions that can 
     ```matlab  linenums="1"
     % Example script to use eventsBIDS2SPM and fMRIprepConfounds2SPM in batch jobs
     subject_id = 'sub-01';
+    task_id = 'task-exp';
     run_id = 'run-01';
 
     % Paths to the BIDS event and confound files
-    tsv_file = fullfile('BIDS', subject_id, 'func', [subject_id '_' run_id '_events.tsv']);
-    json_file = fullfile('BIDS', subject_id, 'func', [subject_id '_' run_id '_desc-confounds_timeseries.json']);
-    confound_tsv = fullfile('BIDS', subject_id, 'func', [subject_id '_' run_id '_desc-confounds_timeseries.tsv']);
+    tsv_file = fullfile('BIDS', subject_id, 'func', [subject_id '_' task_id '_' run_id '_events.tsv']);
+    json_file = fullfile('BIDS', 'derivatives', 'fmriprep', subject_id, 'func', [subject_id '_' task_id '_' run_id '_desc-confounds_timeseries.json']);
+    confound_tsv = fullfile('BIDS', 'derivatives', 'fmriprep', subject_id, 'func', [subject_id '_' task_id '_' run_id '_desc-confounds_timeseries.tsv']);
 
     % Convert event files to SPM-compatible format
     onset_data = eventsBIDS2SPM(tsv_file);
@@ -395,16 +172,17 @@ Both `eventsBIDS2SPM` and `fMRIprepConfounds2SPM` are MATLAB functions that can 
     ```matlab  linenums="1"
     % Example script to convert and save files in SPM-compatible format
     subject_id = 'sub-01';
+    task_id = 'task-exp';
     run_id = 'run-01';
 
     % Paths to the BIDS event and confound files
-    tsv_file = fullfile('BIDS', subject_id, 'func', [subject_id '_' run_id '_events.tsv']);
-    json_file = fullfile('BIDS', subject_id, 'func', [subject_id '_' run_id '_desc-confounds_timeseries.json']);
-    confound_tsv = fullfile('BIDS', subject_id, 'func', [subject_id '_' run_id '_desc-confounds_timeseries.tsv']);
+    tsv_file = fullfile('BIDS', subject_id, 'func', [subject_id '_' task_id '_' run_id '_events.tsv']);
+    json_file = fullfile('BIDS', 'derivatives', 'fmriprep', subject_id, 'func', [subject_id '_' task_id '_' run_id '_desc-confounds_timeseries.json']);
+    confound_tsv = fullfile('BIDS', 'derivatives', 'fmriprep', subject_id, 'func', [subject_id '_' task_id '_' run_id '_desc-confounds_timeseries.tsv']);
 
     % Specify output paths
-    onset_save_path = fullfile('BIDS', subject_id, 'func', [subject_id '_' run_id '_desc-events.mat']);
-    confound_save_path = fullfile('BIDS', subject_id, 'func', [subject_id '_' run_id '_desc-confoundsspm.mat']);
+    onset_save_path = fullfile('BIDS', subject_id, 'func', [subject_id '_' task_id '_' run_id '_eventsspm.mat']);
+    confound_save_path = fullfile('BIDS', subject_id, 'func', [subject_id '_' task_id '_' run_id '_confoundsspm.mat']);
 
     % Convert and save onset data
     onset_data = eventsBIDS2SPM(tsv_file);
@@ -436,13 +214,13 @@ Once you have your onset times and confound regressors files ready, you can set 
 ???+ steps "Set Parameters"
     - **Units for design**: Set to `seconds`.
     - **Interscan interval (TR)**: Use your fMRI acquisition’s TR value.
-    - **Microtime resolution**: This should be the number of slices acquired per TR (e.g., `64` for a 64-slice scan).
+    - **Microtime resolution** and **microtime onset**: leave the SPM defaults (16 and 8). fMRIPrep corrects slice timing to the middle of each volume, so the onset must be half the resolution, and the defaults are. If you set the resolution to the number of slices (for example 64), set the onset to half of it (32).
 
 ???+ steps "Input Onset Files"
-    - Use the *multiple conditions* option to input onset time files (e.g., `sub-01_run-01_eventsspm.mat`).
+    - Use the *multiple conditions* option to input onset time files (e.g., `sub-01_task-exp_run-01_eventsspm.mat`).
 
 ???+ steps "Include Confound Regressors"
-    - Select the confound regressors from the confound files (e.g., `sub-01_run-01_confoundsspm.mat`).
+    - Select the confound regressors from the confound files (e.g., `sub-01_task-exp_run-01_confoundsspm.mat`).
 
 ### Reviewing the Design Matrix
 
@@ -458,10 +236,31 @@ After specifying the design matrix:
     - **Boxcar Patterns**: Ensure that the regressors follow the expected patterns based on your design.
     - **Orthogonality**: Verify that the conditions are not overly correlated, as this can impact the model’s stability.
 
-!!! note "Saving the Design Matrix"
-    To save the design matrix visualization for documentation:
-    - Right-click on the matrix plot and select `Save as Image`.
-    - Store the image in your documentation folder.
+### Saving the Design Matrix
+
+After specifying your model (before or after estimation), you can save the design matrix visualisation for your records:
+
+<div class="steps-list" markdown>
+
+1. In the SPM Graphics window, the design matrix is displayed after specification.
+2. **Right-click** on the design matrix figure and select **Save as Image** (or **Print to File**).
+3. Choose a format (PNG or EPS for publication quality) and save to your GLM output directory.
+
+</div>
+
+Alternatively, you can save it programmatically:
+
+```matlab
+% After running spm_spm, the design matrix is in SPM.xX.X
+load('SPM.mat');
+figure; imagesc(SPM.xX.X); colormap('gray');
+title('Design Matrix');
+ylabel('Scans'); xlabel('Regressors');
+saveas(gcf, 'design_matrix.png');
+```
+
+!!! tip
+    Always save a copy of the design matrix. It is essential for verifying that conditions and confounds are correctly modelled, and reviewers may request it.
 
 ---
 
@@ -480,28 +279,6 @@ With your design matrix ready, you can estimate the model and define contrasts t
 
 !!! tip "Why Save Residuals?"
     Saving residuals can help diagnose issues with model fit by checking for any systematic patterns in the residual images.
-
-### Defining and Evaluating Contrasts
-
-Contrasts allow you to test specific hypotheses about the brain's response to different conditions, such as comparing activations between different task conditions or testing against a baseline.
-
-1. **Define New Contrasts**:
-    - Go to `Results` > `Define New Contrast`.
-    - Enter a name for the contrast (e.g., `Condition1 > Condition2`).
-    - Specify the weights for each condition based on the order of the regressors (e.g., `[1 -1]`).
-
-2. **Evaluate the Contrasts**:
-    - After defining contrasts, set the desired threshold (e.g., `p < 0.001`) and click `Run` to see the results.
-    - Review the statistical maps for significant clusters or activations.
-
-!!! example "Example contrast"
-    For a comparison between two conditions (e.g., `Faces` vs. `Objects`), use:
-    ```text
-    [1 -1]
-    ```
-    This weights `Faces` positively and `Objects` negatively, highlighting brain regions more active during the `Faces` condition.
-
----
 
 ### Verifying the order of regressors
 
@@ -581,6 +358,26 @@ It’s crucial to confirm the order of regressors in the design matrix before sp
     - **Simplifies Troubleshooting**: If the results look unexpected, double-checking the regressor order is one of the first steps to identify potential issues in the GLM setup.
     - **Consistency Across Sessions**: If you’re analysing multiple runs or sessions, verifying regressor order ensures consistency across sessions, which is crucial for second-level analyses.
 
+### Defining and Evaluating Contrasts
+
+Contrasts allow you to test specific hypotheses about the brain's response to different conditions, such as comparing activations between different task conditions or testing against a baseline.
+
+1. **Define New Contrasts**:
+    - Go to `Results` > `Define New Contrast`.
+    - Enter a name for the contrast (e.g., `Condition1 > Condition2`).
+    - Specify the weights for each condition based on the order of the regressors (e.g., `[1 -1]`).
+
+2. **Evaluate the Contrasts**:
+    - After defining contrasts, set the desired threshold (e.g., `p < 0.001`) and click `Run` to see the results.
+    - Review the statistical maps for significant clusters or activations.
+
+!!! example "Example contrast"
+    For a comparison between two conditions (e.g., `Faces` vs. `Objects`), use:
+    ```text
+    [1 -1]
+    ```
+    This weights `Faces` positively and `Objects` negatively, highlighting brain regions more active during the `Faces` condition.
+
 ### Visualizing and Saving Results
 
 ???+ steps "Viewing Results"
@@ -595,6 +392,7 @@ It’s crucial to confirm the order of regressors in the design matrix before sp
 
 !!! tip "Exporting Images"
     To include figures in publications or reports:
+
     - Use `Export` in SPM to save figures as high-resolution images.
     - For 3D brain renderings, adjust the orientation and threshold for a clear presentation.
 
@@ -614,92 +412,6 @@ To overlay activations on a subject's anatomy:
 
 !!! warning
     SPM cannot read `.nii.gz` files directly, so you must decompress them into `.nii` files. This can be done with any decompression tool by right-clicking on the file in your file explorer. Once decompressed, use the SPM GUI to select the `.nii` file.
-
----
-
-## Directory Structure Reference
-
-Below are example directory trees showing file organisation before and after running the first-level GLM.
-
-### Before GLM (after preprocessing)
-
-``` { .text .nowrap }
-BIDS/
-├── sub-01/
-│   └── func/
-│       ├── sub-01_task-exp_run-1_events.tsv
-│       ├── sub-01_task-exp_run-1_eventsspm.mat     ← onset file (from eventsBIDS2SPM)
-│       ├── sub-01_task-exp_run-2_events.tsv
-│       └── sub-01_task-exp_run-2_eventsspm.mat
-└── derivatives/
-    ├── fmriprep/
-    │   └── sub-01/
-    │       ├── anat/
-    │       │   └── sub-01_space-MNI_desc-preproc_T1w.nii.gz
-    │       └── func/
-    │           ├── sub-01_task-exp_run-1_space-MNI_desc-preproc_bold.nii.gz
-    │           ├── sub-01_task-exp_run-1_desc-confounds_timeseries.tsv
-    │           ├── sub-01_task-exp_run-2_space-MNI_desc-preproc_bold.nii.gz
-    │           └── sub-01_task-exp_run-2_desc-confounds_timeseries.tsv
-    └── pre-SPM/
-        ├── gunzipped/
-        │   └── sub-01/
-        │       └── func/
-        │           ├── sub-01_task-exp_run-1_space-MNI_desc-preproc_bold.nii
-        │           └── sub-01_task-exp_run-2_space-MNI_desc-preproc_bold.nii
-        └── smoothed/
-            └── sub-01/
-                └── func/
-                    ├── ssub-01_task-exp_run-1_space-MNI_desc-preproc_bold.nii
-                    └── ssub-01_task-exp_run-2_space-MNI_desc-preproc_bold.nii
-```
-
-### After GLM estimation
-
-``` { .text .nowrap }
-derivatives/
-└── SPM/
-    └── GLM/
-        └── sub-01/
-            └── task-exp/
-                ├── SPM.mat                    ← model specification and results
-                ├── beta_0001.nii              ← beta image for regressor 1
-                ├── beta_0002.nii              ← beta image for regressor 2
-                ├── ...
-                ├── con_0001.nii               ← contrast image (e.g., CondA > CondB)
-                ├── spmT_0001.nii              ← t-statistic map for contrast 1
-                ├── mask.nii                   ← analysis mask
-                ├── ResMS.nii                  ← residual mean squares
-                └── RPV.nii                    ← resels per voxel (for RFT corrections)
-```
-
----
-
-## Saving the Design Matrix
-
-After specifying your model (before or after estimation), you can save the design matrix visualisation for your records:
-
-<div class="steps-list" markdown>
-
-1. In the SPM Graphics window, the design matrix is displayed after specification.
-2. **Right-click** on the design matrix figure and select **Save as Image** (or **Print to File**).
-3. Choose a format (PNG or EPS for publication quality) and save to your GLM output directory.
-
-</div>
-
-Alternatively, you can save it programmatically:
-
-```matlab
-% After running spm_spm, the design matrix is in SPM.xX.X
-load('SPM.mat');
-figure; imagesc(SPM.xX.X); colormap('gray');
-title('Design Matrix');
-ylabel('Scans'); xlabel('Regressors');
-saveas(gcf, 'design_matrix.png');
-```
-
-!!! tip
-    Always save a copy of the design matrix. It is essential for verifying that conditions and confounds are correctly modelled, and reviewers may request it.
 
 ---
 
@@ -732,10 +444,10 @@ The most common second-level designs are:
     <div class="steps-list" markdown>
 
     1. Open SPM and click **Specify 2nd-level**.
-    2. Set the **Directory** to your group-level output folder (e.g., `derivatives/SPM/GLM/group/task-exp/`).
+    2. Set the **Directory** to your group-level output folder (e.g., `derivatives/fmriprep-spm/GLM/group/task-exp/`).
     3. Select **One-sample t-test** as the design.
     4. Under **Scans**, select the first-level contrast images from all subjects:
-        - e.g., `derivatives/SPM/GLM/sub-01/task-exp/con_0001.nii`, `derivatives/SPM/GLM/sub-02/task-exp/con_0001.nii`, etc.
+        - e.g., `derivatives/fmriprep-spm/GLM/sub-01/task-exp/con_0001.nii`, `derivatives/fmriprep-spm/GLM/sub-02/task-exp/con_0001.nii`, etc.
     5. Optionally add covariates (e.g., age, performance scores).
     6. Click **Run** (the green play button).
 
@@ -745,15 +457,15 @@ The most common second-level designs are:
 
     ```matlab
     % Second-level one-sample t-test
-    matlabbatch{1}.spm.stats.factorial_design.dir = {'derivatives/SPM/GLM/group/task-exp/'};
+    matlabbatch{1}.spm.stats.factorial_design.dir = {'derivatives/fmriprep-spm/GLM/group/task-exp/'};
 
     % Collect contrast images from all subjects
-    subjects = dir('derivatives/SPM/GLM/sub-*/task-exp/con_0001.nii');
+    subjects = dir('derivatives/fmriprep-spm/GLM/sub-*/task-exp/con_0001.nii');
     scans = cellfun(@(p,f) fullfile(p,f), {subjects.folder}, {subjects.name}, 'UniformOutput', false);
     matlabbatch{1}.spm.stats.factorial_design.des.t1.scans = scans';
 
     % Estimate
-    matlabbatch{2}.spm.stats.fmri_est.spmmat = {'derivatives/SPM/GLM/group/task-exp/SPM.mat'};
+    matlabbatch{2}.spm.stats.fmri_est.spmmat = {'derivatives/fmriprep-spm/GLM/group/task-exp/SPM.mat'};
     matlabbatch{2}.spm.stats.fmri_est.write_residuals = 0;
     matlabbatch{2}.spm.stats.fmri_est.method.Classical = 1;
 
@@ -795,6 +507,58 @@ When viewing results:
     - Whether correction is FWE, FDR, or uncorrected
     - Peak MNI coordinates, t/z-values, and cluster extent for each significant cluster
     - The number of subjects included in the analysis
+
+---
+
+## Directory Structure Reference
+
+Below are example directory trees showing file organisation before and after running the first-level GLM.
+
+### Before GLM (after preprocessing)
+
+<div class="file-tree" markdown>
+
+- `Project_Name/`
+    - `BIDS/`
+        - `sub-01/func/`
+            - `sub-01_task-exp_run-1_events.tsv`
+            - `sub-01_task-exp_run-1_eventsspm.mat` onset file (from `eventsBIDS2SPM`)
+            - `sub-01_task-exp_run-2_events.tsv`
+            - `sub-01_task-exp_run-2_eventsspm.mat`
+        - `derivatives/fmriprep/sub-01/`
+            - `anat/`
+                - `sub-01_space-MNI_desc-preproc_T1w.nii.gz`
+            - `func/`
+                - `sub-01_task-exp_run-1_space-MNI_desc-preproc_bold.nii.gz`
+                - `sub-01_task-exp_run-1_desc-confounds_timeseries.tsv`
+                - `sub-01_task-exp_run-2_space-MNI_desc-preproc_bold.nii.gz`
+                - `sub-01_task-exp_run-2_desc-confounds_timeseries.tsv`
+    - `temp/temp_spm/`
+        - `gunzipped/sub-01/func/`
+            - `sub-01_task-exp_run-1_space-MNI_desc-preproc_bold.nii`
+            - `sub-01_task-exp_run-2_space-MNI_desc-preproc_bold.nii`
+        - `smoothed/sub-01/func/`
+            - `ssub-01_task-exp_run-1_space-MNI_desc-preproc_bold.nii`
+            - `ssub-01_task-exp_run-2_space-MNI_desc-preproc_bold.nii`
+
+</div>
+
+### After GLM estimation
+
+<div class="file-tree" markdown>
+
+- `BIDS/derivatives/fmriprep-spm/GLM/sub-01/task-exp/`
+    - `SPM.mat` model specification and results
+    - `beta_0001.nii` beta image for regressor 1
+    - `beta_0002.nii` beta image for regressor 2
+    - `...`
+    - `con_0001.nii` contrast image (e.g., CondA > CondB)
+    - `spmT_0001.nii` t-statistic map for contrast 1
+    - `mask.nii` analysis mask
+    - `ResMS.nii` residual mean squares
+    - `RPV.nii` resels per voxel (for RFT corrections)
+
+</div>
 
 ---
 
@@ -863,3 +627,23 @@ For more details:
 - [nilearn plotting gallery](https://nilearn.github.io/stable/auto_examples/index.html#plotting)
 - [surfplot documentation](https://surfplot.readthedocs.io/)
 - [FreeSurfer documentation](https://surfer.nmr.mgh.harvard.edu/fswiki)
+
+---
+
+## Where next?
+
+<div class="grid cards" markdown>
+
+- :material-script-text-outline: **Script the same analysis**
+
+    ---
+
+    [GLM in SPM - scripting](fmri-glm-script.md)
+
+- :material-brain: **Define regions of interest**
+
+    ---
+
+    [Regions of interest](fmri-rois.md)
+
+</div>

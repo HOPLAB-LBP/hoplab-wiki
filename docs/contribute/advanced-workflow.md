@@ -3,7 +3,7 @@
 You work on a copy of the wiki on your computer and see every change in a live preview of the site before you open a pull request. Use it for bigger changes, such as a new section or pages with images. For a quick fix to one page, the [easy workflow](../contribute.md#easy-workflow) in your browser is faster.
 
 !!! abstract "On this page"
-    - **You need**: a GitHub account in the HOPLAB-LBP organisation, [GitHub Desktop](https://desktop.github.com/) (easiest) or [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git), and [Miniconda](https://docs.conda.io/en/latest/miniconda.html).
+    - **You need**: a GitHub account in the HOPLAB-LBP organisation, [GitHub Desktop](https://desktop.github.com/) (easiest) or [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git), and [Miniforge](../research/coding/environment-setup.md#setting-up-a-conda-environment).
     - **You get**: the wiki on your computer with a live preview, and a pull request for each change.
     - **New to branches and pull requests?** Read [Working with branches](../research/coding/version-control.md#4-working-with-branches) and [Pull requests](../research/coding/version-control.md#5-pull-requests) first.
 
@@ -49,8 +49,8 @@ Each change lives on its own branch in the lab repository (`HOPLAB-LBP/hoplab-wi
 
 The preview runs on Python packages, which you install in a Conda environment of their own.
 
-1. Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) if you do not have Conda yet.
-2. Open a terminal in the repository folder. On Windows, use the **Anaconda Prompt** from the Start menu and go to the folder with `cd`. In GitHub Desktop on macOS or Linux, **Repository** > **Open in Terminal** does it for you.
+1. Install [Miniforge](../research/coding/environment-setup.md#setting-up-a-conda-environment) if you do not have Conda yet.
+2. Open a terminal in the repository folder. On Windows, use the **Miniforge Prompt** (or the **Anaconda Prompt**, if that is what you have installed) from the Start menu and go to the folder with `cd`. In GitHub Desktop on macOS or Linux, **Repository** > **Open in Terminal** does it for you.
 3. Create the environment and install the packages:
 
     ```bash
@@ -97,7 +97,7 @@ mkdocs serve
 Open `http://127.0.0.1:8000/hoplab-wiki/` in your browser. The page reloads each time you save a file. Leave the preview running while you work, and stop it with ++ctrl+c++ in the terminal when you are done.
 
 !!! note "What the local preview leaves out"
-    `mkdocs serve` shows every page without the line at the bottom with the last update and the contributors, because that line needs git. To see it as well, run `mkdocs serve -f mkdocs-ci.yml` (git must be installed). The Contribute page is a copy of `README.md`; refresh it with `bash scripts/prepare_docs.sh`.
+    `mkdocs serve` shows every page without the line at the bottom with the last update and the contributors, because that line needs git. To see it as well, run `mkdocs serve -f mkdocs-ci.yml` (git must be installed). The Contribute page is [a copy of `README.md`](admins.md#the-contribute-pages); refresh it with `bash scripts/prepare_docs.sh`.
 
 ## 5. Commit and push
 

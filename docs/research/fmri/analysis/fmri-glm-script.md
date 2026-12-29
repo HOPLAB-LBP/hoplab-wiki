@@ -1,8 +1,24 @@
-# Introduction to SPM Scripting with `matlabbatch`
+# GLM in SPM - scripting
 
-You should land on this page after having collected your fMRI data, [converted it to BIDS](./fmri-bids-conversion.md) and [preprocessed it](./fmri-prepocessing-qa.md). Your goal now is to model the BOLD activity with a Generalised Linear Model (GLM), in order to obtain the beta values on which to apply further analyses. Here, we do so using SPM (Statistical Parametric Mapping), and by **scripting** the steps taken by SPM. While the SPM GUI makes analysis accessible, scripting with `matlabbatch` in MATLAB provides a reproducible, automated workflow. This guide introduces you to SPM scripting, from using the GUI to generate code snippets to creating a full multi-step `matlabbatch` job for SPM.
+<div class="timeline" markdown>
 
-You should start here if you are familiar with SPM and what it does. If you feel like the analysis steps are still unclear to you, take some time to learn them by using the GUI first. Check out [First-level analysis - GUI](./fmri-glm.md).
+1. [Set up your environment](fmri-setup-env.md)
+2. [BIDS conversion](fmri-bids-conversion.md)
+3. [Pre-processing and quality assessment](fmri-prepocessing-qa.md)
+4. **GLM in SPM** *4b. Scripting*
+5. [Regions of interest](fmri-rois.md)
+6. [Multivariate analysis](fmri-mvpa-python.md)
+
+</div>
+
+!!! abstract "On this page"
+    - **You need:** the fMRIPrep output of your BIDS dataset, MATLAB with SPM, and a first idea of what SPM does at each step of a GLM.
+    - **You get:** the way from the SPM GUI to a `matlabbatch` script, and a full example script that specifies and estimates a first-level GLM and applies contrasts, for several subjects and tasks.
+    - **Skip this page** if the analysis steps are still unclear to you: learn them in the GUI first, on [GLM in SPM - GUI](fmri-glm.md).
+
+Your goal now is to model the BOLD activity with a General Linear Model (GLM), in order to obtain the beta values on which to apply further analyses. Here, we do so using SPM (Statistical Parametric Mapping), and by **scripting** the steps taken by SPM. While the SPM GUI makes analysis accessible, scripting with `matlabbatch` in MATLAB provides a reproducible, automated workflow. This guide introduces you to SPM scripting, from using the GUI to generate code snippets to creating a full multi-step `matlabbatch` job for SPM.
+
+You should start here if you are familiar with SPM and what it does. If you feel like the analysis steps are still unclear to you, take some time to learn them by using the GUI first. Check out [GLM in SPM - GUI](./fmri-glm.md).
 
 ---
 
@@ -10,7 +26,7 @@ You should start here if you are familiar with SPM and what it does. If you feel
 
 SPM's GUI is a valuable resource for beginners. It allows you to set analysis parameters interactively and generate corresponding MATLAB code. This method helps you learn which settings are required for each analysis step and understand how they translate into code.
 
-### **Steps in the GUI**
+### Steps in the GUI
 
 1. **Open SPM** by typing `spm fmri` in the MATLAB command window, then click `Batch`
 2. **Navigate through each analysis step** you want to script. For example, start with `fMRI Model Specification` under the `SPM` --> `Stats` menu.
@@ -42,33 +58,35 @@ SPM's GUI is a valuable resource for beginners. It allows you to set analysis pa
 
 Here’s an example of how to use the GUI to extract the respective code, here using **fMRI Model Specification** and **Estimation**.
 
-1. **Model Specification**:
-    - Go to **SPM > Stats > fMRI Model Specification**.
-    - Set timing parameters (e.g., TR, microtime resolution).
-    - Add conditions and high-pass filter settings.
-    - Save the batch via **File > Save Batch and Script**.
-    - Open the generated script and review settings like:
+??? example "fMRI Model Specification and Estimation"
 
-        ```matlab
-        matlabbatch{1}.spm.stats.fmri_spec.dir = {'/path/to/output'};
-        matlabbatch{1}.spm.stats.fmri_spec.timing.RT = 2;  % Repetition Time in seconds
-        ```
+    1. **Model Specification**:
+        - Go to **SPM > Stats > fMRI Model Specification**.
+        - Set timing parameters (e.g., TR, microtime resolution).
+        - Add conditions and high-pass filter settings.
+        - Save the batch via **File > Save Batch and Script**.
+        - Open the generated script and review settings like:
 
-2. **Model Estimation**:
-    - In the GUI, go to **Stats > Model Estimation**.
-    - Select your `SPM.mat` file and save the settings.
-    - Observe that model estimation is added as `matlabbatch{2}` in the saved script:
+            ```matlab
+            matlabbatch{1}.spm.stats.fmri_spec.dir = {'/path/to/output'};
+            matlabbatch{1}.spm.stats.fmri_spec.timing.RT = 2;  % Repetition Time in seconds
+            ```
 
-        ```matlab
-        matlabbatch{2}.spm.stats.fmri_est.spmmat = {'/path/to/SPM.mat'};
-        matlabbatch{2}.spm.stats.fmri_est.method.Classical = 1; % Classical estimation
-        ```
+    2. **Model Estimation**:
+        - In the GUI, go to **Stats > Model Estimation**.
+        - Select your `SPM.mat` file and save the settings.
+        - Observe that model estimation is added as `matlabbatch{2}` in the saved script:
+
+            ```matlab
+            matlabbatch{2}.spm.stats.fmri_est.spmmat = {'/path/to/SPM.mat'};
+            matlabbatch{2}.spm.stats.fmri_est.method.Classical = 1; % Classical estimation
+            ```
 
 ## 2. Understand the Basics of `matlabbatch` Jobs
 
 The `matlabbatch` structure in SPM is a versatile container for storing all settings and steps for your analysis. Each field in `matlabbatch` corresponds to a parameter in the SPM GUI.
 
-### **Key Concepts of `matlabbatch` Jobs**
+### Key Concepts of `matlabbatch` Jobs
 
 - **Jobs and Batches**: In SPM scripting, "job" refers to a specific processing step (e.g., model specification or estimation), while "batch" is a collection of jobs executed sequentially.
 - **Fields and Indexing**: Each field in `matlabbatch` corresponds to a specific setting. For example, `matlabbatch{1}.spm.stats.fmri_spec.timing.RT` sets the repetition time (TR).
@@ -85,36 +103,35 @@ The `matlabbatch` structure in SPM is a versatile container for storing all sett
 
 With the basics covered, let’s construct a full `matlabbatch` job in MATLAB. This example demonstrates setting up a simple fMRI model specification, estimation, and contrast definition.
 
-=== "Code Block: Full `matlabbatch` Example"
+```matlab  linenums="1"
+% Define output directory and timing parameters
+matlabbatch{1}.spm.stats.fmri_spec.dir = {'/path/to/output'};
+matlabbatch{1}.spm.stats.fmri_spec.timing.RT = 2;
+matlabbatch{1}.spm.stats.fmri_spec.timing.fmri_t = 16;
+matlabbatch{1}.spm.stats.fmri_spec.timing.fmri_t0 = 8;
 
-    ```matlab  linenums="1"
-    % Define output directory and timing parameters
-    matlabbatch{1}.spm.stats.fmri_spec.dir = {'/path/to/output'};
-    matlabbatch{1}.spm.stats.fmri_spec.timing.RT = 2;
-    matlabbatch{1}.spm.stats.fmri_spec.timing.fmri_t = 16;
-    matlabbatch{1}.spm.stats.fmri_spec.timing.fmri_t0 = 8;
+% Define sessions (runs) and scans
+matlabbatch{1}.spm.stats.fmri_spec.sess(1).scans = {'/path/to/run1.nii'};
+matlabbatch{1}.spm.stats.fmri_spec.sess(1).cond(1).name = 'Condition A';
+matlabbatch{1}.spm.stats.fmri_spec.sess(1).cond(1).onset = [10, 20, 30];
+matlabbatch{1}.spm.stats.fmri_spec.sess(1).cond(1).duration = [5, 5, 5];
 
-    % Define sessions (runs) and scans
-    matlabbatch{1}.spm.stats.fmri_spec.sess(1).scans = {'/path/to/run1.nii'};
-    matlabbatch{1}.spm.stats.fmri_spec.sess(1).cond(1).name = 'Condition A';
-    matlabbatch{1}.spm.stats.fmri_spec.sess(1).cond(1).onset = [10, 20, 30];
-    matlabbatch{1}.spm.stats.fmri_spec.sess(1).cond(1).duration = [5, 5, 5];
+% Model estimation
+matlabbatch{2}.spm.stats.fmri_est.spmmat = {'/path/to/output/SPM.mat'};
+matlabbatch{2}.spm.stats.fmri_est.method.Classical = 1;
 
-    % Model estimation
-    matlabbatch{2}.spm.stats.fmri_est.spmmat = {'/path/to/output/SPM.mat'};
-    matlabbatch{2}.spm.stats.fmri_est.method.Classical = 1;
+% Contrast specification
+matlabbatch{3}.spm.stats.con.spmmat = {'/path/to/output/SPM.mat'};
+matlabbatch{3}.spm.stats.con.consess{1}.tcon.name = 'Condition A > Baseline';
+matlabbatch{3}.spm.stats.con.consess{1}.tcon.weights = 1;
+matlabbatch{3}.spm.stats.con.consess{1}.tcon.sessrep = 'none';
+```
 
-    % Contrast specification
-    matlabbatch{3}.spm.stats.con.spmmat = {'/path/to/output/SPM.mat'};
-    matlabbatch{3}.spm.stats.con.consess{1}.tcon.name = 'Condition A > Baseline';
-    matlabbatch{3}.spm.stats.con.consess{1}.tcon.weights = 1;
-    matlabbatch{3}.spm.stats.con.consess{1}.tcon.sessrep = 'none';
-    ```
+Each block in `matlabbatch` represents one step in the analysis, identical to configuring them in the GUI.
 
-    Each block in `matlabbatch` represents one step in the analysis, identical to configuring them in the GUI.
-
-!!! important
+!!! info
     This code will run all steps sequentially when you call `spm_jobman('run', matlabbatch);`. In this example:
+
     - `matlabbatch{1}` specifies the model.
     - `matlabbatch{2}` estimates the model.
     - `matlabbatch{3}` defines the contrasts.
@@ -143,61 +160,63 @@ Using functions in MATLAB effectively improves code readability, reduces redunda
 
 Here’s a breakdown of best practices for managing functions in MATLAB, including where to place them and how to add their directory to the MATLAB path.
 
-### Where to Place Functions
+??? info "Best practices for managing functions in MATLAB"
 
-=== "**Reusable Functions**"
+    ### Where to Place Functions
 
-    If a function is intended for use across multiple scripts, it's best to save it as a separate `.m` file in a designated folder (e.g., `scripts/functions`). This keeps your code organized and ensures that changes to the function are applied consistently across all scripts.
+    === "**Reusable Functions**"
 
-    To make sure MATLAB can locate your function, add the functions folder to the MATLAB path. This can be done in two ways:
+        If a function is intended for use across multiple scripts, it's best to save it as a separate `.m` file in a designated folder (e.g., `scripts/functions`). This keeps your code organized and ensures that changes to the function are applied consistently across all scripts.
 
-    1. **Command Line**: Run the following command in the MATLAB command window:
+        To make sure MATLAB can locate your function, add the functions folder to the MATLAB path. This can be done in two ways:
+
+        1. **Command Line**: Run the following command in the MATLAB command window:
+
+            ```matlab
+            addpath('/path/to/scripts/functions');
+            ```
+
+        2. **Using the MATLAB GUI**:
+            - Go to **Home > Set Path**.
+            - Click **Add Folder…** and navigate to the folder containing your functions.
+            - Click **Save** to add this path permanently or **Close** to add it temporarily for the session.
+
+        By adding the folder to your path, the function is accessible across all scripts, ensuring consistency and reducing redundancy.
+
+    === "**Script-Specific Functions**"
+
+        If a function is specifically tailored for a single script and not intended for reuse, include it at the end of that script. This keeps the function accessible only within the script, reducing dependencies on external files.
+
+        Here’s an example of including a function at the end of a script.
 
         ```matlab
-        addpath('/path/to/scripts/functions');
+        % Main part of the script
+        myVar = setup_variable(10, 5);
+
+        % Function definition at the end of the script
+        function result = setup_variable(a, b)
+            % This function takes two numbers and multiplies them
+            result = a * b;
+        end
         ```
 
-    2. **Using the MATLAB GUI**:
-        - Go to **Home > Set Path**.
-        - Click **Add Folder…** and navigate to the folder containing your functions.
-        - Click **Save** to add this path permanently or **Close** to add it temporarily for the session.
+    ### Example: Creating a Reusable Function
 
-    By adding the folder to your path, the function is accessible across all scripts, ensuring consistency and reducing redundancy.
-
-=== "**Script-Specific Functions**"
-
-    If a function is specifically tailored for a single script and not intended for reuse, include it at the end of that script. This keeps the function accessible only within the script, reducing dependencies on external files.
-
-    Here’s an example of including a function at the end of a script.
+    If `setup_variable` is a function you’ll use frequently, save it as a separate `.m` file in your `functions` directory. The function file `setup_variable.m` might look like this:
 
     ```matlab
-    % Main part of the script
-    myVar = setup_variable(10, 5);
-
-    % Function definition at the end of the script
     function result = setup_variable(a, b)
         % This function takes two numbers and multiplies them
         result = a * b;
     end
     ```
 
-### Example: Creating a Reusable Function
+    Then, in your main script, you can call the function after adding the functions folder to the path. For example:
 
-If `setup_variable` is a function you’ll use frequently, save it as a separate `.m` file in your `functions` directory. The function file `setup_variable.m` might look like this:
-
-```matlab
-function result = setup_variable(a, b)
-    % This function takes two numbers and multiplies them
-    result = a * b;
-end
-```
-
-Then, in your main script, you can call the function after adding the functions folder to the path. For example:
-
-```matlab
-addpath('/path/to/functions');
-myVar = setup_variable(10, 5);
-```
+    ```matlab
+    addpath('/path/to/functions');
+    myVar = setup_variable(10, 5);
+    ```
 
 ---
 
@@ -213,6 +232,10 @@ Once you have a general understanding of using the SPM GUI and `matlabbatch` scr
 Below, you’ll find the main script, `performGLMAutoContrast.m`, which performs all these steps, and all required functions to execute the script. Most of the  functions are completely stand-alone, and can be used in your own projects (e.g., `smoothNiftiFile`, `gunzipNiftiFile`, `fMRIprepConfounds2SPM`, `eventsBIDS2SPM`).
 
 These functions can either be saved as standalone `.m` files in a `functions` folder (e.g., `setup_model_specification.m`) or simply copy-pasted at the end of the script for direct use. If you choose to save functions as standalone files, make sure the filename exactly matches the function name (e.g., `setup_model_specification.m` for a function called `setup_model_specification`). This ensures MATLAB can locate and run the function correctly.
+
+What a GLM for multivariate analysis needs is on [Multivariate analysis - Python](fmri-mvpa-python.md#what-you-need-before-you-start).
+
+To run the script on your own study, edit the block under `%% PARAMETERS`: the paths, the timing, the subjects and runs, the tasks with their contrasts, and the confound regressors.
 
 ??? example "performGLMAutoContrast.m"
     ```matlab  linenums="1"
@@ -337,17 +360,17 @@ These functions can either be saved as standalone `.m` files in a `functions` fo
     niftiSpace = 'MNI152NLin2009cAsym_res-2';
 
     % Define the root directory for the BIDS dataset (where the data is stored).
-    BIDSRoot = '/data/projects/chess/data/BIDS';
+    BIDSRoot = '/path/to/BIDS';
 
     % Define paths relative to the BIDS root:
     fmriprepRoot = fullfile(BIDSRoot, 'derivatives', 'fmriprep'); % Path to fMRIprep output data.
-    outRoot = fullfile(BIDSRoot, 'derivatives', 'fmriprep-SPM-TEST', niftiSpace); % Directory for storing analysis results.
-    tempDir = fullfile(BIDSRoot, 'derivatives', 'fmriprep-preSPM'); % Temporary storage for intermediate files.
+    outRoot = fullfile(BIDSRoot, 'derivatives', 'fmriprep-spm', niftiSpace); % Directory for storing analysis results.
+    tempDir = fullfile(fileparts(BIDSRoot), 'temp', 'temp_spm'); % Temporary storage for intermediate files.
 
     % Define fMRI timing parameters.
     RT = 2;           % Repetition time (TR) in seconds, the time between consecutive volume acquisitions.
-    fmri_t = 60;      % Microtime resolution (number of slices).
-    fmri_t0 = fmri_t / 2;     % Microtime onset (reference slice for alignment).
+    fmri_t = 60;      % Microtime resolution (number of time bins per TR; here the number of slices).
+    fmri_t0 = fmri_t / 2;     % Microtime onset (half the resolution: fMRIPrep corrects slice timing to the middle of the TR).
 
     % Define the subjects and runs to include in the analysis.
     selectedSubjectsList = [1,2,3]; % List of subject IDs to include (or use '*' for all subjects).
@@ -560,6 +583,7 @@ These functions can either be saved as standalone `.m` files in a `functions` fo
                 matlabbatch{1}.spm.stats.fmri_spec.sess(runIdx).scans = spm_select('expand', niiFileCell); % Expanded list of images.
 
                 % Set high-pass filter (HPF) to a value higher than the run duration to avoid filtering.
+                % We keep preprocessing minimal and leave the high-pass filter off, because filtering can introduce structured artefacts.
                 matlabbatch{1}.spm.stats.fmri_spec.sess(runIdx).hpf = (matlabbatch{1}.spm.stats.fmri_spec.timing.RT * ...
                     size(matlabbatch{1}.spm.stats.fmri_spec.sess(runIdx).scans, 1)) + 100;
 
@@ -626,46 +650,49 @@ These functions can either be saved as standalone `.m` files in a `functions` fo
                 matlabbatch{3}.spm.stats.con.consess{k}.tcon.sessrep = 'none'; % No session-specific replication.
             end
 
-    % Execute the contrast batch (batch 3).
-    fprintf('Setting contrasts...\n');
-    spm_jobman('run', matlabbatch(3));
-    fprintf('DONE!\n');
+            % Execute the contrast batch (batch 3).
+            fprintf('Setting contrasts...\n');
+            spm_jobman('run', matlabbatch(3));
+            fprintf('DONE!\n');
 
-    %% Save Contrast Plots
-    % Thresholds for statistical analysis
-    thresholds = {
-        0.001, ...
-        0.01, ...
-        0.05 ...
-        };
+            %% Save Contrast Plots
+            % Thresholds for statistical analysis
+            thresholds = {
+                0.001, ...
+                0.01, ...
+                0.05 ...
+                };
 
-    % Iterate over contrasts to generate plots
-    for contrastIdx = 1:length(selectedTasks(taskIndex).contrasts)
+            % Name of the confound set, used in the names of the saved images
+            pipelineStr = strjoin(pipeline, '-');
 
-        % Iterate over thresholds to generate plots
-        for thresholdIndex = 1:length(thresholds)
+            % Iterate over contrasts to generate plots
+            for contrastIdx = 1:length(contrasts)
 
-            % Generate and Save Contrast Overlay Images
+                % Iterate over thresholds to generate plots
+                for thresholdIndex = 1:length(thresholds)
 
-            % Set crosshair coordinates (modify if needed)
-            crossCoords = [40, -52, -18]; % FFA. Change as needed.
+                    % Generate and Save Contrast Overlay Images
 
-            % Set the index of the contrast to display (modify if needed)
-            spmContrastIndex = contrastIdx;
+                    % Set crosshair coordinates (modify if needed)
+                    crossCoords = [40, -52, -18]; % FFA. Change as needed.
 
-            % Call the function to generate and save contrast overlay images
-            generateContrastOverlayImages(spmMatPath, outPath, fmriprepRoot, subjectName, pipelineStr, thresholds{thresholdIndex}, spmContrastIndex, crossCoords);
+                    % Set the index of the contrast to display (modify if needed)
+                    spmContrastIndex = contrastIdx;
 
+                    % Call the function to generate and save contrast overlay images
+                    generateContrastOverlayImages(spmMatPath, outPath, fmriprepRoot, subName, pipelineStr, thresholds{thresholdIndex}, spmContrastIndex, crossCoords);
+
+                end
+            end
         end
-    end
-    end
-    %% SAVE SCRIPT
+        %% SAVE SCRIPT
 
-    % Save a copy of this script in the output directory for documentation and replicability.
-    FileNameAndLocation = [mfilename('fullpath')]; % Get full path to this script.
-    script_outdir = fullfile(outPath,'spmGLMautoContrast.m'); % Set destination path for script copy.
-    currentfile = strcat(FileNameAndLocation, '.m'); % Get filename with extension.
-    copyfile(currentfile, script_outdir); % Copy script to output directory.
+        % Save a copy of this script in the output directory for documentation and replicability.
+        FileNameAndLocation = [mfilename('fullpath')]; % Get full path to this script.
+        script_outdir = fullfile(outPath,'spmGLMautoContrast.m'); % Set destination path for script copy.
+        currentfile = strcat(FileNameAndLocation, '.m'); % Get filename with extension.
+        copyfile(currentfile, script_outdir); % Copy script to output directory.
     end
     ```
 
@@ -1583,7 +1610,7 @@ These functions can either be saved as standalone `.m` files in a `functions` fo
     ```matlab  linenums="1"
     function gunzippedNii = gunzipNiftiFile(niiGzFile, outPath)
         % gunzipNiftiFile - Decompress (gunzip) .nii.gz file and save it into a
-        % './BIDS/derivatives/pre-SPM/gunzipped/sub-xx' folder in the derivatives directory of a BIDS dataset
+        % './temp/temp_spm/gunzipped/sub-xx' folder next to the BIDS dataset
         %
         % Author: Andrea Costantino
         % Date: 3/2/2023
@@ -1610,7 +1637,7 @@ These functions can either be saved as standalone `.m` files in a `functions` fo
             splitPath = strsplit(niiGzFile, '/'); % split the string into folders
             idx = find(contains(splitPath, 'BIDS')); % find the index of the split that includes 'BIDS'
             bidsPath = strjoin(splitPath(1:idx), '/'); % create the full folder path
-            outPath = fullfile(bidsPath, 'derivatives', 'pre-SPM', 'gunzipped', selectedSub); % build the output path
+            outPath = fullfile(fileparts(bidsPath), 'temp', 'temp_spm', 'gunzipped', selectedSub); % build the output path
         end
 
         % Check if the output folder already exists
@@ -1645,7 +1672,7 @@ These functions can either be saved as standalone `.m` files in a `functions` fo
     ```matlab  linenums="1"
     function newFilePath = smoothNiftiFile(niiFile, outPath)
         % smoothNiftiFile - Smooth a .nii file and save it into a
-        % './BIDS/derivatives/pre-SPM/smoothed/sub-xx' folder in the derivatives directory of a BIDS dataset
+        % './temp/temp_spm/smoothed/sub-xx' folder next to the BIDS dataset
         %
         % Author: Andrea Costantino
         % Date: 3/2/2023
@@ -1672,7 +1699,7 @@ These functions can either be saved as standalone `.m` files in a `functions` fo
             splitPath = strsplit(niiFile, '/'); % split the string into folders
             idx = find(contains(splitPath, 'BIDS')); % find the index of the split that includes 'BIDS'
             bidsPath = strjoin(splitPath(1:idx), '/'); % create the full folder path
-            outPath = fullfile(bidsPath, 'derivatives', 'pre-SPM', 'smoothed', selectedSub); % build the output path
+            outPath = fullfile(fileparts(bidsPath), 'temp', 'temp_spm', 'smoothed', selectedSub); % build the output path
         end
 
         % Check if the output folder already exists
@@ -1720,4 +1747,4 @@ These functions can either be saved as standalone `.m` files in a `functions` fo
 ---
 
 Continue to the next guide for instructions on setting up Regions of Interest (ROIs) to extract and analyze data from specific brain regions:
-[--> Regions of Interest](fmri-rois.md)
+[--> Regions of interest](fmri-rois.md)

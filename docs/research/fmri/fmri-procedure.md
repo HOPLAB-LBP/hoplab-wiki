@@ -1,4 +1,4 @@
-# Scanning procedure (MR11)
+# MR11 scanning procedure
 
 This page walks through a scan session at **MR11** (Siemens Cima.X 3T, UZ Leuven Gasthuisberg), from the participant's arrival to getting your data. For the hardware, see the [MR11 equipment reference](fmri-equipment.md). For the 7T, see [Flanders 7T](fmri-7t.md).
 
@@ -12,68 +12,71 @@ This page walks through a scan session at **MR11** (Siemens Cima.X 3T, UZ Leuven
 
     You need an account: ask Rodrigo Trevisan Massera ([rodrigo.trevisanmassera@kuleuven.be](mailto:rodrigo.trevisanmassera@kuleuven.be)).
 
-!!! danger "Emergency procedures"
-    **Keep this information in mind at all times when working in the MR suite.**
+---
 
-    ### Stopping a scan
+## Emergency procedures
 
-    <div class="steps-list" markdown>
+**Keep this information in mind at all times when working in the MR suite.**
 
-    1. Press *stop scanning* on the console or the red button on the intercom.
-    2. Take the participant out of the scanner.
-    3. Call Ron Peeters (41103), another MR Safety Officer, or the MR technicians (40526).
+### Stopping a scan
 
-    </div>
+<div class="steps-list" markdown>
 
-    ### Equipment malfunction or system failure
+1. Press *stop scanning* on the console or the red button on the intercom.
+2. Take the participant out of the scanner.
+3. Call Ron Peeters (41103), another MR Safety Officer, or the MR technicians (40526).
 
-    - If part of the system fails and puts the participant at risk, first **take the participant out** of the scanner, then get help from the MR technicians or the radiologist.
-    - If equipment causes an accident, immediately notify the MR technicians (or radiologist) **and** the MRI Safety Officer.
+</div>
 
-    ### Emergency magnet shutdown (quench)
+### Equipment malfunction or system failure
 
-    The big red button with the magnet symbol shuts the magnet down. Use it **only** if:
+- If part of the system fails and puts the participant at risk, first **take the participant out** of the scanner, then get help from the MR technicians or the radiologist.
+- If equipment causes an accident, immediately notify the MR technicians (or radiologist) **and** the MRI Safety Officer.
 
-    - a person is in a life-threatening situation caused directly by the magnetic field, or
-    - emergency services need to enter the magnet room with ferromagnetic equipment.
+### Emergency magnet shutdown (quench)
 
-    ### Emergency electrical shutdown
+The big red button with the magnet symbol shuts the magnet down. Use it **only** if:
 
-    Use the emergency power switch in case of fire, smoke, flooding, sparks or another electrical malfunction.
+- a person is in a life-threatening situation caused directly by the magnetic field, or
+- emergency services need to enter the magnet room with ferromagnetic equipment.
 
-    ### Phone numbers
+### Emergency electrical shutdown
 
-    | | Internal number |
-    |---|---|
-    | Fire | 2580 |
-    | Resuscitation | 1000 |
-    | MR technician | 40526 (backups 47770, 47771) |
-    | MR11 console room | 43755 |
-    | Ron Peeters, MR Safety Officer | 41103 |
-    | Stefan Sunaert, head of KUL Radiology | 47754 |
+Use the emergency power switch in case of fire, smoke, flooding, sparks or another electrical malfunction.
 
-    When you call, give the location: **MR11, Beeldvorming 2, Gele straat, Poort 2, niveau 0**.
+### Phone numbers
 
-    !!! danger "Fire"
-        Never bring a standard (ferromagnetic) fire extinguisher into the magnet room. Use only the MR-safe extinguishers.
+| | Internal number |
+|---|---|
+| Fire | 2580 |
+| Resuscitation | 1000 |
+| MR technician | 40526 (backups 47770, 47771) |
+| MR11 console room | 43755 |
+| Ron Peeters, MR Safety Officer | 41103 |
+| Stefan Sunaert, head of KUL Radiology | 47754 |
+| Registrations desk (*desk inschrijvingen*) | 43661 |
 
-    ### Seeing an abnormality on brain images
+When you call, give the location: **MR11, Beeldvorming 2, Gele straat, Poort 2, niveau 0**.
 
-    !!! warning "Do not disclose concerns to the participant"
-        Avoid causing unnecessary distress. False alarms are common.
+!!! danger "Fire"
+    Never bring a standard (ferromagnetic) fire extinguisher into the magnet room. Use only the MR-safe extinguishers.
 
-    All structural scans are checked for incidental findings by the radiology team. If you see something that worries you, e-mail Prof. Stefan Sunaert ([stefan.sunaert@uzleuven.be](mailto:stefan.sunaert@uzleuven.be)) with the participant's first name, surname and patient ID (from the console), and call 47754 or the internal number 44191 if it is urgent.
+### Seeing an abnormality on brain images
+
+!!! warning "Do not disclose concerns to the participant"
+    Avoid causing unnecessary distress. False alarms are common.
+
+All structural scans are checked for incidental findings by the radiology team. If you see something that worries you, e-mail Prof. Stefan Sunaert ([stefan.sunaert@uzleuven.be](mailto:stefan.sunaert@uzleuven.be)) with the participant's first name, surname and patient ID (from the console), and if it is urgent call 47754 and 44191 (both internal numbers).
 
 ---
 
-## General information
+## Rules for every session
 
-!!! info "Important notes"
-    - **After 6 pm and in the weekend**, two certified MR users (MRRUs) must be present. At other times this is strongly advised too, so that one person can stay with the participant while the other calls for help.
-    - **Do not enter the console room before your slot starts**: the previous user may still be scanning. Use preparation rooms 1 and 2 to instruct and prepare your participant.
-    - **Before 7 am** the system may still be off. Start it with the blue *system on* button below the quench button (the key below it turned to *unlock*); starting takes 10 to 15 minutes, inside your slot.
-    - There is mobile phone coverage and Wi-Fi in the console room.
-    - Contact details and logins for the console-room PCs are in [this file](https://kuleuven.sharepoint.com/:w:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/MRI/Info%20for%20newbies/Contact%20information,%20usernames%20and%20passwords.docx?d=w5f0acba0431d45eebb844daf31531222&csf=1&web=1&e=0dXkhV) in the Hoplab Teams folder.
+- **After 6 pm and in the weekend**, two certified MR users must be present. At other times this is strongly advised too, so that one person can stay with the participant while the other calls for help.
+- **Do not enter the console room before your slot starts**: the previous user may still be scanning. Use preparation rooms 1 and 2 to instruct and prepare your participant.
+- **Before 7 am** the system may still be off. Start it with the blue *system on* button below the quench button (the key below it turned to *unlock*); starting takes 10 to 15 minutes, inside your slot.
+- There is mobile phone coverage and Wi-Fi in the console room.
+- Contact details and logins for the console-room PCs are in [this file](https://kuleuven.sharepoint.com/:w:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/MRI/Info%20for%20newbies/Contact%20information,%20usernames%20and%20passwords.docx?d=w5f0acba0431d45eebb844daf31531222&csf=1&web=1&e=0dXkhV) :material-lock:{ .status-icon title="Lab members only" } in the Hoplab Teams folder.
 
 ---
 
@@ -81,7 +84,7 @@ This page walks through a scan session at **MR11** (Siemens Cima.X 3T, UZ Leuven
 
 Have these ready before you go to the hospital:
 
-- **Informed consent form**: the approved ICF of your study, signed by the participant and by you before the participant enters the controlled area. Keep it safe after the session.
+- **Informed consent form**: the approved ICF of your study, signed by the participant and by you before the participant enters the controlled area. [Keep it safe](../rdm/SOPs.md#6-store-signed-consent-forms) after the session.
 - **MRI Safety Checklist** ([English version](https://www.dropbox.com/sh/6hdu5z594ojaxh2/AABZQbnhdwjvfqvxcW6YztQda?e=1&preview=MR+patient+Questionnaire+-+ENGELS.pdf); see also the [radiology Google Drive folder](https://drive.google.com/drive/folders/1D9eakayRtrxAd25N_rZnzZYHVJTEu2la?usp=sharing)): filled in by the participant, and by everyone who accompanies them into the controlled area. You can send it in advance to save time. The signed checklist goes into the box in the console room.
 
 The check-in/check-out form used at MR8 is no longer needed at MR11. If something fails or breaks during your session (for example the screen), e-mail Ron Peeters ([ronald.peeters@uzleuven.be](mailto:ronald.peeters@uzleuven.be)).
@@ -93,15 +96,14 @@ The check-in/check-out form used at MR8 is no longer needed at MR11. If somethin
 ### Participant arrival and registration
 
 !!! tip "Recruitment and compensation"
-    For details on recruiting participants and compensation rates, see the [participant recruitment and reimbursement guide](../behaviour/bh-participants.md).
+    For details on recruiting participants and compensation rates, see [Find participants](../behaviour/bh-participants.md).
 
 Participants register at the **main entrance** of the hospital:
 
 - **Belgian eID card**: at the self-service kiosks (or with the Mynexuzhealth app).
 - **No Belgian eID card**: at the registration desk with their foreign ID (open 7:00 to 18:30).
 - **Children under 12**: with a Kids-ID or ISI+ card.
-- **After 17:30**: register with the automatic machines, online Nexus health app, OR if that doesn't work, go to main reception by the entrance, which will phone emergency and for registering.
-- **At the weekend**: register with the automatic machines, online Nexus health app, OR if that doesn't work, go to main reception by the entrance, which will phone emergency and for registering (Radiology is often open in the weekend, and they will require that you have registered with the hospital).
+- **After 17:30 and at the weekend**: register with the automatic machines, Mynexuzhealth app, OR if that doesn't work, go to main reception by the entrance, which will phone emergency and for registering (Radiology is often open in the weekend, and they will require that you have registered with the hospital).
 
 After registering, participants go to the **Beeldvorming 2 waiting room** (*Gele straat, Poort 2, niveau 0*). Meet them there: they fill in the MRI Safety Checklist and the consent form, and then you go together to the scanner area. Ask participants to arrive **at least 30 minutes before** the scan slot.
 
@@ -141,17 +143,14 @@ In the preparation room:
 
 ### Prepare the console room
 
-???+ steps "Stimulus PC"
-    log in, open your experiment and check that it loads. See [Stimulus PC](fmri-equipment.md#stimulus-pc).
+<div class="steps-list" markdown>
 
-???+ steps "In-room screen"
-    switch it on and check that the input is the stimulus PC and L/R flip is on. See [In-room screen](fmri-equipment.md#in-room-screen).
+1. **Stimulus PC**: log in, open your experiment and check that it loads. See [Stimulus PC](fmri-equipment.md#stimulus-pc).
+2. **In-room screen**: switch it on and check that the input is the stimulus PC and L/R flip is on. See [In-room screen](fmri-equipment.md#in-room-screen).
+3. **Trigger box**: press the knob and check that it is in mode 002 (`HID NAR BYGRT`). Press each button you will use and check that your script receives the right keys. See [Trigger box and buttons](fmri-equipment.md#trigger-box-and-buttons).
+4. **Audio**: if you use sound, switch on the audio system and check the volume. See [Audio system](fmri-equipment.md#audio-system).
 
-???+ steps "Trigger box"
-    press the knob and check that it is in mode 002 (`HID NAR BYGRT`). Press each button you will use and check that your script receives the right keys. See [Trigger box and buttons](fmri-equipment.md#trigger-box-and-buttons).
-
-???+ steps "Audio"
-    if you use sound, switch on the audio system and check the volume. See [Audio system](fmri-equipment.md#audio-system).
+</div>
 
 ### Register the participant at the console
 
@@ -179,7 +178,7 @@ Do this before the participant goes into the magnet room.
 
 </div>
 
-??? tip "Pilots, phantoms, or a participant who is not in the RIS list"
+??? tip "Pilots and phantoms"
     For pilot runs, follow the same booking procedure as for regular participants (i.e., [book through radiology](fmri-get-started.md#booking-the-scanner)). In addition, notify Ron by email that this is a pilot run, to avoid being charged for the run. At the console, the **Study description** (XNAT project ID) and **Study comment** still matter, so the data reach your XNAT project. Label your data as pilot data, so they are not confused with your experiment data on the server, for example:
 
     ```text
@@ -188,6 +187,7 @@ Do this before the participant goes into the magnet room.
 
     For a phantom run (for example to test the trigger), click *New examination* and fill in the details by hand (pseudo data for a phantom). For the scanning, use one of the phantom bottles in the fMRI lab. Before you start, switch off the data transfer: right-click the run, choose *Edit properties* and disable *PACS*.
 
+??? failure "Participant not in the RIS list"
     If a booked participant is missing from the list, refresh the list first. If they are still missing, call the registrations desk (*desk inschrijvingen*, internal 43661).
 
 ---
@@ -196,23 +196,16 @@ Do this before the participant goes into the magnet room.
 
 ### On the scanner table
 
-???+ steps "Earplugs"
-    give the participant earplugs and show them how to roll them small so they expand in the ear. Participants who refuse hearing protection cannot be scanned.
+<div class="steps-list" markdown>
 
-???+ steps "Positioning"
-    let them lie down with the head in the coil (watch that they do not hit their head). Put the knee cushion under their legs.
+1. **Earplugs**: give the participant earplugs and show them how to roll them small so they expand in the ear. Participants who refuse hearing protection cannot be scanned.
+2. **Positioning**: let them lie down with the head in the coil (watch that they do not hit their head). Put the knee cushion under their legs.
+3. **Communication button**: give them the panic button, explain it, and test it at the start of the session.
+4. **Response buttons**: hand them the button pads and repeat which buttons to use.
+5. **Headphones**: with the 64-channel coil, use the small ear shells of the dedicated audio system. Put cushions or the ear shells around the ears; they also limit head motion. Do not press on the head.
+6. **Coil**: put the top of the coil on. The participant's eyebrows should be at the calibration line on the coil, so the head ends up at the centre of the magnet. Clip the coil with the handle at the back. Check that the participant can see the screen in the mirror. This can feel claustrophobic: check that they are OK.
 
-???+ steps "Communication button"
-    give them the panic button, explain it, and test it at the start of the session.
-
-???+ steps "Response buttons"
-    hand them the button pads and repeat which buttons to use.
-
-???+ steps "Headphones"
-    with the 64-channel coil, use the small ear shells of the dedicated audio system. Put cushions or the ear shells around the ears; they also limit head motion. Do not press on the head.
-
-???+ steps "Coil"
-    put the top of the coil on. The participant's eyebrows should be at the calibration line on the coil, so the head ends up at the centre of the magnet. Clip the coil with the handle at the back. Check that the participant can see the screen in the mirror. This can feel claustrophobic: check that they are OK.
+</div>
 
 ### Moving the table in
 
@@ -272,6 +265,31 @@ During the session, regularly ask the participant (by intercom) how they are doi
 !!! tip "Scanning children"
     For tips during the scan, see [Scanning children](fmri-children.md#good-practice).
 
+### Check head motion
+
+<div class="steps-list" markdown>
+
+1. Drag the run you want to check into one of the image boxes.
+2. Click the small head icon at the top left of the box.
+3. Choose *Movie*: the run plays frame by frame.
+
+</div>
+
+The movie plays slowly, and we have not found yet how to speed it up, but it gives a good first check of motion.
+
+<figure markdown="span">
+  ![Two views of the MR11 console viewer: a red circle marks the head icon at the top left of an image box, and another marks Movie in the menu that opens](../../assets/fmri/mr11-console-motion-movie.jpg){ .img-border }
+  <figcaption>Checking motion on the MR11 console: the head icon at the top left of the image box (left) opens a menu with Movie (right).</figcaption>
+</figure>
+
+### Anatomical scan
+
+Schedule the anatomical scan at the end of the session or between functional runs (as a break). During the anatomical run, participants can close their eyes or watch a video on the in-room screen. If the anatomical scan is an MP2RAGE, its images need one extra step before preprocessing: see [Before you start: MP2RAGE scans](analysis/fmri-prepocessing-qa.md#before-you-start-mp2rage-scans).
+
+---
+
+## Troubleshooting
+
 ??? failure "the screen on the scanner is dark"
     If you are the first to scan in the morning, and the scanner was not shut down correctly the night before (e.g., due to a scan running overnight), you may experience a black screen on the scanner. In this case, you will need to reboot the system (see MR11 wiki). Thus, if you are the first person to scan in the morning, it may be wise to come early to check whether a reboot is necessary (this can take ~15-20 min).
 
@@ -299,27 +317,6 @@ During the session, regularly ask the participant (by intercom) how they are doi
 ??? failure "No key press seems to be recorded"
     Always press every button you will use *before* the participant goes in. A good way to check during the session is an instruction screen that waits for a button press. If no key presses arrive, check the LEDs on the trigger box: if they light up, the problem is on the PC side; if not, check that the participant holds the right pad and call the MR technician.
 
-#### Check head motion
-
-<div class="steps-list" markdown>
-
-1. Drag the run you want to check into one of the image boxes.
-2. Click the small head icon at the top left of the box.
-3. Choose *Movie*: the run plays frame by frame.
-
-</div>
-
-The movie plays slowly, and we have not found yet how to speed it up, but it gives a good first check of motion.
-
-<figure markdown="span">
-  ![Two views of the MR11 console viewer: a red circle marks the head icon at the top left of an image box, and another marks Movie in the menu that opens](../../assets/fmri/mr11-console-motion-movie.jpg){ .img-border }
-  <figcaption>Checking motion on the MR11 console: the head icon at the top left of the image box (left) opens a menu with Movie (right).</figcaption>
-</figure>
-
-### Anatomical scan
-
-Schedule the anatomical scan at the end of the session or between functional runs (as a break). During the anatomical run, participants can close their eyes or watch a video on the in-room screen. If the anatomical scan is an MP2RAGE, its images need one extra step before preprocessing: see [Before you start: MP2RAGE scans](analysis/fmri-prepocessing-qa.md#before-you-start-mp2rage-scans).
-
 ---
 
 ## Getting your data (XNAT)
@@ -333,9 +330,12 @@ MR11 sends all images **automatically** to the radiology research image server R
 3. **Download** the DICOMs (step by step [below](#download-from-xnat-step-by-step)):
     - at the XNAT PC in **preparation room 1**, one of the *onderzoekslokalen* next to the console room (generic login, see the radiology wiki), to your encrypted SSD or USB drive; the browser does not remember the address, so type it each time;
     - or from anywhere inside the hospital network, or with a UZ Leuven VPN (only for people with a UZ Leuven account).
-4. Move the data to the lab storage as described in the [RDM study workflow](../rdm/SOPs.md).
+4. Move the data to the lab storage as described in the [Study workflow](../rdm/SOPs.md#5-store-raw-data).
 
 </div>
+
+!!! tip "XNAT Desktop Client"
+    The XNAT Desktop Client is **not supported** (it interferes with the de-identification). Use the web interface.
 
 ### Download from XNAT step by step
 
@@ -367,13 +367,8 @@ MR11 sends all images **automatically** to the radiology research image server R
 !!! warning "Archive your data quickly"
     The XNAT **prearchive is not backed up**, and images older than 30 days that are not archived to a project are deleted. Check after every session that your data arrived in your project.
 
-!!! tip "XNAT Desktop Client"
-    The XNAT Desktop Client is **not supported** (it interferes with the de-identification). Use the web interface.
-
 !!! warning "Personal information in your images"
     Images in XNAT should be pseudonymised. If you find a name or other personal information in the subject or session labels, correct it in XNAT. If it is in the DICOM header, contact the XNAT team (Rodrigo Trevisan Massera) right away with the project, session and label.
-
-Also take your behavioural log files from the stimulus PC (on your encrypted drive). Use the same participant code as in XNAT.
 
 ---
 
@@ -397,10 +392,11 @@ Also take your behavioural log files from the stimulus PC (on your encrypted dri
 ### Console room
 
 - Switch off the in-room screen and the audio system.
+- Also take your behavioural log files from the stimulus PC (on your encrypted drive). Use the same participant code as in XNAT.
 - Close all software on the stimulus PC, but **leave the PC on**.
 - Check that your data arrived in XNAT (see above).
 - Report technical problems or artefacts by e-mail to Ron Peeters ([ronald.peeters@uzleuven.be](mailto:ronald.peeters@uzleuven.be)).
-- Incidental finding suspected? See *Seeing an abnormality* in the emergency procedures above. Do not tell the participant.
+- Incidental finding suspected? See [*Seeing an abnormality*](#seeing-an-abnormality-on-brain-images) in the emergency procedures above. Do not tell the participant.
 
 ### If you are the last user of the day
 
