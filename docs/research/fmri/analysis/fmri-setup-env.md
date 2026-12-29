@@ -102,7 +102,7 @@ For operating systems using a WSL2 backend as its default backend for the Window
 
 <div class="steps-list" markdown>
 
-1. create a new .wslconfig file in unix format (e.g., use notpad++ and select unix format before saving). Here is an example of how one configuration may look:
+1. create a new .wslconfig file in unix format (e.g., use Notepad++ and select unix format before saving). Here is an example of how one configuration may look:
 
     ```bash
     [wsl2]

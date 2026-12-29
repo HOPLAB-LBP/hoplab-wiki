@@ -15,7 +15,7 @@ The lab records eye movements during fMRI with an EyeLink 1000 long range. The s
 ## The equipment
 
 - **EyeLink 1000 long range** system, including the camera and infrared light source
-- **ET box** to convert analog input from the EL-1000 to digital.
+- **ET box** to convert analogue input from the EL-1000 to digital.
 - **ET PC** to run the Eyelink software and control recordings and settings.
 - Power for the ET system is located in the back room.
 

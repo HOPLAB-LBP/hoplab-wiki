@@ -43,7 +43,7 @@ Developing strong coding skills is crucial for success in our lab. Here are some
 
     ---
 
-    To understand the basics of machine learning and modeling, this Coursera class is a must:
+    To understand the basics of machine learning and modelling, this Coursera class is a must:
 
     [:octicons-arrow-right-24: Machine learning specialization](https://www.coursera.org/specializations/machine-learning-introduction)
 

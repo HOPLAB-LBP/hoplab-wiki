@@ -332,12 +332,12 @@ myproject
 
 Create one `events.tsv` file for each function run `.nii` file, using the output from your experimental task. If you used the [fMRI task template](https://github.com/HOPLAB-LBP/fMRI-task-template)), output log files can be used to create event files quite easily. More info on events files can be found [here](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/task-events.html).
 
-Event files are crucial for analyzing fMRI data. They contain information about the timing and nature of stimuli or tasks during the scan. To create your event files manually:
+Event files are crucial for analysing fMRI data. They contain information about the timing and nature of stimuli or tasks during the scan. To create your event files manually:
 
 <div class="steps-list" markdown>
 
 1. Navigate to your `sourcedata/sub-xx/bh/` folder.
-2. Locate the behavioral output files (`.mat` or `.log`) for each run.
+2. Locate the behavioural output files (`.mat` or `.log`) for each run.
 3. Create a corresponding `events.tsv` file for each run in the `BIDS/sub-xx/func/` folder.
 
 </div>
@@ -388,7 +388,7 @@ onset           duration        trial_type     event_id
 10.022209       0.0473259       building       building_image.png
 13.072346       0.0482089       face           face_image.png
 ```
-Event TSV files can also be generated from the .mat behavioral files created in each run when using the fMRI task template. Depending on your pipeline, one format may be more convenient to work with than the other. Below is an example script to create BIDS-compliant Event TSV files from the .mat behavioral files.
+Event TSV files can also be generated from the .mat behavioural files created in each run when using the fMRI task template. Depending on your pipeline, one format may be more convenient to work with than the other. Below is an example script to create BIDS-compliant Event TSV files from the .mat behavioural files.
 
 ??? example "createEventTSVFromMatlabFile.m"
     ```matlab  linenums="1"

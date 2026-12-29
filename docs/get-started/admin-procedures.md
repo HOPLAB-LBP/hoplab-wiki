@@ -6,7 +6,7 @@ On this page, we will specify the procedures for the most common administrative 
 
 ## Activate your KU Leuven account
 
-After enrollment or hiring, you’ll receive an activation email with a link in your private mailbox.
+After enrolment or hiring, you’ll receive an activation email with a link in your private mailbox.
 
 The email includes an activation code to set your password via [this link](https://account.kuleuven.be/activate). If you’ve been affiliated with the KU Leuven Association before, your previous password may still be active, and you won’t receive a new activation email. Check your spam folder if you can't find the activation email.
 
@@ -205,5 +205,5 @@ Parking spots at the **university hospital** (UZ Leuven campus Gasthuisberg) can
 - New tickets can be ordered by [Manou](https://www.kuleuven.be/wieiswie/en/person/00160497) and/or [Agna](https://www.kuleuven.be/wieiswie/en/person/00088446), by sending a purchase order to <toegangsbeheer@uzleuven.be>. You will need to pick up the tickets in UZ Leuven (dienst toegangsbeheer).
 
 <!--
-__TODO__: [Klara] Add a new section on PhD defense planning. Include: timeline, required forms, committee composition rules, the PhD book procedure, and the checklist adapted by Filippo for this faculty. Link to relevant KU Leuven doctoral school pages.
+__TODO__: [Klara] Add a new section on PhD defence planning. Include: timeline, required forms, committee composition rules, the PhD book procedure, and the checklist adapted by Filippo for this faculty. Link to relevant KU Leuven doctoral school pages.
 -->

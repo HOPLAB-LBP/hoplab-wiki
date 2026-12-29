@@ -125,7 +125,7 @@ This will:
     ```
 
 !!! warning "Defacing can sometimes fail"
-    pydeface may [remove brain tissue or leave facial features](https://neurostars.org/t/defacing-standard/18625) in rare cases, especially with [atypical populations or pediatric data](https://pmc.ncbi.nlm.nih.gov/articles/PMC8249889/). If pydeface fails on specific subjects, try [afni_refacer_run](https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/programs/@afni_refacer_run_sphx.html) (which [replaces rather than removes](https://neurostars.org/t/defacing-standard/18625) the face) on those subjects.
+    pydeface may [remove brain tissue or leave facial features](https://neurostars.org/t/defacing-standard/18625) in rare cases, especially with [atypical populations or paediatric data](https://pmc.ncbi.nlm.nih.gov/articles/PMC8249889/). If pydeface fails on specific subjects, try [afni_refacer_run](https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/programs/@afni_refacer_run_sphx.html) (which [replaces rather than removes](https://neurostars.org/t/defacing-standard/18625) the face) on those subjects.
 
 ### Step 3: Review participants.tsv
 

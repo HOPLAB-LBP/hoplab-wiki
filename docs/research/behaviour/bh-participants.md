@@ -143,7 +143,7 @@ For credit-based studies:
 
 The standard financial compensation indicated in the current EMS guidance is €10/hour, although exceptions may apply for high-effort or aversive studies (such as fMRI or EEG).
 
-Across NeuroSPACE, participant compensation was increased in October 2025 to **€15/hour for behavioral and EEG studies**, and to **€30/hour for fMRI studies**. If you are not sure, check your informed consent form for the correct compensation rate.
+Across NeuroSPACE, participant compensation was increased in October 2025 to **€15/hour for behavioural and EEG studies**, and to **€30/hour for fMRI studies**. If you are not sure, check your informed consent form for the correct compensation rate.
 
 ??? info " Detailed instructions for reimbursing participants"
 

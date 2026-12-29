@@ -10,7 +10,7 @@ This manual is based on the BioSemi EEG manual from the Cognitive Control in Con
 - **Always keep one battery charging.** Batteries can break if they are fully discharged (“deep discharge”), but there’s no risk of damage from overcharging.
 - **Never force connectors** into the system, always check orientation before plugging them in.
 - **Report low supplies or broken equipment.** Immediately inform the lab manager (currently [Klara Schevenels](https://www.kuleuven.be/wieiswie/nl/person/00116743)) if something appears broken or stock is running low (e.g., towels, Signa gel, shampoo, adhesive tape, interdental brushes, etc.).
-- **Keep the connectors dry.** During cleaning, only the caps and electrodes should get wet. To protect the connectors, cover them with theor protective caps immediately after unplugging the electrode sets and wrap them carefully in a towel or plastic bag.
+- **Keep the connectors dry.** During cleaning, only the caps and electrodes should get wet. To protect the connectors, cover them with their protective caps immediately after unplugging the electrode sets and wrap them carefully in a towel or plastic bag.
 - **Remove electrodes gently from the cap**, never pull on or bend the wires. The equipment is costly, so handle electrodes and other items with great care.
 - **Wash the electrodes immediately after use** by rinsing them with warm water (do not soak more than 10 mins). Do not scrub or use detergents on electrodes, only use mild disinfectant if absolutely necessary.
 - **Avoid using hot air for drying caps.** Caps can be washed with mild detergent, but dry them by towel and lay flat. If you need to speed-dry a wet cap, you may use a blow dryer—but only with cold air.
@@ -97,9 +97,9 @@ It is probably the first time for your participant to participate in an EEG expe
     ![Measuring head circumference](../../assets/eeg-acquisition-fig5.png)
 
 6. Place the cap on the participant's head: Spread both of your hands in the cap and ask the participant to hold the front part. Make sure both the ears and the label on the back stick out of the cap.
-7. Make sure the cap is properly centered by measuring whether A1 (Vertex) is in the center, i.e., halfway between the ears and halfway between the nasion and inion (see **Figure 6**). Adjust if necessary.
+7. Make sure the cap is properly centred by measuring whether A1 (Vertex) is in the center, i.e., halfway between the ears and halfway between the nasion and inion (see **Figure 6**). Adjust if necessary.
 
-    ![Centering the electrode cap](../../assets/eeg-acquisition-fig6.png)
+    ![Centring the electrode cap](../../assets/eeg-acquisition-fig6.png)
 
 8. Close the cap with the velcro straps under the chin. To avoid itching from the velcro, you can add a gauze pad underneath. Make sure that the participant is comfortable.
 9. Fill all electrode gaps with superconducting gel (see **Figure 7a**) in the following way:
@@ -112,7 +112,7 @@ It is probably the first time for your participant to participate in an EEG expe
     !!! tip "Tip"
         You may notice that you easily lose track of the gaps that you have already filled. It can help to come up with a system (e.g., start from the back, or if you are with two experimenters you can each start from a side and work your way to the middle).
 
-10. Carefully put the electrodes in the appropriate gaps (see **Figure 7b**). In the 128-channel system, the electrodes are divided over 4 sets of 32 electrodes (labeled with the letters A to D). When you are done, tape the electrodes to the participant's shoulder or the chair to avoid putting stress on the cables. At the very end, also apply the set with the DRL and CMS electrodes.
+10. Carefully put the electrodes in the appropriate gaps (see **Figure 7b**). In the 128-channel system, the electrodes are divided over 4 sets of 32 electrodes (labelled with the letters A to D). When you are done, tape the electrodes to the participant's shoulder or the chair to avoid putting stress on the cables. At the very end, also apply the set with the DRL and CMS electrodes.
 
     !!! warning "Important"
         Electrodes easily damage, so always handle them with great care. Do not put too much pressure when you insert the electrodes to avoid pushing gel downwards causing it to spread below the cap.
