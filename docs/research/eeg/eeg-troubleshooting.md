@@ -6,7 +6,9 @@ For urgent issues, please see the emergency contact information sheet in the EEG
 
 ## Troubleshooting EEG experiment design
 
-<!-- __PLACEHOLDER__: [Emily] Common issues when designing an EEG experiment. -->
+<!--
+__PLACEHOLDER__: Common issues when designing an EEG experiment.
+-->
 
 ## Common issues during EEG acquisition
 
@@ -20,11 +22,15 @@ For urgent issues, please see the emergency contact information sheet in the EEG
 
 ## Common issues in EEG preprocessing
 
-<!-- __PLACEHOLDER__: [Emily] Common issues in EEG preprocessing. -->
+<!--
+__PLACEHOLDER__: Common issues in EEG preprocessing.
+-->
 
 ## Further issues with EEG data and analyses
 
-<!-- __PLACEHOLDER__: [Emily] Further issues with EEG data and analyses. -->
+<!--
+__PLACEHOLDER__: Further issues with EEG data and analyses.
+-->
 
 <!--
 __TODO__: [Emily,Tim, Klara, anyone who likes] Complete with common issues.
