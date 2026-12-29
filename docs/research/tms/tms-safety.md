@@ -206,5 +206,5 @@ The following information and guidelines are from the [Epilepsy Foundation](http
 <!--
 __TODO__: [Matilda] List of medications that exclude participants (the protocol says such a list exists). The list is shared with Session procedure through includes/tms-exclusions.md. (Not asked yet.)
 __TODO__: [Matilda] Your mobile number is in the Safety Protocol but left out here because the wiki is public. Publish it, or put it in a private Teams document? (Not asked yet.)
-__TODO__: [Matilda] Possible slips kept verbatim, please check: "increasing the risk seizure"; "Sienna" (Siena); "If a person appears to be choking, turn them off" (turn them on their side?); "Flyer for editing Seizure"; "van der Velde et al., (2026" for ScienceDirect S2352250X25002003 (check year); missing full stop after "shortly after stimulation". (Not asked yet.)
+__TODO__: [Matilda] Possible slips kept verbatim, please check: "increasing the risk seizure"; "Sienna" (Siena); "If a person appears to be choking, turn them off" (turn them on their side?); "Flyer for editing Seizure"; missing full stop after "shortly after stimulation". (Not asked yet.)
 -->

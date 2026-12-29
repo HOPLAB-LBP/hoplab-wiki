@@ -91,10 +91,10 @@ Two computers are involved. The **ET PC** (SR Research calls it the Host PC) run
     -->
 
 ???+ steps "Calibrate"
-    1. Before starting **Smartbrain**, ensure the participant is in the optimal head position for calibration.
+    1. Before the first scan, ensure the participant is in the optimal head position for calibration.
     2. Check the settings once under **Set Options**: calibration type 9-point grid (HV9), random target order, auto-trigger pacing 1000 ms (manual, section 3.7). Return with **Previous Screen**.
     3. Press `C` to start calibration, and guide the participant to focus on the dots: ask them to look at the white spot in the middle of each target and to keep their head still.
-    4. When the word "stable" appears, press `SPACEBAR` 9 times for each point. In the manual, `ENTER` or `SPACEBAR` accepts the first fixation, and the other targets are then collected automatically; `M` switches to manual mode, where each point needs a key press, and `A` switches back. `Backspace` takes back the last point (manual, section 3.7).
+    4. When the word "stable" appears, press `SPACEBAR` to accept the point: 9 presses in all, one per point. A second press after the first point puts the calibration in manual mode, where each target waits for your key; if you press only once, the other targets are collected automatically at the pacing set in step 2 (`A` returns to automatic). `Backspace` takes back the last point (manual, section 3.7).
     5. Watch the crosses on the ET PC: for a 9-point calibration they should form three horizontal and three vertical lines. The result is graded **GOOD** (green) or **FAILED** (red). Press `ENTER` (or **Accept**) to accept it, or `ESC` to start again.
 
     <!--
@@ -203,9 +203,5 @@ Nothing below has been confirmed at MR11 yet. Check each point at the scanner du
 [nau]: https://matthiasnau.com/eye_tracking.html
 
 <!--
-__TODO__: [Andrea] Step "Set the pupil and corneal reflection thresholds" used to say "corneal reflex (CT)" (MR8 text); EyeLink calls it the corneal reflection (CR), now used on the page. Confirm. (Not asked yet.)
-__TODO__: [Andrea] Step "Calibrate" says "press SPACEBAR 9 times for each point" (MR8 text): the manual has one key press for the first point and automatic pacing after it, or one press per point in manual mode. Check the intended wording. (Not asked yet.)
-__TODO__: [Andrea] Step "Calibrate" mentions "Smartbrain": say what it is, or remove it. (Not asked yet.)
-__TODO__: [Andrea] Confirm the lab may reuse Matthias Nau's tips (the old eye-tracking index said permission was received; by whom, when?). (Not asked yet.)
 __TODO__: [Roos] Pilot at MR11 with Ron Peeters: report what differs from the MR8 steps and the list under "To check at MR11", and take the screenshots and photos listed in the hidden notes. (Pilot done before 2026-10-26; report not received yet.)
 -->

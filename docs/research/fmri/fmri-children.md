@@ -94,9 +94,9 @@ For each child, start on the stimulus PC the movie the child chose and your MATL
 Register the child as in [Register the participant at the console](fmri-procedure.md#register-the-participant-at-the-console). Details from the ROOTS protocol:
 
 - Note the child's height and weight (in the child's folder); the console needs them.
-- The patient list is on the left monitor. If the child is missing from it, call the MR2 desk (see the tip under [Register the participant at the console](fmri-procedure.md#register-the-participant-at-the-console)).
+- The patient list is on the left monitor. If the child is missing from it, call the registrations desk (see the tip under [Register the participant at the console](fmri-procedure.md#register-the-participant-at-the-console)).
 - The study number is usually among the last chosen options; otherwise find it via *Brain* › *FFPW*.
-- After the study number, ROOTS chose *Brain*, then *head-to-supine*.
+- After the study number, ROOTS chose *Brain*, then *Head First-Supine*.
 - During the scan, fill in the checklist per child: note anything unusual, any problems, and the order of the sequences you ran.
 
 If there are problems, call the MR2 desk (internal 45351).
@@ -210,9 +210,6 @@ Give the child a small present. Tell the parents that a diploma with a picture o
 <!--
 __TODO__: [Floor] Pre-reserved slots: the protocol mentions them for the MR8 agenda. Do they work the same way in the MR11 planning system? (Not asked yet.)
 __TODO__: [Floor] Data export: the protocol says "Data export; nu via UZ Leuven Cloud", while MR11 data normally reach RADXNAT automatically. Which route applies to children's studies, and how does the export work? (Not asked yet.)
-__TODO__: [Floor] A child missing from the patient list: the protocol says to call the MR2 desk so the order is reloaded; the procedure page says *New examination*. When is each one right? (Not asked yet.)
 __TODO__: [Ron] Evening and weekend scans: Floor's protocol says the second person "does not need to be an AOU, but must have followed the safety course"; the procedure page says two certified MR users (MRRUs) must be present after 6 pm and at the weekend. Which applies? (Not asked yet.)
-__TODO__: [Floor] The protocol writes the study comment as "Subject: sub-xx Session: sub-xx_ses-01" (a space after each colon), while the procedure page uses "Subject:sub-01 Session:sub-01_ses-01". Which is right? (Not asked yet.)
-__TODO__: [Floor] Patient orientation: the protocol says "head-to-supine". Is this the console option *Head First-Supine*? (Not asked yet.)
 __TODO__: [Floor] Put the Dutch script, the Zaza poster and the printable materials (sticker card, savanna pictures, movie sheet, diploma) in the lab's Teams folder, and link them here. (Not asked yet.)
 -->
