@@ -4041,6 +4041,59 @@
 <li><strong>Identify Good Quality Runs</strong>: Look for well-aligned images and minimal motion artifacts.</li>
 <li><strong>Decide on Regressors</strong>: Choose confounds like <strong>DVARS</strong>, <strong>FD</strong>, and <strong>CompCor</strong> components to include in your GLM.</li>
 </ul>
+<h5 id="how-much-head-motion-is-too-much">How much head motion is too much?<a class="headerlink" href="#how-much-head-motion-is-too-much" title="Permanent link">¶</a></h5>
+<p>In the lab we exclude whole runs for motion, and we set the limit in voxels. Past studies discarded a run when the head moved from one volume to the next by more than half a voxel (<a href="https://doi.org/10.1016/j.neuroimage.2017.12.013">Martens et al., 2018</a>: 1.25 mm) or by more than one voxel (<a href="https://doi.org/10.1016/j.neuroimage.2018.06.012">Bulthé et al., 2019</a>; <a href="https://doi.org/10.1162/jocn_a_01778">Duyck et al., 2021</a>). With the one-voxel limit, Bulthé et al. lost no run and Duyck et al. lost one. The chess study excluded no run for motion (<a href="https://doi.org/10.1038/s41467-026-74566-z">Costantino et al., 2026</a>).</p>
+<p>The motion that is left is handled in the first-level GLM. We add the six head-motion parameters, the FD column and the global signal as regressors, as in Costantino et al. (2026). This is the <code>{'HMP-6', 'FD', 'GS-1'}</code> set of <a href="fmri-glm.html#creating-confounds-files"><code>fMRIprepConfounds2SPM</code></a>.</p>
+<p>Where you set the limit is a trade-off: a stricter criterion gives cleaner data and removes more of it. Anything between half a voxel and one and a half voxels can be defended, and above one voxel you need strong reasons. Choose the strictest criterion that still keeps enough data. Losing about 20% of the data can be acceptable; if you lose 50%, the criterion is too strict. Participants who move more, such as older adults and patients, may need a more lenient one.</p>
+<p>The fMRIPrep report gives you the numbers to apply this, run by run, without extra code. In the BOLD summary of each run, the <strong>FD</strong> trace above the carpet plot is labelled with its maximum and its mean over the run, in mm (for example, <code>max: 0.958 • mean: 0.136</code>). FD is the movement of the head from one volume to the next (<a href="https://doi.org/10.1016/j.neuroimage.2011.10.018">Power et al., 2012</a>), so the maximum FD is the value to compare with a limit like the ones above.</p>
+<div class="steps-list">
+<ol>
+<li><strong>Look at every run first.</strong> Write down the mean and the maximum FD of each run of each participant, to see how motion is distributed in your sample and how many runs each possible limit would remove.</li>
+<li><strong>Check the mean FD and the carpet plot.</strong> A mean FD above half a voxel (1 mm with 2 mm voxels) is a bad sign, and the carpet plot of such a run usually shows abrupt changes across whole columns. Leave that run out.</li>
+<li><strong>Deal with single peaks.</strong> A few isolated peaks do not have to cost you the run. fMRIPrep marks every volume with an FD above 0.5 mm or a standardised DVARS above 1.5 as an outlier, and writes one <code>motion_outlier_XX</code> column for each of them in the confounds file. Add those columns to your GLM as regressors, or remove those volumes from the data before the analysis (censoring, also called scrubbing): both take just those volumes out.</li>
+</ol>
+</div>
+<p>Connectivity analyses are more sensitive to motion: they need a stricter criterion, and the bad volumes removed.</p>
+<details class="info">
+<summary>Thresholds used in the literature</summary>
+<p>Beyond the lab, there is no single accepted threshold. These are the criteria you will meet most often:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Data</th>
+<th>Criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fMRIPrep default</td>
+<td>Any</td>
+<td>A volume is an outlier if FD &gt; 0.5 mm or standardised DVARS &gt; 1.5.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.neuroimage.2013.08.048">Power et al., 2014</a></td>
+<td>Resting state</td>
+<td>Removing volumes with FD &gt; 0.5 mm is called lenient, with FD &gt; 0.2 mm strict.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1002/hbm.22307">Siegel et al., 2014</a></td>
+<td>Task fMRI</td>
+<td>Removing high-motion volumes helped at every threshold from 0.5 to 1.3 mm, most at FD &gt; 0.9 mm. At 0.3 mm too much data was lost.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1101/156380">Parkes et al., 2017</a></td>
+<td>Resting state</td>
+<td>Participants excluded with a mean FD &gt; 0.55 mm (lenient), or with a mean FD &gt; 0.25 mm, more than 20% of volumes above 0.2 mm, or any volume above 5 mm (strict). Their mean FD uses the Jenkinson formula, the <code>rmsd</code> column of fMRIPrep.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1101/2021.10.12.464075">Jones et al., 2021</a></td>
+<td>Task fMRI, several datasets</td>
+<td>No single threshold worked best for all datasets. Removing a modest share of volumes (1 to 2%) gave consistent gains; look at how much data a threshold removes.</td>
+</tr>
+</tbody>
+</table>
+</details>
 <div class="admonition question">
 <p class="admonition-title">What confound regressors should I use in my GLM?</p>
 <p>A common choice is to include at least the 6 Head Motion parameters, and optionally FD and Global Signal ad nuisance regressors in your GLM.  </p>
@@ -4379,7 +4432,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
     
-      <time class="md-source-file__time" datetime="2026-12-29T14:43:37+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 14:43:37 CET">December 29, 2026</span></time>
+      <time class="md-source-file__time" datetime="2026-12-29T14:45:34+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 14:45:34 CET">December 29, 2026</span></time>
     
   </span>
 
@@ -4400,7 +4453,7 @@
         
         
         
-          <a class="md-contributor" href="https://github.com/costantinoai" aria-label="Andrea Costantino, 89% of this page" style="--z: 2" data-name="Andrea Costantino" data-share="88.98%">
+          <a class="md-contributor" href="https://github.com/costantinoai" aria-label="Andrea Costantino, 89% of this page" style="--z: 2" data-name="Andrea Costantino" data-share="89.38%">
         
             <span class="md-contributor__face">
               
@@ -4419,7 +4472,7 @@
         
         
         
-          <a class="md-contributor" href="https://github.com/timmaniquet" aria-label="Tim Maniquet, 11% of this page" style="--z: 1" data-name="Tim Maniquet" data-share="11.02%">
+          <a class="md-contributor" href="https://github.com/timmaniquet" aria-label="Tim Maniquet, 11% of this page" style="--z: 1" data-name="Tim Maniquet" data-share="10.62%">
         
             <span class="md-contributor__face">
               
