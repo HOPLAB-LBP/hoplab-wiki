@@ -415,8 +415,10 @@ To overlay activations on a subject's anatomy:
 
 ---
 
-<!-- __PLACEHOLDER__: Add screenshots of key SPM GUI steps: (1) the "Specify 1st Level" interface with fields filled in, (2) the design matrix visualisation after specification, (3) the contrast definition dialog. -->
-<!-- __PLACEHOLDER__: Add a screenshot of the SPM Results interface showing how to set statistical thresholds (p-value, cluster extent) and view activation maps. -->
+<!--
+__PLACEHOLDER__: Add screenshots of key SPM GUI steps: (1) the "Specify 1st Level" interface with fields filled in, (2) the design matrix visualisation after specification, (3) the contrast definition dialog.
+__PLACEHOLDER__: Add a screenshot of the SPM Results interface showing how to set statistical thresholds (p-value, cluster extent) and view activation maps.
+-->
 
 ## Step 4: Second-Level (Group) Analysis
 

@@ -64,7 +64,9 @@ You can create spherical ROIs interactively using the MarsBaR toolbox within SPM
 !!! tip
     You can create multiple ROIs in sequence by repeating steps 2–7. For bilateral ROIs, create one ROI per hemisphere using mirrored X coordinates (e.g., `[-42 -54 -18]` and `[42 -54 -18]`).
 
-<!-- __PLACEHOLDER__: Add screenshots of the MarsBaR GUI dialogs: (1) ROI definition dialog, (2) coordinate entry, (3) radius selection, (4) save as image dialog. -->
+<!--
+__PLACEHOLDER__: Add screenshots of the MarsBaR GUI dialogs: (1) ROI definition dialog, (2) coordinate entry, (3) radius selection, (4) save as image dialog.
+-->
 
 ### Example: Creating Spherical ROIs with a Script
 
@@ -703,7 +705,7 @@ The sphere script saves its masks on the grid of the reference image, so they ca
                 contrastName = strcat(contrastName, ' - All Sessions');
                 t_con = get_contrast_by_name(model, contrastName);
                 if isempty(t_con)
-                    error('ContrastNotFound', 'Cannot find the contrast %s in the design; has it been estimated?', contrastName);
+                    error('loadTContrastImage:ContrastNotFound', 'Cannot find the contrast %s in the design; has it been estimated?', contrastName);
                 end
             end
 
@@ -712,7 +714,7 @@ The sphere script saves its masks on the grid of the reference image, so they ca
 
             % Verify the existence of the T contrast image file
             if ~exist(tConFname, 'file')
-                error('FileNotFound', 'Cannot find T image %s; has it been estimated?', tConFname);
+                error('loadTContrastImage:FileNotFound', 'Cannot find T image %s; has it been estimated?', tConFname);
             else
                 fprintf('T contrast image found: %s\n', tConFname);
             end
