@@ -74,8 +74,6 @@ screen resolution, response box setup, and config file structure.
 __TODO__: [Lab setup] Document correct PsychoPy settings for EEG, including timing delays
 and trigger configuration.
 
-__TODO__: [Lab setup] Document EOG recording setup and electrode placement.
-
 __TODO__: [Lab setup] Add a troubleshooting section for common errors (e.g., triggers not
 registering, USB serial connection failures, timing drift).
 

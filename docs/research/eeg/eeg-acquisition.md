@@ -122,12 +122,18 @@ It is probably the first time for your participant to participate in an EEG expe
 
     ![Applying gel and electrodes](../../assets/eeg-acquisition-fig7.png)
 
-11. Go into the EEG booth and let the participant sit in the right position for the experiment. Take off the protective caps from the electrode sets, double check their orientation and carefully connect them to the A/D box (see **Figure 8**). Make sure the participant sits comfortably to avoid them moving too much during the experiment. You can adjust the height of the chair and the chin rest if needed.
+11. If applicable: apply EOG eye electrodes. For these 4 flat electrodes, apply a sticker first and then a small amount of gel into the desired electrodes. If the participant sweats a lot, you can opt to first clean the face with an alcohol wipe. Then place the electrodes in order displayed below (see **Figure 7c**; a trick to remember: in the order as a cross symbol is performed). Placing the electrodes differently does not cause issues, but keep the placement in mind when converting the electrode activity to two-channel horizontal and vertical eye movement in preprocessing.
+
+    ![Applying the eye electrodes](../../assets/eeg-acquisition-fig7C.png)
+
+    Panel D: photo from [BioSemi](https://www.biosemi.com/flat_electrode.htm).
+
+12. Go into the EEG booth and let the participant sit in the right position for the experiment. Take off the protective caps from the electrode sets, double check their orientation and carefully connect them to the A/D box (see **Figure 8**). Make sure the participant sits comfortably to avoid them moving too much during the experiment. You can adjust the height of the chair and the chin rest if needed.
 
     ![Connecting the electrodes](../../assets/eeg-acquisition-fig8.png)
 
-12. In case the participant wears glasses, you can put them back on now.
-13. Turn the lights low (the light switch is near the door) and make sure the lightning is consistent across all of your participants. Do not lower the lights too much as a high contrast between the room and monitor increases the blinking frequency. During breaks, you might want to turn the lights up (to increase alertness) and ask the participant if they would like to drink some water (to decrease swallowing).
+13. In case the participant wears glasses, you can put them back on now.
+14. Turn the lights low (the light switch is near the door) and make sure the lightning is consistent across all of your participants. Do not lower the lights too much as a high contrast between the room and monitor increases the blinking frequency. During breaks, you might want to turn the lights up (to increase alertness) and ask the participant if they would like to drink some water (to decrease swallowing).
 
 </div>
 
