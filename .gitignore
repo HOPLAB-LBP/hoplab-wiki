@@ -13,4 +13,7 @@ local/
 /site
 /tasks
 
+# Python cache folders, written when the build hook in scripts/ runs
+__pycache__/
+
 CLAUDE.md
