@@ -3387,7 +3387,7 @@
 
 
 <h1 id="eeg-data-preprocessing">EEG data preprocessing<a class="headerlink" href="#eeg-data-preprocessing" title="Permanent link">¶</a></h1>
-<p>Following <a href="../eeg-acquisition.html">data acquisition</a>, you have obtained raw EEG data. Before you can analyse it, you need to clean it up and prepare it for analysis. This process is called <strong>preprocessing</strong>. On this page we will desmonstrate a lightweight workflow that you can adopt to preprocess your data. The input to this workflow is raw <code>.bdf</code> eeg data files, and the output is <code>.fif</code> epoch files.</p>
+<p>Following <a href="../eeg-acquisition.html">data acquisition</a>, you have obtained raw EEG data. Before you can analyse it, you need to clean it up and prepare it for analysis. This process is called <strong>preprocessing</strong>. On this page we will demonstrate a lightweight workflow that you can adopt to preprocess your data. The input to this workflow is raw <code>.bdf</code> eeg data files, and the output is <code>.fif</code> epoch files.</p>
 <p>We will use the <a href="https://mne.tools/stable/index.html"><code>mne-python</code></a> library to demonstrate in code how to run each step, but the logic can be replicated using other standard libraries.</p>
 <p>In this demo, the EEG data format is one single file, covering the whole EEG session. We will use the parameters included below (a good practice idea is to keep a separate file with all preprocessing parameters listed):</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
@@ -3418,7 +3418,7 @@
 <ol>
 <li>Your <strong>raw EEG data</strong> (files in <code>.bdf</code> format if you collected data with our BioSemi system), correctly placed in the <code>sourcedata</code> folder of your BIDS directory.</li>
 <li>Optional but recommended: your <strong>epoch metadata files</strong>. These should be simple data tables containing any relevant per-trial information you might need later to run your analyses (for instance data about key presses, accuracy, or stimulus file name). See the <a href="https://mne.tools/stable/auto_tutorials/epochs/30_epochs_metadata.html">mne documentation</a> for more.</li>
-<li>Optional: your <strong>events</strong> in external <code>.fif</code> files. Events can be extracte directly from the raw EEG data. You could have them as external files in case you need to fix them in any way (for instance, to correct for the trigger-photodiode delay). See the <a href="https://mne.tools/stable/auto_tutorials/raw/20_event_arrays.html">mne documentation</a> for more on this.</li>
+<li>Optional: your <strong>events</strong> in external <code>.fif</code> files. Events can be extracted directly from the raw EEG data. You could have them as external files in case you need to fix them in any way (for instance, to correct for the trigger-photodiode delay). See the <a href="https://mne.tools/stable/auto_tutorials/raw/20_event_arrays.html">mne documentation</a> for more on this.</li>
 <li>A per-subject list of <strong>bad channels</strong>. Before doing any preprocessing, have a look at your data and identify any bad channels that shouldn't be included in the analyses. Keep track of them in an external file for consistency.</li>
 </ol>
 <h3 id="1-load-your-data">1. Load your data<a class="headerlink" href="#1-load-your-data" title="Permanent link">¶</a></h3>
@@ -3511,7 +3511,7 @@
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># Add the selected indices to the exclusion list</span>
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">ica</span><span class="o">.</span><span class="n">exclude</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">eog_indices</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)]</span>
 </span></code></pre></div>
-<p>Once the components have been selected and added to the exclusion list, apply the exclusion onto the main copy. At this point the ICA copy has done its job and is not used anymore.</p>
+<p>Once the components have been selected and added to the exclusion list, apply the exclusion onto the main copy. At this point the ICA copy has done its job and is not used any more.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Apply the ICA onto the main copy</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">ica</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">main_copy</span><span class="p">)</span>
 </span></code></pre></div>
@@ -3577,7 +3577,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
     
-      <time class="md-source-file__time" datetime="2026-10-28T13:35:18+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 28, 2026 13:35:18 CET">October 28, 2026</span></time>
+      <time class="md-source-file__time" datetime="2026-12-29T11:59:26+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 11:59:26 CET">December 29, 2026</span></time>
     
   </span>
 
@@ -3598,7 +3598,7 @@
         
         
         
-          <a class="md-contributor" href="https://github.com/timmaniquet" aria-label="Tim Maniquet, 100% of this page" style="--z: 2" data-name="Tim Maniquet" data-share="99.56%">
+          <a class="md-contributor" href="https://github.com/timmaniquet" aria-label="Tim Maniquet, 99% of this page" style="--z: 2" data-name="Tim Maniquet" data-share="98.68%">
         
             <span class="md-contributor__face">
               
@@ -3607,7 +3607,7 @@
             </span>
             <span class="md-contributor__tip" aria-hidden="true">
               <span class="md-contributor__tip-name">Tim Maniquet</span>
-              <span class="md-contributor__tip-share">100%</span>
+              <span class="md-contributor__tip-share">99%</span>
             </span>
         </a>
       
@@ -3617,7 +3617,7 @@
         
         
         
-          <a class="md-contributor" href="https://github.com/costantinoai" aria-label="Andrea Costantino, &lt;1% of this page" style="--z: 1" data-name="Andrea Costantino" data-share="0.44%">
+          <a class="md-contributor" href="https://github.com/costantinoai" aria-label="Andrea Costantino, 1% of this page" style="--z: 1" data-name="Andrea Costantino" data-share="1.32%">
         
             <span class="md-contributor__face">
               
@@ -3626,7 +3626,7 @@
             </span>
             <span class="md-contributor__tip" aria-hidden="true">
               <span class="md-contributor__tip-name">Andrea Costantino</span>
-              <span class="md-contributor__tip-share">&lt;1%</span>
+              <span class="md-contributor__tip-share">1%</span>
             </span>
         </a>
       
