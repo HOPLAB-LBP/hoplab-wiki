@@ -229,7 +229,9 @@ jobs:
                               with open(page, encoding="utf-8", errors="replace") as f:
                                   if path in f.read() and built(page):
                                       pages.setdefault(built(page), label(page[len("docs/"):]) + f" (uses {label(path)})")
-              elif path.startswith(("docs/", "overrides/")) or path in ("mkdocs.yml", "mkdocs-ci.yml", "requirements.txt"):
+              # Styles, scripts, templates and settings reach every page; an image
+              # or download under docs/ only reaches the pages that use it.
+              elif path.startswith(("docs/stylesheets/", "docs/javascripts/", "overrides/")) or path in ("mkdocs.yml", "mkdocs-ci.yml", "requirements.txt"):
                   broad = True
 
           lines, shown = [], list(pages.items())[:15]
