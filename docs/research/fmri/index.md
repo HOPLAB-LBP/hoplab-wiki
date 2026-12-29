@@ -50,7 +50,7 @@ Welcome to the landing page for all things related to functional MRI (fMRI) in o
 
     The step-by-step workflow we use to pre-process and analyze fMRI data.
 
-    [:octicons-arrow-right-24: Start analyzing](analysis/index.md)
+    [:octicons-arrow-right-24: Start analysing](analysis/index.md)
 
 - :simple-github:{ .lg .middle } __fMRI Task__
 

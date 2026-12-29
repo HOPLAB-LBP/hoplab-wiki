@@ -579,7 +579,7 @@ It’s crucial to confirm the order of regressors in the design matrix before sp
 
     - **Ensures Correct Contrast Specification**: Mismatched contrasts can lead to incorrect interpretations of your data, as they might test unintended comparisons.
     - **Simplifies Troubleshooting**: If the results look unexpected, double-checking the regressor order is one of the first steps to identify potential issues in the GLM setup.
-    - **Consistency Across Sessions**: If you’re analyzing multiple runs or sessions, verifying regressor order ensures consistency across sessions, which is crucial for second-level analyses.
+    - **Consistency Across Sessions**: If you’re analysing multiple runs or sessions, verifying regressor order ensures consistency across sessions, which is crucial for second-level analyses.
 
 ### Visualizing and Saving Results
 

@@ -104,7 +104,7 @@ Note-taking can be done using e.g. Obsidian (in the open `.md` format) and inclu
 
 For research data organized in BIDS format, documentation should include:
 
-- Study description, data modalities (e.g. MRI, EEG, behavioral, eye-tracking, DNN), number and type of participants (including key inclusion/exclusion criteria), stimuli, acquisition parameters/protocol, main experimental conditions/tasks, preprocessing/analysis steps
+- Study description, data modalities (e.g. MRI, EEG, behavioural, eye-tracking, DNN), number and type of participants (including key inclusion/exclusion criteria), stimuli, acquisition parameters/protocol, main experimental conditions/tasks, preprocessing/analysis steps
 - BIDS-required metadata and sidecar files: dataset description, participant information, modality-specific metadata, event files, data dictionaries
 - Make sure that the documentation covers all data stages: raw data (ground truth), derived data from preprocessing, intermediate and final analysis outputs
 - A README in the root directory explaining folder structure, relationship between raw and derived data, essential vs optional/legacy files, important notes/remarks (e.g., missing files). This is the primary place for free-form notes ensuring that the dataset remains understandable to other humans (<-> machines)
@@ -130,12 +130,12 @@ For projects hosted on public (trusted) repositories, documentation should inclu
 
 ## In case of unfinished projects
 
-If you are a **PhD student** and your contract ends before your defense, you can contact your doctoral school to arrange a [minimal registration](https://icts.kuleuven.be/docs/at/oz/doctoraten/s/doctoraatsgegevens-extra-info/MRE). This allows you to keep access to key facilities (e-mail address, appearing on the who-is-who, a u-number to log in to KU Loket, [Limo](https://bib.kuleuven.be/english/collections-access-borrowing/access-to-e-resources/consulting-e-resources/consulting) and LIRIAS, and a personnel card with possible access to buildings), although you are not/no longer formally employed by KU Leuven (this is standard for FWO fellowships).  
+If you are a **PhD student** and your contract ends before your defence, you can contact your doctoral school to arrange a [minimal registration](https://icts.kuleuven.be/docs/at/oz/doctoraten/s/doctoraatsgegevens-extra-info/MRE). This allows you to keep access to key facilities (e-mail address, appearing on the who-is-who, a u-number to log in to KU Loket, [Limo](https://bib.kuleuven.be/english/collections-access-borrowing/access-to-e-resources/consulting-e-resources/consulting) and LIRIAS, and a personnel card with possible access to buildings), although you are not/no longer formally employed by KU Leuven (this is standard for FWO fellowships).  
 
 A **minimal registration** can also be used to:
 
 - Give [**EEA citizens**](https://admin.kuleuven.be/mykuleuven/en/theme/international/going-abroad-practical-aspects/eea-countries) a u-number to access certain KU Leuven tools (for 1 year).
-- Give [**non-EEA citizens**](https://admin.kuleuven.be/mykuleuven/en/theme/international/going-abroad-practical-aspects/eea-countries) who are not residing in Belgium (anymore) access to (parts of) the KU Leuven network via [VPN for externals](https://icts.kuleuven.be/sc/english/netinter/VPN-for-external-users) (for 6 months, extendable once).
+- Give [**non-EEA citizens**](https://admin.kuleuven.be/mykuleuven/en/theme/international/going-abroad-practical-aspects/eea-countries) who are not residing in Belgium (any more) access to (parts of) the KU Leuven network via [VPN for externals](https://icts.kuleuven.be/sc/english/netinter/VPN-for-external-users) (for 6 months, extendable once).
 - Note that in both cases, there are no extra facilities such as keeping your e-mail address, etc. (see above). See [this page](https://admin.kuleuven.be/sab/od/intranet/minimale_registratie.html#autotoc-item-autotoc-3) for more information on how to request this.
 
 If additional affiliation is needed, you can discuss with your PI to continue working for KU Leuven under a [**volunteer researcher contract**](https://admin.kuleuven.be/personeel/intranet/statuten/vrijwillig-wetenschappelijk-medewerker) (min. 10%):

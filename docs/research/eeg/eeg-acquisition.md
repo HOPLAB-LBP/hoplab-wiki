@@ -97,9 +97,9 @@ It is probably the first time for your participant to participate in an EEG expe
     ![Measuring head circumference](../../assets/eeg-acquisition-fig5.png)
 
 6. Place the cap on the participant's head: Spread both of your hands in the cap and ask the participant to hold the front part. Make sure both the ears and the label on the back stick out of the cap.
-7. Make sure the cap is properly centered by measuring whether A1 (Vertex) is in the center, i.e., halfway between the ears and halfway between the nasion and inion (see **Figure 6**). Adjust if necessary.
+7. Make sure the cap is properly centred by measuring whether A1 (Vertex) is in the center, i.e., halfway between the ears and halfway between the nasion and inion (see **Figure 6**). Adjust if necessary.
 
-    ![Centering the electrode cap](../../assets/eeg-acquisition-fig6.png)
+    ![Centring the electrode cap](../../assets/eeg-acquisition-fig6.png)
 
 8. Close the cap with the velcro straps under the chin. To avoid itching from the velcro, you can add a gauze pad underneath. Make sure that the participant is comfortable.
 9. Fill all electrode gaps with superconducting gel (see **Figure 7a**) in the following way:
@@ -112,7 +112,7 @@ It is probably the first time for your participant to participate in an EEG expe
     !!! tip "Tip"
         You may notice that you easily lose track of the gaps that you have already filled. It can help to come up with a system (e.g., start from the back, or if you are with two experimenters you can each start from a side and work your way to the middle).
 
-10. Carefully put the electrodes in the appropriate gaps (see **Figure 7b**). In the 128-channel system, the electrodes are divided over 4 sets of 32 electrodes (labeled with the letters A to D). When you are done, tape the electrodes to the participant's shoulder or the chair to avoid putting stress on the cables. At the very end, also apply the set with the DRL and CMS electrodes.
+10. Carefully put the electrodes in the appropriate gaps (see **Figure 7b**). In the 128-channel system, the electrodes are divided over 4 sets of 32 electrodes (labelled with the letters A to D). When you are done, tape the electrodes to the participant's shoulder or the chair to avoid putting stress on the cables. At the very end, also apply the set with the DRL and CMS electrodes.
 
     !!! warning "Important"
         Electrodes easily damage, so always handle them with great care. Do not put too much pressure when you insert the electrodes to avoid pushing gel downwards causing it to spread below the cap.

@@ -1,14 +1,14 @@
 # Research at the Hoplab
 
-Welcome to the central hub for all research activities at Hoplab. This page serves as your gateway to our research methodologies, data analysis procedures, and resources. Whether you're involved in behavioral studies, EEG, eye-tracking, or fMRI, you'll find the essential guidelines and workflows here.
+Welcome to the central hub for all research activities at Hoplab. This page serves as your gateway to our research methodologies, data analysis procedures, and resources. Whether you're involved in behavioural studies, EEG, eye-tracking, or fMRI, you'll find the essential guidelines and workflows here.
 
 <div class="grid cards" markdown>
 
-- :octicons-person-24:{ .lg .middle } __Behavioral research__
+- :octicons-person-24:{ .lg .middle } __Behavioural research__
 
     ---
 
-    Explore our experimental setups, participant management, and best practices for conducting behavioral research.
+    Explore our experimental setups, participant management, and best practices for conducting behavioural research.
 
     [:octicons-arrow-right-24: Learn more](behaviour/index.md)
 
@@ -16,7 +16,7 @@ Welcome to the central hub for all research activities at Hoplab. This page serv
 
     ---
 
-    Access coding guides, scripts, and resources for various research tools, including fMRI and behavioral experiments.
+    Access coding guides, scripts, and resources for various research tools, including fMRI and behavioural experiments.
 
     [:octicons-arrow-right-24: View coding resources](coding/index.md)
 
@@ -32,7 +32,7 @@ Welcome to the central hub for all research activities at Hoplab. This page serv
 
     ---
 
-    Find protocols, analysis workflows, and tips for conducting and analyzing EEG studies in the lab.
+    Find protocols, analysis workflows, and tips for conducting and analysing EEG studies in the lab.
 
     [:octicons-arrow-right-24: Access EEG resources](eeg/index.md)
 

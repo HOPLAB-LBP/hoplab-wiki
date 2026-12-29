@@ -185,7 +185,7 @@ Using breakpoints and Spyder's debugging tools allows you to:
 - **Use the Variable Explorer** for a visual overview of complex data structures.
 - **Run quick checks** in the IPython console for on-the-fly validation.
 
-These tools are crucial for identifying and fixing bugs in your scripts, whether you're working with simple calculations or more complex data processing tasks. By mastering them, you'll save time and gain deeper insights into your code's behavior.
+These tools are crucial for identifying and fixing bugs in your scripts, whether you're working with simple calculations or more complex data processing tasks. By mastering them, you'll save time and gain deeper insights into your code's behaviour.
 
 !!! tip "Best practices for debugging"
     - **Use breakpoints strategically**: Place breakpoints at critical points in your code to verify data at those stages.
@@ -315,7 +315,7 @@ The **Go to definition** feature allows you to quickly jump to where a function,
 
 ### Inspecting objects
 
-Spyder's object inspection feature allows you to explore the attributes and methods of objects directly within the editor. This is particularly useful when working with unfamiliar libraries or custom classes, as it enables you to see what functions or properties are available and how to use them. This feature can be a lifesaver when you encounter a function with unclear parameters or complex behavior.
+Spyder's object inspection feature allows you to explore the attributes and methods of objects directly within the editor. This is particularly useful when working with unfamiliar libraries or custom classes, as it enables you to see what functions or properties are available and how to use them. This feature can be a lifesaver when you encounter a function with unclear parameters or complex behaviour.
 
 - **How to use**: Select an object or function in the editor and press:
   - **Windows/Linux**: `Ctrl + I`

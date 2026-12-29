@@ -1,6 +1,6 @@
 # fMRI Analysis Overview
 
-This section of the wiki provides a comprehensive guide for analyzing fMRI data. Follow the steps below to ensure smooth data processing, from environment setup to advanced multi-variate pattern analysis (MVPA).
+This section of the wiki provides a comprehensive guide for analysing fMRI data. Follow the steps below to ensure smooth data processing, from environment setup to advanced multi-variate pattern analysis (MVPA).
 
 ---
 

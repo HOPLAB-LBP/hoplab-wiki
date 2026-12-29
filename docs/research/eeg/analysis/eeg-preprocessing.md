@@ -165,7 +165,7 @@ eog_indices = input(f'Indices of the ICs to exclude for {sub} (comma-separated, 
 ica.exclude = [int(idx) for idx in eog_indices.split(',')]
 ```
 
-Once the components have been selected and added to the exclusion list, apply the exclusion onto the main copy. At this point the ICA copy has done its job and is not used anymore.
+Once the components have been selected and added to the exclusion list, apply the exclusion onto the main copy. At this point the ICA copy has done its job and is not used any more.
 
 ```python
 # Apply the ICA onto the main copy

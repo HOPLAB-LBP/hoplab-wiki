@@ -273,7 +273,7 @@ In our lab, we apply an additional refinement step to **Region of Interest (ROI)
 For instance, suppose we want to perform an MVPA to determine if we can distinguish between *Female* and *Male* faces in the **Fusiform Face Area (FFA)**. Here’s how we might set up the analysis:
 
 ???+ steps "Create an Initial ROI Mask"
-    - First, we create a NIfTI file with values of 1 in the FFA region and 0 elsewhere. This mask can be created either anatomically (using an atlas) or by defining a spherical mask centered on FFA coordinates.
+    - First, we create a NIfTI file with values of 1 in the FFA region and 0 elsewhere. This mask can be created either anatomically (using an atlas) or by defining a spherical mask centred on FFA coordinates.
 
 ???+ steps "Run a First-Level Analysis to Identify Activation in the ROI"
     - In **SPM**, perform a First-Level analysis to obtain significant activation for a relevant contrast, such as *Faces vs. Objects*. This will produce a **t-map** that indicates the t values of all voxels for the given contrast.
