@@ -71,7 +71,7 @@ Then see [what happens next](#after-you-open-a-pull-request).
 ??? info "What the checks look at"
     | Check | What it does |
     |-------|--------------|
-    | **Spell check** | Catches typos. If it flags a real word (a name or a technical term), add it to `_typos.toml`. |
+    | **Spell check** | Catches typos and American spellings: the wiki uses British English (behaviour, analyse). If it flags a real word (a name or a technical term), add it to `cspell-words.txt`. |
     | **Markdown lint** | Checks that the formatting is consistent (heading style, bullets, spacing). |
     | **MkDocs build** | Builds the whole site and fails on broken links, missing pages or configuration errors. |
     | **MkDocs syntax** | Catches content that would quietly render wrong, such as tab or box content that is not indented enough. |

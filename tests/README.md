@@ -22,7 +22,7 @@ jobs:
 `pr-checks.yml`
 
 - this is the main PR-facing docs QA workflow
-- it runs the actual checks we care about on docs changes: typos,
+- it runs the actual checks we care about on docs changes: spelling,
   markdownlint, yamllint, link checking, MkDocs build checks, and the custom
   MkDocs syntax checks
 - it also runs the safe autofix steps and posts the PR report
