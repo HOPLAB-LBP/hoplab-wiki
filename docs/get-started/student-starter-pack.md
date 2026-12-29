@@ -93,7 +93,7 @@ This section contains some foundational papers to give you some background on th
 
 - More recent examples in the lab include [Ritchie et al. 2021](https://www.jneurosci.org/content/41/33/7103.abstract) and [Yargholi & Op de Beeck 2023](https://www.jneurosci.org/content/43/16/2960.abstract).
 
-- The foundational paper by [Kriegeskorte et al 2008](https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/neuro.06.004.2008/full) introduced the use of representational similarity analysis ([RSA](https://dartbrains.org/content/RSA.html)) to compare representations across brains, species, models and more. The lab's how-to is [Multivariate analysis - Python](../research/fmri/analysis/fmri-mvpa-python.md).
+- The foundational paper by [Kriegeskorte et al 2008](https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/neuro.06.004.2008/full) introduced the use of representational similarity analysis ([RSA](https://dartbrains.org/RSA/)) to compare representations across brains, species, models and more. The lab's how-to is [Multivariate analysis - Python](../research/fmri/analysis/fmri-mvpa-python.md).
 
 <!-- Here is a bunch of studies using a mix of neuroimaging, smart stimulus sets and multivariate analyses:
 - [Cichy, Pantazis & Oliva (2014)](https://www.nature.com/articles/nn.3635)

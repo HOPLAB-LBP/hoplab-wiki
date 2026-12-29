@@ -301,8 +301,6 @@ If you need higher-fidelity, **subject-specific** ROIs — for instance, when ru
     2. Maps each label from `fsaverage` to the subject's native surface using FreeSurfer's `mri_label2vol` or similar tools.
     3. Transforms the resulting ROIs into the volumetric spaces used by your analysis (e.g., T1w, MNI).
 
-    See the top of the script file for usage notes. An example implementation can be found in the [chess-expertise-2025 repository](https://github.com/costantinoai/chess-expertise-2025).
-
 ---
 
 ## Atlas Resources and Functional Databases
