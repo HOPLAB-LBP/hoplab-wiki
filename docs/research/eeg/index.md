@@ -46,6 +46,14 @@ In Hoplab, we typically set up experiments for multivariate EEG ("Representation
 
     [:octicons-arrow-right-24: Preprocess your data](analysis/eeg-preprocessing.md)
 
+  - :octicons-tools-24:{ .lg .middle } __EEG Troubleshooting__
+
+    ---
+
+    Overvieuw of common issues in EEG setup, acquisition, and data processing. 
+
+    [:octicons-arrow-right-24: Help!](eeg-troubleshooting.md)
+
 </div>
 
 <!--
