@@ -50,7 +50,7 @@ In Hoplab, we typically set up experiments for multivariate EEG ("Representation
 
     ---
 
-    Overvieuw of common issues in EEG setup, acquisition, and data processing. 
+    Overvieuw of common issues in EEG setup, acquisition, and data processing.
 
     [:octicons-arrow-right-24: Help!](eeg-troubleshooting)
 
