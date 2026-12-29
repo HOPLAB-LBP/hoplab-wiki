@@ -2,7 +2,7 @@
 
 !!! info "Which approval do you need?"
 
-    This page covers the **SMEC** pathway for behavioral research not involving medical procedures. For fMRI studies, patient studies, or TMS/tDCS research, see [EC onderzoek](MEC.md) instead. Check the [ethics overview](index.md) for more information.
+    This page covers the **SMEC** pathway for behavioural research not involving medical procedures. For fMRI studies, patient studies, or TMS/tDCS research, see [EC onderzoek](MEC.md) instead. Check the [ethics overview](index.md) for more information.
 
 SMEC evaluates research on human subjects that is not related to health science practices or includes medical or pharmacological procedures. You can find all documents and guidance for your application [here](https://research.kuleuven.be/en/integrity-ethics/ethics/committees/smec/documents-and-guidance-for-your-application).
 

@@ -54,7 +54,7 @@ The [Hoplab](https://www.hoplab.be/) is part of the larger [NeuroSPACE consortiu
 
     ---
 
-    Methodologies for behavioral experiments
+    Methodologies for behavioural experiments
 
     [:octicons-arrow-right-24: Learn more](research/behaviour/index.md)
 

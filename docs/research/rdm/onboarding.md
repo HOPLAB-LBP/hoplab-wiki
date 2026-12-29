@@ -35,7 +35,7 @@ You can follow the checklist step by step below or [download a personal copy](ht
     | Task | Information | Done |
     |------|-------------|------|
     | Get [ethical approval](../ethics/index.md#general-information) (if needed) | Don't forget to update our [ethics tracker](../ethics/index.md#ethics-tracker) | ☐ |
-    | Fulfill e-learning *GDPR and privacy in research* | [Link](https://admin.kuleuven.be/privacy/en/studpers/index) to e-learning | ☐ |
+    | Fulfil e-learning *GDPR and privacy in research* | [Link](https://admin.kuleuven.be/privacy/en/studpers/index) to e-learning | ☐ |
     | Obtain your GCP certificate and upload it [here](https://kuleuven.sharepoint.com/:f:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/Ethical%20applications/GCP?d=wd7ef0bd74e6c4f508c3bdd76ed00a66c&csf=1&web=1&e=yD6tVt) | Link to e-learning for [staff](https://gbiomed.kuleuven.be/english/ctc/intern/ctc-academy/ich-gcp-e6-r2-training-certification) and [students](https://globalhealthtrainingcentre.tghn.org/ich-good-clinical-practice/) | ☐ |
     | Make sure you know [how to handle confidential info](./SOPs.md) | ICFs, contact info, pseudonymization keys, etc. | ☐ |
     | Get to know our [participant database](https://forms.office.com/Pages/ResponsePage.aspx?id=m1hzOUCetU6ADrC2OD0WIZquopqLrtBFjNZoWiO2ApRUNFdCTzlBM1AxTTBMRENONjNHNzFYTjEwOS4u) (healthy adults) | Contact [Silke](https://www.kuleuven.be/wieiswie/nl/person/00170487) or [Klara](https://www.kuleuven.be/wieiswie/en/person/00116743) if you need participants| ☐ |
@@ -45,7 +45,7 @@ You can follow the checklist step by step below or [download a personal copy](ht
     |------|-------------|------|
     | Activate your Matlab license (if applicable) | Find more information [here](../../get-started/computer-setup.md#installing-matlab) | ☐ |
     | Read about [good coding practices](../coding/index.md) | See also the [Hoplab Github](https://github.com/HOPLAB-LBP) | ☐ |
-    | How to get started: behavioral study | Find guidance [here](../behaviour/index.md) | ☐ |
+    | How to get started: behavioural study | Find guidance [here](../behaviour/index.md) | ☐ |
     | How to get started: EEG study | Find guidance [here](../eeg/index.md) | ☐ |
     | How to get started: fMRI study | Find guidance [here](../fmri/index.md) | ☐ |
 

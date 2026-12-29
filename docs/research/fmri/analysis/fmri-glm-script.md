@@ -205,7 +205,7 @@ myVar = setup_variable(10, 5);
 
 Once you have a general understanding of using the SPM GUI and `matlabbatch` scripting, you’re ready to try more advanced scripting techniques. This final section provides a complete example script that integrates everything covered so far. Specifically, the script below:
 
-- Sets up essential parameters and paths for analyzing fMRI data,
+- Sets up essential parameters and paths for analysing fMRI data,
 - Loads event and confound files for each run,
 - Specifies, estimates, and applies contrasts for a General Linear Model (GLM) in SPM,
 - Saves the final model and a copy of the script for reproducibility.

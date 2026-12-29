@@ -1,6 +1,6 @@
 # Experimental setup for behavioural studies
 
-Here, you'll find resources and instructions for designing and conducting both online and in-person behavioral experiments. Whether you're setting up a study on Pavlovia or preparing an in-person session, you'll find useful information to get started.
+Here, you'll find resources and instructions for designing and conducting both online and in-person behavioural experiments. Whether you're setting up a study on Pavlovia or preparing an in-person session, you'll find useful information to get started.
 
 <div class="grid cards" markdown>
 
@@ -8,7 +8,7 @@ Here, you'll find resources and instructions for designing and conducting both o
 
     ---
 
-    Instructions for designing and deploying online behavioral experiments designed with __Psychopy__ on Pavlovia, including steps for setup, participant interaction, and data management.
+    Instructions for designing and deploying online behavioural experiments designed with __Psychopy__ on Pavlovia, including steps for setup, participant interaction, and data management.
 
     [:octicons-arrow-right-24: View Psychopy guide](pavlovia-psychopy.md)
 
@@ -16,7 +16,7 @@ Here, you'll find resources and instructions for designing and conducting both o
 
     ---
 
-    Instructions for designing and deploying online behavioral experiments designed with __jsPsych__ on Pavlovia. Optimal workflow, testing and publishing, including links to relevant resources.
+    Instructions for designing and deploying online behavioural experiments designed with __jsPsych__ on Pavlovia. Optimal workflow, testing and publishing, including links to relevant resources.
 
     [:octicons-arrow-right-24: View jsPsych guide](pavlovia-jspsych.md)
 
@@ -24,7 +24,7 @@ Here, you'll find resources and instructions for designing and conducting both o
 
     ---
 
-    Information on conducting in-person behavioral studies, from setting up equipment to managing participants and data collection.  
+    Information on conducting in-person behavioural studies, from setting up equipment to managing participants and data collection.  
 
     [:octicons-arrow-right-24: View on-site guide](bh-onsite.md)
 

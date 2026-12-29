@@ -63,7 +63,7 @@ Pavlovia supports standard video formats, such as **.mp4**. If your videos are i
 ### Text stimuli
 
 - **WrapWidth**: If the text doesn't fit on the screen, increase the **WrapWidth** under the Advanced tab. WrapWidth defines the maximum width at which text wraps to a new line.
-- **Centering text**: To center text, add the following JavaScript code snippet in a JS-only code chunk:
+- **Centring text**: To centre text, add the following JavaScript code snippet in a JS-only code chunk:
 
     ```javascript
     name_text.setAlignHoriz('center');

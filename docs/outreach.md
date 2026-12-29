@@ -10,7 +10,7 @@ There are different types of lab meetings that happen throughout the academic ye
 
 === "Individual update"
 
-    On a rotation basis, each lab member is assigned with a slot and is in charge of the presentation. On this occasion, you can present an update on your research, an interesting/relevant paper for a Journal Club (JC), or other important topics (practicing an upcoming talk or interview, for example).
+    On a rotation basis, each lab member is assigned with a slot and is in charge of the presentation. On this occasion, you can present an update on your research, an interesting/relevant paper for a Journal Club (JC), or other important topics (practising an upcoming talk or interview, for example).
 
 === "Quick updates"
 

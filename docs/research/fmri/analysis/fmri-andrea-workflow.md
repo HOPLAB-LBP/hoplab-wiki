@@ -10,7 +10,7 @@ The full code is available in the [chess-expertise-2025 GitHub repository](https
 
 ### 1. Collecting raw data at the hospital
 
-The first thing you do after a scanning session is collect the data from the hospital computers: fMRI scans (DICOMs), behavioral log files, and — in this study — eye-tracking recordings. Before anything leaves the hospital, you anonymize all filenames to remove any personal identifiers. The raw files are then organized into a `sourcedata/` folder with separate subfolders for each data type (`nifti/`, `bh/`, `et/`).
+The first thing you do after a scanning session is collect the data from the hospital computers: fMRI scans (DICOMs), behavioural log files, and — in this study — eye-tracking recordings. Before anything leaves the hospital, you anonymize all filenames to remove any personal identifiers. The raw files are then organized into a `sourcedata/` folder with separate subfolders for each data type (`nifti/`, `bh/`, `et/`).
 
 For the practical details of what happens in the scanning room, see [Scanning procedure](../fmri-procedure.md). For how to organize your raw data, see [General information](fmri-general.md).
 
@@ -21,7 +21,7 @@ For the practical details of what happens in the scanning room, see [Scanning pr
 With raw data in hand, the next step is converting it all into a standardized [BIDS](https://bids.neuroimaging.io/) structure. This involves three conversions:
 
 - **fMRI data**: Use `dicm2nii` in MATLAB to convert DICOMs to NIfTI files and generate JSON sidecars. For the first subject, you create template JSON files; subsequent subjects reuse those templates.
-- **Behavioral data**: A custom script (`script02`) parses the `.mat` log files from the task and produces `events.tsv` files with `onset`, `duration`, and `trial_type` columns.
+- **Behavioural data**: A custom script (`script02`) parses the `.mat` log files from the task and produces `events.tsv` files with `onset`, `duration`, and `trial_type` columns.
 - **Eye-tracking data**: EDF files from the EyeLink system are converted to ASC format using the EyeLink API, then organized following the (still draft) BEP020 convention.
 
 After conversion, always run the [BIDS Validator](https://bids-standard.github.io/bids-validator/) to catch any issues.

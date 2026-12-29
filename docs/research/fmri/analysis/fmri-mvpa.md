@@ -148,13 +148,13 @@ plot_activation_heatmap(ds, labelNames, roiName, outDir);
 
 We use a simple Linear Discriminant Analysis (**LDA**) classifier with cross-validation to decode category information.
 
-The central idea is that **if differences between categories are present, the classifier will be able to pick that signal up**. When we use an MVPA classifier to brain data, we are testing whether the neural patterns (represented as voxel activity) for different categories contain distinct, systematic differences. If the brain region being analyzed encodes information about the categories in its activity patterns, the classifier will achieve accuracy above chance.
+The central idea is that **if differences between categories are present, the classifier will be able to pick that signal up**. When we use an MVPA classifier to brain data, we are testing whether the neural patterns (represented as voxel activity) for different categories contain distinct, systematic differences. If the brain region being analysed encodes information about the categories in its activity patterns, the classifier will achieve accuracy above chance.
 
 ![brain pattern svm](../../../assets/fmri_mvpa_brain_patterns_svm.png)
 
 In other words, the classifier looks at the activity from multiple voxels and tries to **find consistent differences between patterns** for different categories (e.g., cats vs. dogs). If those patterns are different enough, the classifier can "learn" to predict the category based on the brain activity by identifying separable representations in a high-dimensional space of neural activity.
 
-This works because the brain encodes information about what we see in these patterns—like a unique "signature" for each category. If the classifier succeeds, it shows that the brain region we're analyzing contains information relevant to distinguishing those categories.
+This works because the brain encodes information about what we see in these patterns—like a unique "signature" for each category. If the classifier succeeds, it shows that the brain region we're analysing contains information relevant to distinguishing those categories.
 
 #### Steps
 

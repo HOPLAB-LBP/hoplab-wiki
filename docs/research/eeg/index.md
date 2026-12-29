@@ -28,7 +28,7 @@ In Hoplab, we typically set up experiments for multivariate EEG ("Representation
 
     Analysis workflow for EEG data.
 
-    [:octicons-arrow-right-24: Start analyzing](eeg-analysis.md)
+    [:octicons-arrow-right-24: Start analysing](eeg-analysis.md)
 
 - :simple-github:{ .lg .middle } __Create an EEG task__
 

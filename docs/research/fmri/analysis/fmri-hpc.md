@@ -120,7 +120,7 @@ du -h $VSC_DATA
 
 Where `-h` means "human-readable" (e.g., in GB or MB, add `-s` - "summary" for the total size).
 
-If you find your storage full, it is a good idea to **clean up** the files you won't need anymore, as well as the data you've already downloaded locally. In general, it is best not to consider the HPC as a long-term storage solution.
+If you find your storage full, it is a good idea to **clean up** the files you won't need any more, as well as the data you've already downloaded locally. In general, it is best not to consider the HPC as a long-term storage solution.
 
 ---
 
@@ -393,7 +393,7 @@ This will auto-refresh every second and is very helpful to track live progress.
 
 To exit the `watch` session Press `Ctrl+Z`.
 
-## 8. Canceling a Job
+## 8. Cancelling a Job
 
 If you want to stop a running or pending job you need to provide the cluster name (defaults to Genius), and the unique `<jobID>`, e.g.:
 

@@ -1,7 +1,7 @@
 # Filing your study with the Ethical Committee UZ/KU Leuven
 
 !!! info "Which approval do you need?"
-    This page covers the **EC onderzoek (Medical Ethics Committee)** pathway, required for fMRI studies, patient studies, UZ Leuven studies, and TMS/tDCS research. For behavioral studies not involving medical procedures, see [SMEC](SMEC.md) instead. Check the [ethics overview](index.md) for more information.
+    This page covers the **EC onderzoek (Medical Ethics Committee)** pathway, required for fMRI studies, patient studies, UZ Leuven studies, and TMS/tDCS research. For behavioural studies not involving medical procedures, see [SMEC](SMEC.md) instead. Check the [ethics overview](index.md) for more information.
 
 The EC Research UZ/KU Leuven evaluates research that falls within the scope of the Belgian law of 7 May 2004 on Experiments on Human Beings (the ‘Human Experiments Act’).
 

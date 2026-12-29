@@ -53,7 +53,7 @@ Kickstart your (f)MRI learning journey by engaging in the following key activiti
     - **Get involved**:  
       Interested in participating in an (f)MRI study? Discover ongoing studies within our faculty by visiting [this Facebook page](https://www.facebook.com/ExperimentKUL/) or by following [this page](http://twitter.com/experimentkul) on X (formerly Twitter). To sign up for a study, simply register through the faculty's [Experiment Management System](https://psykuleuven.sona-systems.com/Default.aspx?ReturnUrl=%2f) (EMS).
     - **What to expect**:  
-      As a participant in an (f)MRI study, you'll contribute valuable research data by getting your brain scanned. This is a unique opportunity to gain firsthand experience in how (f)MRI studies are conducted.
+      As a participant in an (f)MRI study, you'll contribute valuable research data by getting your brain scanned. This is a unique opportunity to gain first-hand experience in how (f)MRI studies are conducted.
 
 ## Before you start
 

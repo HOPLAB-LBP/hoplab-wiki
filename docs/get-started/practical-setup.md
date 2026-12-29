@@ -20,7 +20,7 @@ You can get a phone from [Manou](https://www.kuleuven.be/wieiswie/en/person/0016
 
 ## Kitchen
 
-All members of Hoplab have access to the LBP kitchen (shared with the labs of [Bram](https://www.kuleuven.be/wieiswie/nl/person/00035504), [Rudi](https://www.kuleuven.be/wieiswie/nl/person/00043549), and [Markus](https://www.kuleuven.be/wieiswie/nl/person/00140784)). The kitchen is located in PSI 02.53 and has a fridge, coffee machine, kettle, microwave and diswasher.
+All members of Hoplab have access to the LBP kitchen (shared with the labs of [Bram](https://www.kuleuven.be/wieiswie/nl/person/00035504), [Rudi](https://www.kuleuven.be/wieiswie/nl/person/00043549), and [Markus](https://www.kuleuven.be/wieiswie/nl/person/00140784)). The kitchen is located in PSI 02.53 and has a fridge, coffee machine, kettle, microwave and dishwasher.
 
 There is a rotation system (hanging in the kitchen) indicating two people every week who are responsible to clean the kitchen.
 

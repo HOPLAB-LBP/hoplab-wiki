@@ -222,8 +222,8 @@ To make yourself a test case: give yourself a row in `emails` with an ID that ex
 1. Select **`installReminderTrigger`** in the function dropdown and click **Run** once. This schedules the reminder check to run automatically every day (e.g. ~09:00).
 2. Confirm it worked: click the **Triggers** icon (alarm clock) in the left sidebar — you should see one daily time-driven trigger.
 
-!!! tip "Set the timezone"
-    The daily run fires at the chosen hour in the **project's** timezone. Check it under **File -> Project Settings** (gear icon) and set it to your local zone (e.g. Europe/Brussels), otherwise "09:00" may be the middle of the night.
+!!! tip "Set the time zone"
+    The daily run fires at the chosen hour in the **project's** time zone. Check it under **File -> Project Settings** (gear icon) and set it to your local zone (e.g. Europe/Brussels), otherwise "09:00" may be the middle of the night.
 
 You only run `installReminderTrigger` **once**. From then on it runs by itself. An empty `state` tab is fine — the daily job simply does nothing until participants exist, then starts emailing each one as they become eligible.
 

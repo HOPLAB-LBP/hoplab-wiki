@@ -24,7 +24,7 @@ These resources provide essential information and tutorials that can be consulte
 
 ## How to Store Raw Data
 
-To avoid errors during BIDS conversion, store the raw data (e.g., data collected from the scanner, behavioral measures, eye-tracking) with the following folder structure:
+To avoid errors during BIDS conversion, store the raw data (e.g., data collected from the scanner, behavioural measures, eye-tracking) with the following folder structure:
 
 ```bash
 sourcedata
@@ -50,7 +50,7 @@ sourcedata
 ```
 
 !!! tip "Folder Structure"
-    Ensure each subject’s data is organized as shown above to minimize errors during BIDS conversion. Store all behavioral and NIfTI files under `sourcedata`.
+    Ensure each subject’s data is organized as shown above to minimize errors during BIDS conversion. Store all behavioural and NIfTI files under `sourcedata`.
 
 ---
 
