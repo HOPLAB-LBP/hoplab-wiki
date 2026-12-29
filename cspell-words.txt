@@ -51,6 +51,7 @@ CosmoMVPA
 Costantino
 costantinoai
 cosyne
+Cowork
 cpus
 crossnobis
 Dapello

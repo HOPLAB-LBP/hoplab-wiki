@@ -30,6 +30,14 @@ If you are starting a study, the [Study workflow](rdm/SOPs.md) takes you through
 
     [:octicons-arrow-right-24: Learn more](coding/index.md)
 
+- :material-robot-outline:{ .lg .middle } __AI in research__
+
+    ---
+
+    KU Leuven rules and lab guidelines for chat assistants and coding agents.
+
+    [:octicons-arrow-right-24: Learn more](ai/index.md)
+
 - :octicons-person-24:{ .lg .middle } __Behaviour__
 
     ---
