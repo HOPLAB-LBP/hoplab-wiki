@@ -56,7 +56,7 @@ Then see [what happens next](#after-you-open-a-pull-request).
     2. Write the content and commit as above (new branch, **Propose changes**, **Create pull request**).
     3. On the same branch, add the page to the menu in `mkdocs.yml` (see [Add a new page](docs/contribute/writing-pages.md#add-a-new-page)). The build check fails for a page that is not in the menu.
 
-??? tip "Do you have your own fork of the wiki?"
+??? info "Do you have your own fork of the wiki?"
     Start your edit from the pencil on the wiki page, or from the [lab repository](https://github.com/HOPLAB-LBP/hoplab-wiki), never from your fork. Then GitHub puts your branch in the lab repository, and the bot can suggest fixes for small formatting problems.
 
 ??? info "Not part of the HOPLAB-LBP organisation?"
@@ -71,7 +71,7 @@ Then see [what happens next](#after-you-open-a-pull-request).
 ??? info "What the checks look at"
     | Check | What it does |
     |-------|--------------|
-    | **Spell check** | Catches typos. If it flags a real word (a name or a technical term), add it to `_typos.toml`. |
+    | **Spell check** | Catches typos and American spellings: the wiki uses British English (behaviour, analyse). If it flags a real word (a name or a technical term), add it to `cspell-words.txt`. |
     | **Markdown lint** | Checks that the formatting is consistent (heading style, bullets, spacing). |
     | **MkDocs build** | Builds the whole site and fails on broken links, missing pages or configuration errors. |
     | **MkDocs syntax** | Catches content that would quietly render wrong, such as tab or box content that is not indented enough. |
@@ -80,7 +80,7 @@ Then see [what happens next](#after-you-open-a-pull-request).
 
     The bot suggests a fix for spelling it is sure of, spacing and quotes, and links with one clear target. Anything else, the comment explains.
 
-??? note "Does your pull request come from a fork?"
+??? info "Does your pull request come from a fork?"
     Then the bot cannot suggest fixes or publish a preview (GitHub gives it no write access for forks). The comment tells you what to fix by hand, or we fix it for you if **Allow edits by maintainers** is ticked.
 
 ## Need help?

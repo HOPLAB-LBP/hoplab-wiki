@@ -1,6 +1,6 @@
 # EEG data preprocessing
 
-Following [data acquisition](../eeg-acquisition.md), you have obtained raw EEG data. Before you can analyse it, you need to clean it up and prepare it for analysis. This process is called **preprocessing**. On this page we will desmonstrate a lightweight workflow that you can adopt to preprocess your data. The input to this workflow is raw `.bdf` eeg data files, and the output is `.fif` epoch files.
+Following [data acquisition](../eeg-acquisition.md), you have obtained raw EEG data. Before you can analyse it, you need to clean it up and prepare it for analysis. This process is called **preprocessing**. On this page we will demonstrate a lightweight workflow that you can adopt to preprocess your data. The input to this workflow is raw `.bdf` eeg data files, and the output is `.fif` epoch files.
 
 We will use the [`mne-python`](https://mne.tools/stable/index.html) library to demonstrate in code how to run each step, but the logic can be replicated using other standard libraries.
 
@@ -36,12 +36,12 @@ The preprocessing pipeline takes raw EEG data and transforms it into clean, usab
 
 To start preprocessing your data, you should have the following ingredients:
 
-1. Your **raw EEG data** (files in `.bdf` format if you collected data with our BioSemi system), correctly placed in the `sourcedata` folder of your BIDS directory.
+1. Your **raw EEG data** (files in `.bdf` format if you collected data with our BioSemi system), correctly placed in the [`sourcedata` folder](../../rdm/SOPs.md#5-store-raw-data) of your BIDS directory.
 2. Optional but recommended: your **epoch metadata files**. These should be simple data tables containing any relevant per-trial information you might need later to run your analyses (for instance data about key presses, accuracy, or stimulus file name). See the [mne documentation](https://mne.tools/stable/auto_tutorials/epochs/30_epochs_metadata.html) for more.
-3. Optional: your **events** in external `.fif` files. Events can be extracte directly from the raw EEG data. You could have them as external files in case you need to fix them in any way (for instance, to correct for the trigger-photodiode delay). See the [mne documentation](https://mne.tools/stable/auto_tutorials/raw/20_event_arrays.html) for more on this.
-4. A per-subject list of **bad channels**. Before doing any preprocessing, have a look at your data and identify any bad channels that shouldn't be included in the analyses. Keep track of them in an external file for consistency.
+3. Optional: your **events** in external `.fif` files. Events can be extracted directly from the raw EEG data. You could have them as external files in case you need to fix them in any way (for instance, to correct for the [trigger-photodiode delay](../eeg-task.md#using-the-photocell)). See the [mne documentation](https://mne.tools/stable/auto_tutorials/raw/20_event_arrays.html) for more on this.
+4. A per-subject list of [**bad channels**](../eeg-acquisition.md#setting-up-the-datafile). Before doing any preprocessing, have a look at your data and identify any bad channels that shouldn't be included in the analyses. Keep track of them in an external file for consistency.
 
-### 1. Load your data
+## 1. Load your data
 
 Your first need to load your data, attach *bad channels* information to it, and load the correct *EEG system montage* information. At the same time, we select out only the EEG channels (removing extra channels in the data).
 
@@ -58,7 +58,7 @@ eeg_data.info['bads'] = bad_channels
 raw_eeg.pick_channels(eeg_channels)
 ```
 
-### 2. Make copies & band pass filter
+## 2. Make copies & band pass filter
 
 We start by making 2 copies of our data. There is a *main copy*, which we will use to create the actual events, and an *ICA copy*, on which we will run the ICA. We separate these two as the optimal filtering parameters differ between them.
 
@@ -108,7 +108,7 @@ ica_copy.filter(
 
 ```
 
-### 3. Filter out power line frequency
+## 3. Filter out power line frequency
 
 We now need to filter out the specific frequency at which the power line runs, as it can create noise in the data. That is of course not needed if, as in this example, the power line frequency is already filtered out through band pass filtering. If your parameters don't exclude this frequency, filter it out using a **notch filter**:
 
@@ -117,7 +117,7 @@ main_copy.notch_filter(freqs=power_line_noise_freq)
 ica_copy.notch_filter(freqs=power_line_noise_freq)
 ```
 
-### 4. Interpolate bad channels & resample
+## 4. Interpolate bad channels & resample
 
 We now remove the bad channels and interpolate their data using the `interpolate_bads` function. At the same time, we resample our data. The original EEG is recorded at ~2048 Hz, we downsample to a lower frequency (e.g., 250 Hz) to speed up analysis while keeping all the important information.
 
@@ -126,7 +126,7 @@ main_copy.interpolate_bads(reset_bads=True).resample(sfreq=downsample_freq)
 ica_copy.interpolate_bads(reset_bads=True).resample(sfreq=downsample_freq)
 ```
 
-### 5. Perform ICA
+## 5. Perform ICA
 
 **ICA (Independent Component Analysis)** is a statistical method that separates EEG signals into independent components. Some components are neural activity (what we want), and some are artifacts like eye blinks or jaw clenching (what we don't want). Performing the ICA means extracting those components. We then choose which components to exclude to clear out artifacts.
 
@@ -139,44 +139,48 @@ ica.fit(ica_copy)
 
 Following the fitting of the ICA, we want to know which components to exclude. This can be determined automatically, or manually. The automatic way uses tools that will look for signatures of jaw clenching and eye blinking. The manual way consists in looking at the topography of the components and selecting those that resemble the most what we are after.
 
-The automatic way can be something like this:
+=== "Automatic"
 
-```python
-# Add an artificial bipolar reference to the ICA copy to serve as an eye blink detector
-ica_copy = mne.set_bipolar_reference(
-    ica_copy, 
-    anode=anode_references,
-    cathode=cathode_references,
-    ch_name='vEOG',
-    drop_refs=False
-)
-# Find EOG-related components
-eog_indices, eog_scores = ica.find_bads_eog(ica_copy, ch_name='vEOG')
-ica.exclude = eog_indices # add the indices of the detected EOG components
-```
+    The automatic way can be something like this:
 
-To go the manual way, the approach is to plot all components and make an informed selection. Here is one could go about this:
+    ```python
+    # Add an artificial bipolar reference to the ICA copy to serve as an eye blink detector
+    ica_copy = mne.set_bipolar_reference(
+        ica_copy, 
+        anode=anode_references,
+        cathode=cathode_references,
+        ch_name='vEOG',
+        drop_refs=False
+    )
+    # Find EOG-related components
+    eog_indices, eog_scores = ica.find_bads_eog(ica_copy, ch_name='vEOG')
+    ica.exclude = eog_indices # add the indices of the detected EOG components
+    ```
 
-```python
-# Plot the ICA component topography and ask the user to input which are the bad ones
-fig = ica.plot_components(show=True)
-eog_indices = input(f'Indices of the ICs to exclude for {sub} (comma-separated, e.g. 1,9): ')
-# Add the selected indices to the exclusion list
-ica.exclude = [int(idx) for idx in eog_indices.split(',')]
-```
+=== "Manual"
 
-Once the components have been selected and added to the exclusion list, apply the exclusion onto the main copy. At this point the ICA copy has done its job and is not used anymore.
+    To go the manual way, the approach is to plot all components and make an informed selection. Here is one could go about this:
+
+    ```python
+    # Plot the ICA component topography and ask the user to input which are the bad ones
+    fig = ica.plot_components(show=True)
+    eog_indices = input(f'Indices of the ICs to exclude for {sub} (comma-separated, e.g. 1,9): ')
+    # Add the selected indices to the exclusion list
+    ica.exclude = [int(idx) for idx in eog_indices.split(',')]
+    ```
+
+    Below are some examples of plotted ICA topographies. You can spot the bad components linked to eye blink and jaw clenching by visual inspection.
+
+    ![ICA bad components](../../../assets/eeg-preprocessing-fig1.png)
+
+Once the components have been selected and added to the exclusion list, apply the exclusion onto the main copy. At this point the ICA copy has done its job and is not used any more.
 
 ```python
 # Apply the ICA onto the main copy
 ica.apply(main_copy)
 ```
 
-Below are some examples of plotted ICA topographies. You can spot the bad components linked to eye blink and jaw clenching by visual inspection.
-
-![ICA bad components](https://raw.githubusercontent.com/HOPLAB-LBP/hoplab-wiki/main/docs/assets/eeg-preprocessing-fig1.png)
-
-### 6. Re-reference the EEG signal
+## 6. Re-reference the EEG signal
 
 EEG signals are always measured as the difference between an electrode and a reference point. In **re-referencing**, use an **average reference**, which means we subtract the average of all channels from each channel. This is a standard approach that gives every electrode equal weight. We apply this by using the `set_eeg_reference` function.
 
@@ -184,13 +188,13 @@ EEG signals are always measured as the difference between an electrode and a ref
 main_copy = main_copy.set_eeg_reference(ref_channels='average', ch_type='eeg')
 ```
 
-### 7. Epoch, add metadata and apply baseline correction
+## 7. Epoch, add metadata and apply baseline correction
 
 After preprocessing, the data is still one long continuous recording. We **epoch** it by cutting it into smaller chunks, each aligned to a specific event in your experiment. This is why your **events** are crucial: include in them any variable onto which you will want to run analyses (most likely your stimuli, but maybe also key presses and more).
 
 To epoch, we need to input a `tmin` and `tmax` parameter, which will determine our time window of interest around the events we analyse. These values will depend on your design: if your inter-stimulus interval is 500ms, it's not useful to keep data later than 500ms after stimulus onset for each epoch. Longer time windows will mean more data, and hence longer analysis time, so choose wisely.
 
-We can also provide an `event_id` parameter. A good practice here is to use an external file in which we keep our trigger mappings, probably the same file that is fed into your EEG behavioural task script. If you have a `.json` file with the appropriate structure (see below), you can just pass it to `Epochs`, which will find the corresponding triggers in your data and keep track of the labels you gave them.
+We can also provide an `event_id` parameter. A good practice here is to use an external file in which we keep our [trigger mappings](../eeg-task.md#sending-triggers), probably the same file that is fed into your EEG behavioural task script. If you have a `.json` file with the appropriate structure (see below), you can just pass it to `Epochs`, which will find the corresponding triggers in your data and keep track of the labels you gave them.
 
 ```json
 {
@@ -221,7 +225,7 @@ epoch_metadata = pd.read_table('my_metadata.tsv')
 band_epochs.metadata = epoch_metadata
 ```
 
-You're done. All you have left to do is to save the results (choose an appropriate BIDS-compatible naming & folder structure).
+You're done. All you have left to do is to save the results (choose an appropriate [BIDS-compatible naming & folder structure](../../rdm/SOPs.md#1-convert-to-bids)).
 
 ```python
 epochs.save('my_bids_compatible_file.fif')

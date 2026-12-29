@@ -5,7 +5,7 @@ Deep neural networks (DNNs) trained on images predict neural responses along the
 ![Top: the toy kit, 24 pixel-art sprites in three categories, and the design of each sprite, shown on three scenes (meadow, room, night) in two positions (centred, shifted), 144 images in all. Bottom: the workflow, in which the same images go to a network and to a participant, and layer activations are compared with brain patterns by RSA, decoding and encoding](../../assets/dnn/dnn-overview.png)
 
 !!! info "Before you start"
-    You need basic Python and a conda installation. If either is new to you, start with [Coding practices](../coding/index.md). If neural networks are new to you, look at [From an image to an RDM](dnn-setup.md#from-an-image-to-an-rdm) first.
+    You need basic Python and [a conda installation](../coding/environment-setup.md#setting-up-a-conda-environment). If either is new to you, start with [Coding practices](../coding/index.md). If neural networks are new to you, look at [From an image to an RDM](dnn-setup.md#from-an-image-to-an-rdm) first.
 
 All pages use the same small dataset, so you can run every code block as you read. It has 24 pixel-art sprites in three categories, each shown on three scenes in two positions, and simulated brain data from ten participants for two regions of interest.
 
@@ -41,7 +41,7 @@ Pick the path that matches your project. Every path starts with [Set up and pick
 
     If you have no human data yet, ask which layers follow the scene, the position or the category of the images, with model RDMs and decoding.
 
-    [Set up](dnn-setup.md) → [Extract](dnn-extract.md) → [Compare with a model](dnn-model.md)
+    [Set up](dnn-setup.md) → [Extract](dnn-extract.md) → [Test hypotheses](dnn-model.md)
 
 - :material-brain:{ .lg .middle } __Compare a model with human data__
 
@@ -54,7 +54,7 @@ Pick the path that matches your project. Every path starts with [Set up and pick
 </div>
 
 ??? question "Do I need a GPU?"
-    No. Everything in this section runs on a laptop CPU. For real projects with large models or many images, use a GPU machine or the VSC cluster (see [HPC](../fmri/analysis/fmri-hpc.md)). If the environment gives you trouble on a GPU machine, [Set up](dnn-setup.md#1-create-the-environment) shows how to keep training in a separate one.
+    No. Everything in this section runs on a laptop CPU. For real projects with large models or many images, use a GPU machine or the VSC cluster (see [how to connect](../fmri/analysis/fmri-hpc.md#2-connecting-to-the-cluster) and the VSC guide [Submit to a GPU node](https://docs.vscentrum.be/leuven/wice_quick_start.html#submit-to-a-gpu-node)). If the environment gives you trouble on a GPU machine, [Set up](dnn-setup.md#1-create-the-environment) shows how to keep training in a separate one.
 
 ??? question "I work in MATLAB. Can I still use this?"
     The network side needs Python, because the models, their weights and the tools to read their layers are all Python packages. Once you have saved the activations (as on [Extract activations](dnn-extract.md)), you can also save them as a `.mat` file with `scipy.io.savemat` and run RSA or decoding in MATLAB with the tools you know, for example [CoSMoMVPA](../fmri/analysis/fmri-mvpa.md).

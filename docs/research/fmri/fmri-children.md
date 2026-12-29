@@ -2,6 +2,17 @@
 
 This page follows the protocol of the ROOTS study (time point 1, summer 2026), which scans children at MR11: planning, the rooms and materials, a safari-themed game that prepares the child for the scan, and how the team shares the work on the day. Everything else (safety, console steps, data) works as in the [MR11 scanning procedure](fmri-procedure.md).
 
+<div class="timeline" markdown>
+
+1. [Months before](#months-before)
+2. [Planning](#planning)
+3. [A few days before](#a-few-days-before)
+4. [On the day](#on-the-day)
+5. [The preparation game](#the-preparation-game-on-safari-with-zaza)
+6. [After the scan](#after-the-scan)
+
+</div>
+
 <figure markdown="span">
   ![The MR11 magnet room decorated for a children's session, with safari cloths over the scanner table and cupboard, a toy lion and a toy giraffe](../../assets/fmri/mr11-children-safari-room.jpg){ width="900" .img-border }
   <figcaption>The MR11 magnet room set up for a children's session: safari cloths and cuddly animals, in the theme of the preparation game.</figcaption>
@@ -14,15 +25,15 @@ This page follows the protocol of the ROOTS study (time point 1, summer 2026), w
 
 ## Months before
 
-Prepare as for any MR11 study (approvals, safety course, access, sequences and pilots): see [First steps](fmri-get-started.md#before-you-start). Your approvals must cover scanning children. For scans in the evening or at the weekend, follow the rule on who must be present in the [MR11 scanning procedure](fmri-procedure.md#general-information).
+Prepare as for any MR11 study (approvals, safety course, access, sequences and pilots): see [First steps](fmri-get-started.md#before-you-start). Your approvals must cover scanning children. For scans in the evening or at the weekend, follow the rule on who must be present in the [MR11 scanning procedure](fmri-procedure.md#rules-for-every-session).
 
 ## Planning
 
 Plan the sessions in a digital agenda. If you scan many participants in a short period and at fixed times (for example always at the weekend), work with pre-reserved slots in the scanner agenda.
 
-To book the scan, you need the child's first and last name, sex, date of birth, address, general practitioner and national register number (*rijksregisternummer*).
+To book the scan, you need the child's details listed under [Booking the scanner](fmri-get-started.md#booking-the-scanner) (name, date of birth, nationality, national register number, address and general practitioner).
 
-Send the parents directions: the new MRI location is Gele straat, Poort 2, level 0, and the waiting room is *Beeldvorming 2*. Families register as described in [Participant arrival and registration](fmri-procedure.md#participant-arrival-and-registration); at the weekend they come straight to the waiting room.
+Send the parents directions: the new MRI location is Gele straat, Poort 2, level 0, and the waiting room is *Beeldvorming 2*. Families register as described in [Participant arrival and registration](fmri-procedure.md#participant-arrival-and-registration).
 
 ---
 
@@ -30,23 +41,24 @@ Send the parents directions: the new MRI location is Gele straat, Poort 2, level
 
 Prepare the rooms, the documents for the parents and the materials for the game.
 
-### Rooms
+<div class="checklist" data-checklist="children-preparation" markdown>
+
+**Rooms**
 
 - [ ] The preparation room for the game (waiting room K)
+- [ ] Someone whose badge opens waiting room K
 - [ ] The console room and the magnet room
-- [ ] A room where the parent can wait (try to avoid having the parent in the console room)
+- [ ] A room where the parent can wait (parents do not come into the console room)
 - [ ] A testing room for behavioural tasks
 - [ ] A toilet
 
-### For the parents
+**For the parents**
 
 - [ ] Information letter and informed consent form
 - [ ] MRI safety questionnaire for the child, and a second one for the parent if they will come into the magnet room
 - [ ] Study questionnaires (ROOTS: a questionnaire on the home environment). Parents fill it in while the child does the behavioural tasks. Paste the link somewhere you can find it (for example in your mailbox) and open it on the computer in the preparation room, with the UZ Leuven guest account (ask Floor Vandecruys for the login).
 
-### Materials
-
-For the preparation game:
+**Materials for the preparation game**
 
 - [ ] A safari hat that looks like the head coil
 - [ ] Earplugs and headphones
@@ -58,7 +70,8 @@ For the preparation game:
 - [ ] Decorations for the rooms (posters, cuddly animals)
 - [ ] Sweets (Fruittella)
 - [ ] Sticker cards and stickers
-- [ ] Someone whose badge opens waiting room K
+
+</div>
 
 For behavioural tasks you also need a sticker card and stickers, the score form, a test computer for the computer tasks and the task materials.
 
@@ -67,6 +80,9 @@ In ROOTS, the lead researcher prepared a folder per child (with the subject numb
 ---
 
 ## On the day
+
+!!! danger "Metal and hearing protection"
+    Everyone takes all metal off: the child, you, and the parent if they come into the magnet room. Everyone in the magnet room wears hearing protection.
 
 ### Who does what
 
@@ -87,22 +103,23 @@ Check these every day, before the child arrives:
 - [ ] The stimulus PC (login details in the [contact and passwords document](fmri-equipment.md#stimulus-pc))
 - [ ] The screen: it is on and the image is mirrored, as it must be, and the sound works
 
-For each child, start on the stimulus PC the movie the child chose and your MATLAB experiment (in ROOTS, under *research studies* › the study number).
-
 ### At the console
 
 Register the child as in [Register the participant at the console](fmri-procedure.md#register-the-participant-at-the-console). Details from the ROOTS protocol:
 
 - Note the child's height and weight (in the child's folder); the console needs them.
-- The patient list is on the left monitor. If the child is missing from it, call the MR2 desk (see the tip under [Register the participant at the console](fmri-procedure.md#register-the-participant-at-the-console)).
+- The patient list is on the left monitor. If the child is missing from it, call the registrations desk (see *Participant not in the RIS list* under [Register the participant at the console](fmri-procedure.md#register-the-participant-at-the-console)).
 - The study number is usually among the last chosen options; otherwise find it via *Brain* › *FFPW*.
-- After the study number, ROOTS chose *Brain*, then *head-to-supine*.
+- After the study number, ROOTS chose *Brain*, then *Head First-Supine*.
 - During the scan, fill in the checklist per child: note anything unusual, any problems, and the order of the sequences you ran.
 
 If there are problems, call the MR2 desk (internal 45351).
 
-!!! danger "Metal and hearing protection"
-    Everyone takes all metal off: the child, you, and the parent if they come into the magnet room. Everyone in the magnet room wears hearing protection.
+### In the console room
+
+For each child, start on the stimulus PC the movie the child chose and your MATLAB experiment (in ROOTS, under *research studies* › the study number).
+
+Adjust the headphone volume if needed, and keep the microphone ready so you can talk to the child. If the child cannot hear the researcher in the magnet room (for example with both earplugs and headphones on), pause the movie.
 
 ---
 
@@ -173,10 +190,6 @@ Tell the story of Zaza (show the poster) and show the sticker card. Then play th
 
 </div>
 
-### In the console room
-
-Adjust the headphone volume if needed, and keep the microphone ready so you can talk to the child. If the child cannot hear the researcher in the magnet room (for example with both earplugs and headphones on), pause the movie.
-
 ---
 
 ## After the scan
@@ -201,18 +214,16 @@ Give the child a small present. Tell the parents that a diploma with a picture o
     - Parents do **not** come into the console room. They wait in the waiting area. If the child is too scared, a screened parent can briefly accompany them into the magnet room (without metal, with earplugs), and leaves once the child is calm.
 
 ??? tip "Scanning children: during scanning"
-    - Leave a bit of light on during scanning to reduce fear.
+    - Leave a bit of light on during scanning to reduce fear, with the same setting for every run and child.
     - For structural scans (where functional information isn't needed), you can play a video to keep the child entertained.
     - Take a break after each run and ask the child how they are feeling.
     - If the tasks change between runs, give the child a short reminder of the instructions.
-    - Use simple, reassuring language: call the coil a "helmet", explain that the table movement is like being on a ride, and tell them about the lights being off during scanning and that they need to stay very still.
+    - Use simple, reassuring language: call the coil a "helmet", explain that the table movement is like being on a ride, and tell them that they need to stay very still.
 
 <!--
 __TODO__: [Floor] Pre-reserved slots: the protocol mentions them for the MR8 agenda. Do they work the same way in the MR11 planning system? (Not asked yet.)
 __TODO__: [Floor] Data export: the protocol says "Data export; nu via UZ Leuven Cloud", while MR11 data normally reach RADXNAT automatically. Which route applies to children's studies, and how does the export work? (Not asked yet.)
-__TODO__: [Floor] A child missing from the patient list: the protocol says to call the MR2 desk so the order is reloaded; the procedure page says *New examination*. When is each one right? (Not asked yet.)
+__TODO__: [Floor] "Waiting room K" in the protocol is called the preparation room there. Is it preparation room 1 or 2 at MR11, and how does a researcher get badge access to it? (Not asked yet.)
 __TODO__: [Ron] Evening and weekend scans: Floor's protocol says the second person "does not need to be an AOU, but must have followed the safety course"; the procedure page says two certified MR users (MRRUs) must be present after 6 pm and at the weekend. Which applies? (Not asked yet.)
-__TODO__: [Floor] The protocol writes the study comment as "Subject: sub-xx Session: sub-xx_ses-01" (a space after each colon), while the procedure page uses "Subject:sub-01 Session:sub-01_ses-01". Which is right? (Not asked yet.)
-__TODO__: [Floor] Patient orientation: the protocol says "head-to-supine". Is this the console option *Head First-Supine*? (Not asked yet.)
 __TODO__: [Floor] Put the Dutch script, the Zaza poster and the printable materials (sticker card, savanna pictures, movie sheet, diploma) in the lab's Teams folder, and link them here. (Not asked yet.)
 -->

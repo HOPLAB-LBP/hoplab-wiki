@@ -1,6 +1,6 @@
 # MR11 equipment reference
 
-This page describes the equipment you use around **MR11**, the Siemens MAGNETOM Cima.X 3T research scanner at UZ Leuven Gasthuisberg. For the step-by-step session, see the [Scanning procedure](fmri-procedure.md). For the 7T in Brussels, see [Flanders 7T](fmri-7t.md).
+This page describes the equipment you use around **MR11**, the Siemens MAGNETOM Cima.X 3T research scanner at UZ Leuven Gasthuisberg. For the step-by-step session, see the [MR11 scanning procedure](fmri-procedure.md). For the 7T in Brussels, see [Flanders 7T](fmri-7t.md).
 
 !!! tip "For detailed information, go to the radiology wiki"
     The manuals and photos of each device are on the radiology wiki, under *Peripheral Equipment › MR11 - Cima.X 3T* (stimulus PC, trigger box and buttons, in-room screen, audio system). This page keeps what you need to program and run an experiment.
@@ -28,7 +28,7 @@ This page describes the equipment you use around **MR11**, the Siemens MAGNETOM 
 The hospital stimulus PC stands in the console room. It is the standard computer for presenting stimuli at MR11.
 
 ??? deflist "Login"
-    Login details are in the [contact and passwords document](https://kuleuven.sharepoint.com/:w:/r/sites/T0005824-Hoplab/_layouts/15/Doc.aspx?sourcedoc=%7B5F0ACBA0-431D-45EE-BB84-4DAF31531222%7D&file=Contact%20information%2C%20usernames%20and%20passwords.docx&action=default&mobileredirect=true) in the Hoplab Teams folder and on the radiology wiki (*Stimulus PC* page). Do not copy them anywhere public.
+    Login details are in the [contact and passwords document](https://kuleuven.sharepoint.com/:w:/r/sites/T0005824-Hoplab/_layouts/15/Doc.aspx?sourcedoc=%7B5F0ACBA0-431D-45EE-BB84-4DAF31531222%7D&file=Contact%20information%2C%20usernames%20and%20passwords.docx&action=default&mobileredirect=true) :material-lock:{ .status-icon title="Lab members only" } in the Hoplab Teams folder and on the radiology wiki (*Stimulus PC* page). Do not copy them anywhere public.
 
     !!! tip "Password not accepted?"
         If the password is not accepted, check for a **qwerty-azerty** keyboard mismatch. Press `alt+shift` and ensure **EN** is selected on the login screen.
@@ -44,7 +44,7 @@ The hospital stimulus PC stands in the console room. It is the standard computer
 
     The displays can be set to *extend* or *duplicate* in Windows settings. In both modes, the participant screen is **screen 1**. In PsychoPy Builder, set it under *Experiment settings › Screen*.
 
-??? deflist "House rules"
+???+ deflist "House rules"
     <div class="dont-list" markdown>
 
     Don't
@@ -80,7 +80,7 @@ The box has several output modes, selected with the knob. Check the mode at the 
 
 - **Default: mode 002, `HID NAR BYGRT`**. The box acts as a USB keyboard; keys stay pressed until the button is released ("no auto-release"). This mode works best with the stimulus PC and PsychoPy.
 - If you find the box in another mode, set it back to 002 and leave it in 002 at the end of your session.
-- If you find the box turned off, then check that the powercable in the back of the box is inserted.
+- If you find the box turned off, then check that the power cable in the back of the box is inserted.
 
 LEDs on the box show each trigger and button press, which helps when you check the set-up.
 
@@ -125,10 +125,10 @@ The participant sees the stimuli on a **Cambridge Research Systems BOLDscreen 32
 | Screen width × height | 698.4 × 392.9 mm (active area, BOLDscreen 32 UHD user guide) |
 | Eye-to-screen distance | 1850 mm (used in lab experiments; image size checked in the scanner) |
 
-!!! info "Visual angles"
-    Use the width (698.4 mm) and eye-to-screen distance (1850 mm) above to compute visual angles. Lab experiments force 1920 × 1080 from the script, compute the number of pixels per degree from the resolution, width and distance, and size the stimuli from that; the image size measured on the screen in the scanner matched. The panel itself is 4K and rescales other inputs, so always size stimuli from the resolution your script actually uses. To verify your own script, follow [Check your visual angles](#check-your-visual-angles).
+- **[End of session](fmri-procedure.md#after-scanning)**: switch the screen off. The last user of the day puts the cover on the screen in the magnet room (the cover lies on its base).
 
-- **End of session**: switch the screen off. The last user of the day puts the cover on the screen in the magnet room (the cover lies on its base).
+!!! info "Visual angles"
+    Use the width (698.4 mm) and eye-to-screen distance (1850 mm) above to compute visual angles. Lab experiments force 1920 × 1080 from the script, compute the number of pixels per degree from the resolution, width and distance, and size the stimuli from that; the image size measured on the screen in the scanner matched. For anything but small stimuli near the centre, convert with the exact formula of step 4 below. The panel itself is 4K and rescales other inputs, so always size stimuli from the resolution your script actually uses. To verify your own script, follow [Check your visual angles](#check-your-visual-angles).
 
 ### Check your visual angles
 
@@ -142,7 +142,7 @@ Do this once in a test session (phantom or pilot) to verify your own script on t
 
 </div>
 
-The lab's fMRI task template does step 4 with `degToPix` (sizes) and `eccToPix` (positions away from the centre).
+The lab's [fMRI task template](https://github.com/HOPLAB-LBP/fMRI-task-template) does step 4 with `degToPix` (sizes) and `eccToPix` (positions away from the centre).
 
 --8<-- "includes/visual-angles.md:calculator"
 
@@ -152,7 +152,9 @@ The lab's fMRI task template does step 4 with `degToPix` (sizes) and `eccToPix` 
 
 --8<-- "includes/visual-angles.md:psychopy"
 
-### Connecting a laptop
+---
+
+## Connecting a laptop
 
 You may present stimuli from a laptop instead of the stimulus PC, **after approval of the MRI Safety Officer** (Ron Peeters). Steps used by lab members so far:
 
@@ -165,7 +167,7 @@ You may present stimuli from a laptop instead of the stimulus PC, **after approv
 </div>
 
 !!! tip "Display set-up"
-    Use one screen where possible: the in-room screen only, with the laptop's own screen off. Otherwise, use *Duplicate* in Windows, with both screens at 1920 × 1080, 60 Hz. Before scanning, make sure the Psychtoolbox synchronisation tests or the PsychoPy frame-timing checks run without errors: sync errors usually mean the timing is off, often because more than one screen is in use. Some users have run their task with an extended desktop, but they reported sync errors.
+    Use one screen where possible: the in-room screen only, with the laptop's own screen off. Otherwise, use *Duplicate* in Windows, with both screens at 1920 × 1080, 60 Hz. Before scanning, make sure the Psychtoolbox synchronisation tests or the PsychoPy frame-timing checks run without errors: sync errors usually mean the timing is off, often because more than one screen is in use. Some users have run their task with an extended desktop, but they reported sync errors. On one lab laptop Duplicate gave no image and Extend worked; if that happens, use Extend and run the timing checks before you scan.
 
 ---
 
@@ -214,9 +216,9 @@ Participants always wear earplugs as well. Participants who refuse hearing prote
 
 ## Eye tracker
 
-An EyeLink eye tracker (EyeLink 1000 long range) is planned to be installed at MR11, but is not available yet. If your study needs eye tracking, contact Ron Peeters to confirm whether and when it can be used.
+MR11 has an EyeLink eye tracker (EyeLink 1000 long range). The tracker and the eye-tracking computer moved from MR8 unchanged, but the room is different. If your study needs eye tracking, plan a pilot with Ron Peeters before your first participant.
 
-The set-up we used at MR8, and how to control the tracker from your task script, are in [Eye tracking during fMRI](fmri-eyetracking.md).
+The steps of a session, written at MR8, and the points still to check in the MR11 room are in [Eye tracking during fMRI](fmri-eyetracking.md).
 
 ---
 
@@ -224,9 +226,9 @@ The set-up we used at MR8, and how to control the tracker from your task script,
 __TODO__: [Andrea] Is there a console-room monitor that shows what the BOLDscreen shows (e.g., on the hub's Clone output), and is that image L/R flipped? Add it to "Connecting a laptop". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
 __TODO__: [Andrea] Which display resolution should laptops and the stimulus PC send? The BOLDscreen panel is 3840 x 2160 at 60 Hz and rescales other inputs, while lab experiments use 1920 x 1080, which matters for visual angles. Can the BOLDscreen run at a lower native resolution, or should we move to 4K? Simen (Slack, 2026-10-04) forces 1920 x 1080 from his script but did not check the resolution the screen actually runs at; the stimulus size he measured on the screen was correct. Update "In-room screen". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
 __TODO__: [Andrea] Which input does the dedicated headphone system (blue box) take from the computer? Add it to "Audio system" and "Connecting a laptop". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
-__TODO__: [Andrea] When will the EyeLink be installed at MR11, and how does it connect (network or other port on the stimulus computer)? Update "Eye tracker". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
+__TODO__: [Andrea] How does the EyeLink at MR11 connect to the stimulus computer (network or other port)? Update "Eye tracker". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
 __TODO__: [Andrea] How is a new laptop approved by the MRI Safety Officer before first use, and is there anything else to consider when choosing it? Add it to "Connecting a laptop". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
-__TODO__: [Andrea] Confirm the second button pad codes (d, n, w, e in Simen's experiment settings) in mode 002: which colour sends which key, and which pad is for the left hand. The radiology wiki only documents B/Y/G/R and T. (Not asked yet.)
+__TODO__: [Andrea] Press-test the second button pad at MR11 in mode 002. Expected, from another imaging centre's handbook for the same 2x4 device in `BYGRT` mode (https://brichandbook.readthedocs.io/en/latest/mri/peripherals/response_devices.html): right hand b, y, g, r and left hand e, w, n, d for blue, yellow, green, red. The Current Designs manual has no table for the second hand, and which hand is which can depend on the cabling. Simen's experiment settings use d, n, w, e. (Not tested yet.)
 __TODO__: [Andrea] Confirm with Ron that moving the trigger box USB cable from the stimulus PC to a laptop for each session is fine. (Not asked yet.)
 __TODO__: [Andrea] Check whether MATLAB and Psychtoolbox are installed on the MR11 stimulus PC (the radiology wiki only lists PsychoPy) and add the versions. (Not asked yet.)
 __TODO__: [Andrea] Check which other equipment is available at MR11: MR-compatible (yellow) headphones, extra button boxes. (Not asked yet.)

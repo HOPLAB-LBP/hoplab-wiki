@@ -1,6 +1,6 @@
-# How to manage your data at Hoplab
+# Study workflow
 
-This workflow (or technically speaking, Standard Operating Procedure) is the product of a consultation process with the Book A Data Manager team in 2025-2026. It serves as a guideline for collecting, organizing, and analyzing research data across the modalities used in our studies.
+This workflow (or technically speaking, Standard Operating Procedure) is the product of a consultation process with the Book A Data Manager team in 2025-2026. It serves as a guideline for collecting, organizing, and analysing research data across the modalities used in our studies.
 
 As we are all collecting and processing [personal data](https://www.kuleuven.be/rdm/en/guidance/legal-ethical/personal_data) that is classified as confidential or strictly confidential according to the [KU Leuven data classification chart](https://www.kuleuven.be/rdm/en/guidance/storage/data_classification), this requires specific care and precautions in accordance with the [GDPR](https://admin.kuleuven.be/privacy/en/studpers/gdpr-code-of-conduct).
 
@@ -17,6 +17,15 @@ As we are all collecting and processing [personal data](https://www.kuleuven.be/
 </div>
 
 Below, we provide more specific guidelines on how to manage your data per phase of the research lifecycle.
+
+<div class="timeline" markdown>
+
+1. [Data collection](#data-collection)
+2. [Data organisation](#data-organisation)
+3. [Data preprocessing & analysis](#data-preprocessing-analysis)
+4. [Data sharing](#data-sharing-when-publishing) *when publishing*
+
+</div>
 
 ## Data collection
 
@@ -37,7 +46,7 @@ When you start a new study, create a **study-specific folder** on your personal 
     - `sourcedata/`
     - `BIDS/`
 - Encrypt the `confidential/` folder ([how to encrypt](https://admin.kuleuven.be/icts/english/research/datamgmtpract/ape/encryption))
-- Add a `README` in the root (see guidelines [here](./offboarding.md#non-research-project-files))
+- Add a `README` in the root (see guidelines [here](#non-research-project-files))
 
 !!! Tip
     Encryption keys can be stored in [Passwordstate](https://admin.kuleuven.be/icts/services/passwordstate), with the keys shared with the appropriate persons within the group.
@@ -58,46 +67,27 @@ For behavioural experiments, this can either be using one of the specified onlin
 
 ### 5. Store raw data
 
-**Save the experimental output** to the `sourcedata/` folder in your Sharepoint following the folder structure specified [here](../fmri/analysis/fmri-general.md#how-to-store-raw-data).
+**Save the experimental output** to the `sourcedata/` folder in your Sharepoint following the folder structure specified in [Organise your project folder](../fmri/analysis/fmri-general.md#how-to-store-raw-data) (the example there is an fMRI study).
 
-- For **paper questionnaires**: Digitize the (pseudonymized) data using either an OCR solution or manual transcription into spreadsheet software. Save the data in an open format. Note that in BIDS, `.tsv` is the preferred format for spreadsheets. Excel does not allow saving in `.tsv`; instead, you can export as `.txt` and change the file extension manually. You can also use this workaround to convert `.csv` files to `.tsv` files.
-- For data collected through an **online platform**: Export the data from the platform and save it in an open format (Pavlovia supports `.csv` and `.json`; Meadows supports `.csv`, `.json`, `.mat` and `.log`; Prolific supports `.csv`; Microsoft Forms only supports `.xlsx`). Make sure that the participant ID you use to store the research data is unique and thus different from the participant's SONA or Prolific ID. You can store the link between both in the `confidential` folder on your Sharepoint.
-- In **EEG experiments**, raw EEG data are saved in the `.bdf` format (on the Windows PC) and associated behavioral data in `.csv` and `.log` formats (on the Linux PC). Move the data from both PCs using an SSD to your personal Sharepoint site. Ensure the output files are pseudonymized as far as possible without impacting research results before proceeding (e.g. through the [BESA Anonymizer](https://wiki.besa.de/index.php?title=BESA_Anonymizer) and using BIDS compliant subject IDs).
-- In **fMRI experiments**, raw MRI data from MR11 are sent automatically to the radiology research server XNAT, under the pseudonymised subject and session IDs you enter at the console (e.g., `sub-01`). Download the DICOMs from XNAT to an encrypted SSD (more information [here](../fmri/fmri-procedure.md#getting-your-data-xnat)); for the 7T, see [here](../fmri/fmri-7t.md#getting-your-data). Transfer the data from the SSD to your personal Sharepoint site.
-  
+=== "Paper questionnaires"
+
+    For **paper questionnaires**: Digitize the (pseudonymized) data using either an OCR solution or manual transcription into spreadsheet software. Save the data in an open format. Note that in BIDS, `.tsv` is the preferred format for spreadsheets. Excel does not allow saving in `.tsv`; instead, you can export as `.txt` and change the file extension manually. You can also use this workaround to convert `.csv` files to `.tsv` files.
+
+=== "Online platform"
+
+    For data collected through an **online platform**: Export the data from the platform and save it in an open format (Pavlovia supports `.csv` and `.json`; Meadows supports `.csv`, `.json`, `.mat` and `.log`; Prolific supports `.csv`; Microsoft Forms only supports `.xlsx`). Make sure that the participant ID you use to store the research data is unique and thus different from the participant's SONA or Prolific ID. You can store the link between both in the `confidential` folder on your Sharepoint.
+
+=== "EEG"
+
+    In [**EEG experiments**](../eeg/eeg-acquisition.md#after-the-experiment), raw EEG data are saved in the `.bdf` format (on the Windows PC) and associated behavioural data in `.csv` and `.log` formats (on the Linux PC). Move the data from both PCs using an SSD to your personal Sharepoint site. Ensure the output files are pseudonymized as far as possible without impacting research results before proceeding (e.g. through the [BESA Anonymizer](https://wiki.besa.de/index.php?title=BESA_Anonymizer) and using BIDS compliant subject IDs).
+
+=== "fMRI"
+
+    In **fMRI experiments**, raw MRI data from MR11 are sent automatically to the radiology research server XNAT, under the pseudonymised subject and session IDs you enter at the console. The lab convention is `sub-01` for the subject and `sub-01_ses-01` for the session, typed in the study comment as `Subject:sub-01 Session:sub-01_ses-01` (see [Register the participant at the console](../fmri/fmri-procedure.md#register-the-participant-at-the-console)). Download the DICOMs from XNAT to an encrypted SSD (more information [here](../fmri/fmri-procedure.md#getting-your-data-xnat)); for the 7T, see [here](../fmri/fmri-7t.md#getting-your-data). Transfer the data from the SSD to your personal Sharepoint site.
+
 !!! info "Encrypting your hard drive"
     If you also work with a hard drive containing confidential or raw data, it is important that you always encrypt it.
-    This can be done as follows:
-
-    === "Windows (BitLocker)"
-
-        On KU Leuven managed PCs, BitLocker is typically pre-enabled. To encrypt an external drive:
-
-        <div class="steps-list" markdown>
-
-        1. Insert the external hard drive.
-        2. Open **File Explorer**, right-click the drive, and select **Turn on BitLocker**.
-        3. Choose how you want to unlock the drive (password is the simplest option).
-        4. Save or print the **recovery key** — store it securely (e.g., in your OneDrive or a password manager). Without this key, you cannot recover data if you forget the password.
-        5. Choose **Encrypt entire drive** and click **Start encrypting**.
-
-        </div>
-
-    === "Mac (Disk Utility)"
-
-        <div class="steps-list" markdown>
-
-        1. Insert the external hard drive.
-        2. Open **Disk Utility** (Applications > Utilities > Disk Utility).
-        3. Select the external drive in the sidebar and click **Erase**.
-        4. Set the **Format** to **APFS (Encrypted)** or **Mac OS Extended (Journaled, Encrypted)**.
-        5. Enter and confirm a password. Store this password securely.
-        6. Click **Erase** to format and encrypt the drive.
-
-            !!! warning
-                Erasing the drive will delete all existing data. Back up any important files before encrypting.
-
-        </div>
+    The steps are on [Computer set-up](../../get-started/computer-setup.md#encrypting-external-hard-drives).
 
 ### 6. Store signed consent forms
 
@@ -121,10 +111,10 @@ At the end of your study, you can bring them to the lab's physical data archive 
 Reorganise all the raw data files in your `BIDS/` folder according to the **BIDS standard**, independent of their modality (BIDS guidelines for [behavioural data](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/behavioral-experiments.html); [EEG data](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/electroencephalography.html); [fMRI data](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/magnetic-resonance-imaging-data.html)).
 
 - Personal demographic information you collect (age, education level, handedness, etc.) is considered research data if you use them in your analysis, so they need to be stored pseudonymously as well. In BIDS, these can be described in a [participant file](https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/data-summary-files.html#participants-file) in the root directory of the dataset.
-- Make sure to add all the [modality agnostic files](https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files.html) the BIDS format requires, such that your experiment and dataset is properly documented (see also the guidelines [here](./offboarding.md#research-data-in-bids)).
+- Make sure to add all the [modality agnostic files](https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files.html) the BIDS format requires, such that your experiment and dataset is properly documented (see also the guidelines [here](#research-data-in-bids)).
 - For fMRI experiments, you can find a detailed in-lab example on how to do this for fMRI data [here](../fmri/analysis/fmri-bids-conversion.md). If possible (i.e., if it doesn't impact your research results), [deface your images](https://admin.kuleuven.be/privacy/en/studpers/pae/pseudonymisation#autotoc-item-autotoc-5) in this step to make the data more pseudonymous.  
 - Note that you can include additional subdirectories within your `BIDS/` directory, such as a `stimuli/` directory [to store your stimulus files](https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/events.html#stimuli-directory), or a `docs/` directory with supporting documents (e.g., test protocol, reports, presentations). The latter is not formally part of BIDS, but can be added to a to `.bidsignore` file to exclude from BIDS validation. You can also decide to keep this outside of the `BIDS` folder but save it in the Sharepoint project folder instead.
-- Once you are ready, you can check whether your folder is BIDS compatible [here](https://github.com/bids-standard/bids-validator).
+- Once you are ready, you can check whether your folder is BIDS compatible [here](../fmri/analysis/fmri-bids-conversion.md#10-validating-your-bids-structure).
 
 ### 2. Backup to ManGO
 
@@ -136,13 +126,13 @@ Push the data in your `sourcedata/` and `BIDS/` folders on Sharepoint to ManGO (
 !!! Tip
     You don't have to delete anything from Sharepoint after the transfer (back-up), but if you need more space you can consider deleting intermediate steps that can be reproduced based on the raw data and essential scripts.
 
-## Data preprocessing & analysis
+## Data preprocessing & analysis {#data-preprocessing-analysis}
 
 If the different steps below are followed in quick succession (or certain steps are done several times), repeated downloads/uploads make less sense and might be cumbersome. Therefore, they may be omitted, but researchers should keep in mind that ManGO is the main storage location for the research data and should thus be kept up to date.​
 
-Depending on the workflow, you may want to [mount the ManGO platform as a virtual folder](https://rdm-docs.icts.kuleuven.be/mango/clients/sftp_clients.html) and read the data from that point rather than (re)downloading the data.​
+Depending on the workflow, you may want to [mount the ManGO platform as a virtual folder](https://rdm-docs.icts.kuleuven.be/mango/clients/sftp_clients.html) and read the data from that point rather than (re)downloading the data. ManGO Drive and ownCloud, which show ManGO in your file explorer, are described on [ManGO for active research data](mango_active.md#accessing-mango-through-your-file-explorer).​
 
-Throughout the process, you should make sure that any new or modified scripts and analysis code are uploaded to the **GitHub environment** (see the page on [coding practices](../coding/version-control.md)).
+Throughout the process, you should make sure that any new or modified scripts and analysis code are uploaded to the **GitHub environment** (see the page on [version control](../coding/version-control.md)).
 
 ### 1. Download data
 
@@ -150,7 +140,7 @@ Download the data from Sharepoint or ManGO to a local computer (e.g., your lapto
 
 ### 2. Preprocess data
 
-Preprocess the data (see the guidelines for [setting up your fMRI analysis environment](../fmri/analysis/fmri-setup-env.md), [preprocessing of fMRI data](../fmri/analysis/fmri-prepocessing-qa.md) and [preprocessing of EEG data](../eeg/eeg-analysis.md)).
+Preprocess the data (see the guidelines for [setting up your fMRI analysis environment](../fmri/analysis/fmri-setup-env.md), [preprocessing of fMRI data](../fmri/analysis/fmri-prepocessing-qa.md) and [preprocessing of EEG data](../eeg/analysis/eeg-preprocessing.md)).
 
 ### 3. Perform analysis
 
@@ -163,7 +153,7 @@ Preprocess the data (see the guidelines for [setting up your fMRI analysis envir
 Organize and store all relevant preprocessing scripts and outputs in the appropriate `BIDS/` folders on your Sharepoint (preferably in open formats where feasible, with relevant metadata included).
 
 - All outputs from preprocessing can be stored in a `derivatives/` folder in the main BIDS dataset root following [BIDS conventions](https://bids-specification.readthedocs.io/en/stable/derivatives/introduction.html).
-- Create one subfolder per pipeline (e.g., `fmriprep/`, `first-level/`, `group-level/`, `mvpa-rsa/`, `mvpa-searchlight/`).
+- Create one subfolder per pipeline (e.g., `fmriprep/`, `fmriprep-mriqc/`, `fmriprep-spm/`, `fmriprep-spm-cosmomvpa/`, `rois/`).
 - Each subfolder must include a `dataset_description.json` file describing how the data were generated (e.g., software, version, pipeline). Optionally, include a `README` file for additional context or explanations.
 - Any code used to generate the derivatives from the source data (e.g., the analysis scripts and pipelines), may be included in a `code/` subdirectory. Extra documentation (and relevant images) may be included in a `docs/` subdirectory. Logs from running the code or other commands may be stored in a `logs/` subdirectory.
 
@@ -186,3 +176,49 @@ When your study is ready for publication, share the dataset via [RDR](RDR_sharin
 </div>
 
 See the full step-by-step guide at [RDR for data sharing](RDR_sharing.md).
+
+## Documentation expectations
+
+### Guiding principle
+
+Documentation should allow a new lab member or external researcher to understand what the data or files are, how they were created, and how they can be reused, without additional guidance from the original researcher.
+
+### Non-research project files  
+
+For non-research data stored on SharePoint or FriGO, documentation related to those files should be provided in the root directory of each project (e.g. a README) and include:
+
+- A short description of the files and their purpose
+- An overview of the folder structure with subfolder content and naming conventions
+- Types of files present (e.g. administrative documents, templates, meeting notes, stimuli)
+- Notes on what is final, ongoing, or obsolete
+- References to related research data, scripts, or repositories if applicable  
+
+Note-taking can be done using e.g. Obsidian (in the open `.md` format) and included in a `/doc` folder added to `.bidsignore`  to exclude it from BIDS validation.
+
+### Research data in BIDS
+
+For research data organized in BIDS format, documentation should include:
+
+- Study description, data modalities (e.g. MRI, EEG, behavioural, eye-tracking, DNN), number and type of participants (including key inclusion/exclusion criteria), stimuli, acquisition parameters/protocol, main experimental conditions/tasks, preprocessing/analysis steps
+- BIDS-required metadata and sidecar files: dataset description, participant information, modality-specific metadata, event files, data dictionaries
+- Make sure that the documentation covers all data stages: raw data (ground truth), derived data from preprocessing, intermediate and final analysis outputs
+- A README in the root directory explaining folder structure, relationship between raw and derived data, essential vs optional/legacy files, important notes/remarks (e.g., missing files). This is the primary place for free-form notes ensuring that the dataset remains understandable to other humans (<-> machines)
+- References/links to preprocessing/analysis scripts, software versions/pipelines used, and external repositories
+
+### Scripts and research software
+
+For scripts and research software, documentation should include:
+
+- A top-level README describing the purpose of the code, which part of the project it relates to, and the expected inputs and outputs
+- Clear instructions on how to run the scripts or pipeline, dependencies, software requirements/versions, and configuration files or parameters that need to be set
+- Inline comments or additional documentation explaining non-trivial processing steps, key analysis decisions, assumptions or known limitations
+- An indication of which scripts are final/reproducible vs exploratory/deprecated/superseded
+
+### Datasets published in public repositories
+
+For projects hosted on public (trusted) repositories, documentation should include:
+
+- A README in the root describing data modality/format, how the data were collected and processed, repository structure (folders and files), and relationship of raw vs derived data  
+- Metadata fields completed in the repository interface, including authorship, affiliations, keywords, subject areas, licensing, access restrictions/conditions, ethical/legal considerations, citation instructions for reuse, contact person(s)
+- A clear indication of restricted vs open files  
+- References to related publications, datasets, or code repositories

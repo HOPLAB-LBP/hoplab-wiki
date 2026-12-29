@@ -1,6 +1,6 @@
 # Preparing an EEG task
 
-This page describes the steps necessary to prepare your EEG experiment. Follow these steps if you have a behavioural paradigm ready that you need to adapt to EEG testing. You might be in a situation where you have a task script ready from a previous experiment. Here are the aspects of the task, described in this page, that you will need to pay special attention to when bringing your task to the EEG:
+This page describes the steps necessary to prepare your EEG experiment. Follow these steps if you have [a behavioural paradigm ready](../behaviour/bh-tasks.md#on-site-experiments) that you need to adapt to EEG testing. You might be in a situation where you have a task script ready from a previous experiment. Here are the aspects of the task, described in this page, that you will need to pay special attention to when bringing your task to the EEG:
 
 - **Sending triggers**: in order to analyse your EEG data, it's crucial to know *when* your events happened relative to when your EEG data was recorded. To keep track of this timing, we send triggers from the stimulus computer to the EEG computer.
 - **Using the photocell**: to ensure that the timing of our triggers is accurate with regards to what actually shows on the screen, we use a photo sensitive diode (aka a *photocell*), taped to the screen, that can detect changes in screen luminance with high temporal precision. Since this photocell is taped to the bottom left of the screen (to avoid obstructing the participant's view), we add a small square to the bottom left of our screen that changes luminance at the same time as we send a trigger.
@@ -53,13 +53,15 @@ These triggers will be sent in 8-bit format, meaning that you can send **integer
 }
 ```
 
+At the start of each run you check that the triggers arrive, as described under [Recording EEG-data](eeg-acquisition.md#recording-eeg-data).
+
 ## Using the photocell
 
 Triggers sent from the task computer are just like any other input from that computer: they take time to travel to their destination. Just like images are not shown the exact moment they are called to be shown, triggers are not received the exact moment they are sent. This delay between trigger sending and trigger receiving is **variable**, and can be substantial under some conditions. That's why we use a photocell to measure the exact moment when something changes on the screen.
 
 The photocell records with high temporal precision changes in luminance on the bottom left of the screen where it is taped. We use it to record the exact moment that images are being presented, by adding a small square to the bottom left of the screen that changes luminance at the same time as we show images. By making sure the stimuli (or any other visual event) and the square change on the same frame, we can use the photocell signal to know exactly when something changed on the screen. The result of this are recorded in the EEG data in a separate channel, alongside the other EEG channels.
 
-The best way to make use of this is to place a small black or white square at the correct location on the screen, and changing it everytime something changes on the screen. For instance you could have a black square during fixation, and a white square during stimulus presentation. Have a look at other scripts to ensure you are using the correct location, which will vary based on the monitor size and resolution. The following snippet creates a Psychopy `rectangle` object with the correct location and size based on the setup used in October 2025:
+The best way to make use of this is to place a small black or white square at the correct location on the screen, and changing it every time something changes on the screen. For instance you could have a black square during fixation, and a white square during stimulus presentation. Have a look at other scripts to ensure you are using the correct location, which will vary based on the monitor size and resolution. The following snippet creates a Psychopy `rectangle` object with the correct location and size based on the setup used in October 2025:
 
 ```python
 from psychopy import visual
@@ -79,6 +81,26 @@ The advantage of the photocell is not only that it allows you to know exactly *w
   ![photocell_design_example](../../assets/eeg-task-fig1.png)
   <figcaption>Photocell colour switch logic.</figcaption>
 </figure>
+
+## Psychopy-specific
+
+Psychopy has built-in functionality to nicely control for the timing of events. In particular, the `win.callOnFlip()` function allows you to build up a series of command that you would like to execute exactly when the next frame is being presented, which is very handy for sending triggers and logging events. Below is a code snippet showing how to use this function to (1) send a trigger, (2) draw a rectangle, and (3) log an event at the exact moment a stimulus is being presented:
+
+```python
+# prepare stimulus
+stimulus = visual.ImageStim(...)
+# prepare trigger and rectangle
+trigger = 56 # example trigger value between 0 and 255
+photocell_rectangle = visual.Rect(...)
+# draw stimulus and rectangle
+stimulus.draw()
+photocell_rectangle.draw()
+# send trigger and log event at the exact moment the frame is presented
+win.callOnFlip(serialport.write, struct.pack('>B', trigger))
+win.callOnFlip(log_event, 'stimulus_presented') # assuming you have a 'log_event' function
+# flip the window to present the frame
+win.flip()
+```
 
 ## Screen and visual angles
 
@@ -127,25 +149,23 @@ __TODO__: [Andrea] Measure the screen and the eye-to-screen distance in the EEG 
 
 When preparing your task for EEG, you will need pay extra attention to the trial timing, in particular to the **inter-trial interval** (ITI) and **jitter**. Having a decent ITI is important to allow the brain response to return to baseline. The jitter duration should also align with the design of your experiment—for example, to accommodate late ERP components such as the P300 or N400. A minimum inter-trial interval (ITI) of around 0.9 s provides sufficient time for these late components to resolve. Additionally, adding some jitter in the inter-trial interval is important to prevent participants from developing strong expectations about the upcoming stimulus. As a rule of thumb, think of having a jitter varying between 0.7 and 1.5s.
 
-## Psychopy-specific
+## Where next?
 
-Psychopy has built-in functionality to nicely control for the timing of events. In particular, the `win.callOnFlip()` function allows you to build up a series of command that you would like to execute exactly when the next frame is being presented, which is very handy for sending triggers and logging events. Below is a code snippet showing how to use this function to (1) send a trigger, (2) draw a rectangle, and (3) log an event at the exact moment a stimulus is being presented:
+<div class="grid cards" markdown>
 
-```python
-# prepare stimulus
-stimulus = visual.ImageStim(...)
-# prepare trigger and rectangle
-trigger = 56 # example trigger value between 0 and 255
-photocell_rectangle = visual.Rect(...)
-# draw stimulus and rectangle
-stimulus.draw()
-photocell_rectangle.draw()
-# send trigger and log event at the exact moment the frame is presented
-win.callOnFlip(serialport.write, struct.pack('>B', trigger))
-win.callOnFlip(log_event, 'stimulus_presented') # assuming you have a 'log_event' function
-# flip the window to present the frame
-win.flip()
-```
+- :octicons-rocket-24:{ .lg .middle } __[Data acquisition](eeg-acquisition.md)__
+
+    ---
+
+    Starting guide on all the practical aspects of collecting EEG data.
+
+- :octicons-gear-16:{ .lg .middle } __[EEG data preprocessing](analysis/eeg-preprocessing.md)__
+
+    ---
+
+    A simple workflow to preprocess your EEG data, from *raw files* to *epochs*.
+
+</div>
 
 <!--
 __TODO__: [Andrea,Tim] Create a PsychoPy EEG task template that implements trigger

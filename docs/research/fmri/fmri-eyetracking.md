@@ -6,16 +6,16 @@ The lab records eye movements during fMRI with an EyeLink 1000 long range. The s
     MR8 was decommissioned in 2026. The EyeLink and the eye-tracking computer moved to MR11 unchanged, but the room is different (where the camera stands, where it is powered, which mirror and marks are used). Plan a pilot with Ron Peeters before your first participant, and note what is different. The open points are listed under [To check at MR11](#to-check-at-mr11).
 
 !!! abstract "On this page"
-    - **You need**: an approved fMRI study that records eye movements, and a task script that controls the EyeLink.
+    - **You need**: an approved fMRI study that records eye movements. A task script that controls the EyeLink is advisable but not required: the steps below run the tracker by hand from the ET PC.
     - **You get**: the participant positioned for tracking, a calibrated and validated tracker, and one EDF file per run.
-    - **Skip this page** if you only need gaze estimated from the fMRI images themselves: see [bidsmreye](analysis/fmri-prepocessing-qa.md#processing-eye-tracking-data-with-bidsmreye).
+    - **Skip this page** if you only need gaze estimated from the fMRI images themselves: see [bidsmreye](analysis/fmri-prepocessing-qa.md#estimate-gaze-from-the-fmri-images-with-bidsmreye).
 
 ---
 
 ## The equipment
 
 - **EyeLink 1000 long range** system, including the camera and infrared light source
-- **ET box** to convert analog input from the EL-1000 to digital.
+- **ET box** to convert analogue input from the EL-1000 to digital.
 - **ET PC** to run the Eyelink software and control recordings and settings.
 - Power for the ET system is located in the back room.
 
@@ -91,10 +91,10 @@ Two computers are involved. The **ET PC** (SR Research calls it the Host PC) run
     -->
 
 ???+ steps "Calibrate"
-    1. Before starting **Smartbrain**, ensure the participant is in the optimal head position for calibration.
+    1. Before the first scan, ensure the participant is in the optimal head position for calibration.
     2. Check the settings once under **Set Options**: calibration type 9-point grid (HV9), random target order, auto-trigger pacing 1000 ms (manual, section 3.7). Return with **Previous Screen**.
     3. Press `C` to start calibration, and guide the participant to focus on the dots: ask them to look at the white spot in the middle of each target and to keep their head still.
-    4. When the word "stable" appears, press `SPACEBAR` 9 times for each point. In the manual, `ENTER` or `SPACEBAR` accepts the first fixation, and the other targets are then collected automatically; `M` switches to manual mode, where each point needs a key press, and `A` switches back. `Backspace` takes back the last point (manual, section 3.7).
+    4. When the word "stable" appears, press `SPACEBAR` to accept the point: 9 presses in all, one per point. A second press after the first point puts the calibration in manual mode, where each target waits for your key; if you press only once, the other targets are collected automatically at the pacing set in step 2 (`A` returns to automatic). `Backspace` takes back the last point (manual, section 3.7).
     5. Watch the crosses on the ET PC: for a 9-point calibration they should form three horizontal and three vertical lines. The result is graded **GOOD** (green) or **FAILED** (red). Press `ENTER` (or **Accept**) to accept it, or `ESC` to start again.
 
     <!--
@@ -122,9 +122,6 @@ Two computers are involved. The **ET PC** (SR Research calls it the Host PC) run
     __TODO__: [Roos] Screenshot: Output/Record screen during a run, at MR11. (Shot list, 2026-10-27.)
     -->
 
-!!! tip "Controlling EyeLink"
-    It is advisable to control the calibration, validation, recordings and data collection from the script you use for your fMRI task.
-
 ---
 
 ## Good practice in the scanner
@@ -140,7 +137,7 @@ These tips come from [Eye tracking in neuroimaging: tips & tricks][nau] by Matth
 ??? deflist "Cover reflections with tape"
     Unwanted reflections, for example from the head coil, can be blocked with duct tape.
 
-??? deflist "Never touch the mirror"
+???+ deflist "Never touch the mirror"
     The reflective foil of an eye-tracking mirror has no glass over it, and fingers damage it.
 
 ??? deflist "Try a lower sampling rate"
@@ -159,7 +156,7 @@ These tips come from [Eye tracking in neuroimaging: tips & tricks][nau] by Matth
 
 ## After the session
 
-Copy the EDF files with the rest of your data, and store them as described in [BIDS conversion](analysis/fmri-bids-conversion.md#11-converting-eye-tracking-data-to-bids).
+Copy the EDF files with the rest of your data, and store them as described in [BIDS conversion](analysis/fmri-bids-conversion.md#11-converting-eye-tracking-data-to-bids). When you record by hand, the EDF files are on the ET PC, by default in `\ELCL\DATA` on the EYELINK partition (manual, section 2.6).
 
 <!--
 __TODO__: [Andrea] When eyelink-task-template is public: say that EDF time 0 is its TRIGGER_RECEIVED message (recording starts before the scan; the 2023 task script writes no trigger message) and link align_eye_to_trigger.py. (Removed from the page 2026-10-28 until then.)
@@ -170,10 +167,10 @@ __TODO__: [Andrea] Add the tested MATLAB (Psychtoolbox) and Python (PsychoPy) sn
 
 ## Troubleshooting
 
-??? failure "CalPopUp2 Issues"
+??? failure "CalPopUp2 does not start"
     If **CalPopUp2** does not start properly (errors or failure to create a new file), restarting the **stimulus PC** should solve the issue.
 
-??? failure "Tracking Issues"
+??? failure "The eye is not tracked"
     If the eye is not being tracked during camera setup:
 
     - Ask the participant to adjust the mirror for better light.
@@ -198,14 +195,11 @@ Nothing below has been confirmed at MR11 yet. Check each point at the scanner du
 - Whether all calibration targets are visible inside the bore, or the calibration area must be made smaller.
 - How the illuminator power is changed with the long-range mount (the manual lists the power button, key `I`, for the desktop and remote mounts only).
 - Whether the scanner uses infrared motion tracking that must be switched off.
+- How the EDF files are copied off the ET PC.
 
 [el-manual]: https://natmeg.se/onewebmedia/EL1000_UserManual_1.52.pdf
 [nau]: https://matthiasnau.com/eye_tracking.html
 
 <!--
-__TODO__: [Andrea] Step "Set the pupil and corneal reflection thresholds" used to say "corneal reflex (CT)" (MR8 text); EyeLink calls it the corneal reflection (CR), now used on the page. Confirm. (Not asked yet.)
-__TODO__: [Andrea] Step "Calibrate" says "press SPACEBAR 9 times for each point" (MR8 text): the manual has one key press for the first point and automatic pacing after it, or one press per point in manual mode. Check the intended wording. (Not asked yet.)
-__TODO__: [Andrea] Step "Calibrate" mentions "Smartbrain": say what it is, or remove it. (Not asked yet.)
-__TODO__: [Andrea] Confirm the lab may reuse Matthias Nau's tips (the old eye-tracking index said permission was received; by whom, when?). (Not asked yet.)
 __TODO__: [Roos] Pilot at MR11 with Ron Peeters: report what differs from the MR8 steps and the list under "To check at MR11", and take the screenshots and photos listed in the hidden notes. (Pilot done before 2026-10-26; report not received yet.)
 -->

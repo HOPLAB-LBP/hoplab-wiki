@@ -61,19 +61,27 @@ Surface electrodes over a small hand muscle record the motor evoked potential (M
 
 ## Start-up and shut-down
 
-=== "Start-up"
+### Start-up
 
-    1. Check that the coil and its connector are dry, and that the coil cable is intact.
-    2. Switch on the neuronavigation: the main switch of the isolation transformer (the I/O box light turns green), then the Polaris camera, then the computer (Brainsight manual, pp. 23 to 24, for current systems). Give the camera 1 to 5 minutes to warm up.
-    3. Switch on the stimulator.
-    4. Open your Brainsight project and calibrate the coil (see [Session procedure](tms-procedure.md#before-the-session)).
+<div class="steps-list" markdown>
 
-=== "Shut-down"
+1. Check that the coil and its connector are dry, and that the coil cable is intact.
+2. Switch on the neuronavigation: the main switch of the isolation transformer (the I/O box light turns green), then the Polaris camera, then the computer (Brainsight manual, pp. 23 to 24, for current systems). Give the camera 1 to 5 minutes to warm up.
+3. Switch on the stimulator.
+4. Open your Brainsight project and calibrate the coil (see [Session procedure](tms-procedure.md#before-the-session)).
 
-    1. Save the Brainsight project, quit Brainsight and shut down the computer.
-    2. Always turn off the TMS machines before unplugging them from the wall.
-    3. At the end of the day, unplug the TMS machines.
-    4. Ensure all neuronavigation equipment (including the I/O box) is turned off at the end of the day.
+</div>
+
+### Shut-down
+
+<div class="steps-list" markdown>
+
+1. Save the Brainsight project, quit Brainsight and shut down the computer.
+2. Always turn off the TMS machines before unplugging them from the wall.
+3. At the end of the day, unplug the TMS machines.
+4. Ensure all neuronavigation equipment (including the I/O box) is turned off at the end of the day.
+
+</div>
 
 ## Troubleshooting
 
@@ -81,7 +89,7 @@ Surface electrodes over a small hand muscle record the motor evoked potential (M
     - Just after start-up, the camera reports "Temperature Low" and does not track for 1 to 5 minutes. Wait.
     - Check the line of sight: nothing between the camera and the tools, no sunlight or halogen light into the camera, no mirror or glass facing it.
     - Only one tool of each type may be in view: put spare trackers away.
-    - Clean dirty spheres as described above.
+    - Clean dirty spheres [as described above](#neuronavigation-brainsight).
 
 ??? failure "The registration error is high"
     After registration, run the pointer over the scalp and read the error. Consistently below 3 mm is excellent; below 5 mm is often acceptable, particularly if it is below 3 mm near your target (p. 121). If it is higher, touch the landmarks again, gently and without pushing into the skin, or add refinement points.
@@ -97,7 +105,6 @@ __TODO__: [Matilda] Which DuoMAG stimulator do we have? Paired pulses through on
 __TODO__: [Matilda] Your coil text says "reversed windings" and "Anderson connector"; neither appears in the Deymed documents (they list a separate 70BF-LQC-R and placebo 70BFP coils). Please check against the coil. (Not asked yet.)
 __TODO__: [Matilda] EMG amplifier and software (Brainsight EMG pod or a separate system?), electrode placement. (Not asked yet.)
 __TODO__: [Matilda] Start-up order: the steps above follow the Brainsight manual; is that how you do it, and where does the stimulator go in the order? Brainsight generation (Gen-1 or Gen-2)? (Not asked yet.)
-__TODO__: [Matilda] The Brainsight manual (p. 24) says the I/O box and camera can stay on indefinitely; your protocol says to switch them off at the end of the day. The page keeps your rule. OK? (Not asked yet.)
 __TODO__: [Matilda] The PSI floor plan boxes rooms 00.57 and 00.62: what is 00.62 used for? OK to publish the floor plan here? (Not asked yet.)
 __TODO__: [Matilda] Picture of the TMS room (overview, with the participant chair and where the camera stands). (Pictures asked by Andrea by e-mail, 2026-10-02; none in the shared folder yet.)
 __TODO__: [Matilda] Picture of the DuoMAG stimulator (front panel). (Pictures asked by Andrea by e-mail, 2026-10-02; none in the shared folder yet.)

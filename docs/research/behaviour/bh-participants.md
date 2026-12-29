@@ -1,4 +1,6 @@
-# Participant recruitment
+# Find participants
+
+This page covers how to find participants for a study: the recruitment channels, the faculty's Experiment Management System (EMS), consent, participation points, no-shows and payment.
 
 !!! warning
     Before starting participant recruitment, ensure your study is formally approved by the [ethical committee](https://research.kuleuven.be/en/integrity-ethics/ethics/committees) (if you didn't do this yet, check out [this page](../ethics/index.md)). Prepare this well in advance.
@@ -25,9 +27,9 @@ Healthy adult participants can be recruited in different ways:
 4. For testing non-Dutch speaking or other more specific populations that cannot be acquired through a student pool you can also use the paid [Prolific](https://www.prolific.com/)
     - Please note that payment for this service will need to occur through a PO statement (so not just a credit card payment). For this you will need to contact your financial antenna.
 
-### Recruitment through the faculty's online recruitment system
+## Recruitment through the faculty's online recruitment system
 
-The **Experiment Management System (EMS)**, managed through **Sona Systems**, is the Faculty of Psychology and Educational Sciences' platform for recruiting and managing research participants. Access it [here](https://psykuleuven.sona-systems.com?utm_source=chatgpt.com).
+The **Experiment Management System (EMS)**, managed through **Sona Systems**, is the Faculty of Psychology and Educational Sciences' platform for recruiting and managing research participants. Access it [here](https://psykuleuven.sona-systems.com).
 
 EMS can be used for:
 
@@ -40,7 +42,7 @@ EMS can be used for:
     For questions or technical support, ask your colleagues for support, consult the **[participant](https://www.youtube.com/watch?v=_1OnT2ZU6QQ) and [researcher](https://www.youtube.com/watch?v=ec8S3xfO-a8) tutorials** from Sona, or  
     contact **[ioco@kuleuven.be](mailto:ioco@kuleuven.be)**.
 
-#### Who can participate?
+### Who can participate?
 
 First-year psychology students can participate in research through EMS as part of their research methods course:
 
@@ -52,11 +54,11 @@ Other students and non-students can participate in **paid studies**.
 !!! warning "Consider recruitment bias"
     The EMS pool is strongly connected to the university population (faculty PPW). Studies recruiting primarily through EMS may therefore produce samples that are relatively young, highly educated, female or otherwise not representative of the general population.
 
-#### Set up your study
+### Set up your study
 
 Setting up an EMS study involves three main steps:
 
-??? numlist "Create an account"
+???+ numlist "Create an account"
     | Role                                 | How to get access                                   |
     | ------------------------------------ | --------------------------------------------------- |
     | Participant                        | Create an account through the EMS website           |
@@ -65,7 +67,7 @@ Setting up an EMS study involves three main steps:
 
     Researchers should provide their **U-number, first name, last name and KU Leuven email address** when requesting an account.
 
-??? numlist "Obtain ethics approval"
+???+ numlist "Obtain ethics approval"
 
     You can start preparing your study in EMS before obtaining ethics approval, but you cannot request EMS approval until you obtain formal ethical approval.
 
@@ -73,35 +75,40 @@ Setting up an EMS study involves three main steps:
 
     When submitting a study to EMS, you will need to provide your ethics approval code and the approval's expiry date.
 
-??? numlist "Set up your study"
+???+ numlist "Set up your study"
 
     To add a new study, follow the steps below (for more details, please watch [this tutorial](https://www.youtube.com/watch?v=ec8S3xfO-a8) and check out the latest info provided by [PPW](https://admin.kuleuven.be/mykuleuven/en/channel/50000339/research/research-support)):
 
+    <div class="steps-list" markdown>
+
     1. Complete the **study information** (make sure to double check all info before going to the next step; changes will require re-approval)
     2. Request **approval** of your study (this might take a few days, max. 10)
-    3. Add **timeslots** for participation (timeslot = participation deadline for online studies)
+    3. Add [**timeslots**](experimental-setup/bh-onsite.md#add-timeslots-to-your-sona-study) for participation (timeslot = participation deadline for online studies)
     4. Set **sign-up and cancellation deadlines** (cancellation deadline >= sign-up deadline)
     5. Add **accessibility information**
     6. **Activate** your study once it is ready and approved
 
+    </div>
+
     Check your study settings, timeslots and recruitment status regularly. Deactivate studies when recruitment is no longer ongoing, toggle back when you resume.
 
-    ??? warning "Be mindful of how inclusive and accessible your study is"
+    !!! warning "Be mindful of how inclusive and accessible your study is"
         As students rely on these experiments to collect the necessary research participation points for their research methods course, make sure to think about inclusivity and accessibility. Always specify whether the study location is wheelchair accessible and if students with disabilities can participate (e.g., motor, auditory, visual impairments, etc.). Ensure all first-years are eligible by putting the lower age limit at 16 in the ethical dossier. 
 
     ??? tip "Use the Sona Mobile app"
         The [Sona Mobile app](https://play.google.com/store/apps/details?id=com.sona_systems.mobile&hl=en_IE&pli=1) can be used to facilitate experiment scheduling (e.g., adding time slots, but not to set up your study) and assigning participation points.
 
-    ??? info "Collective sessions"
-        Students can receive a maximum of **12 PPs per academic year** through collective sessions. These are online studies that require large sample sizes. Researchers are usually asked to provide the study information to the IOCO coordinators by the end of August, after which a schedule will be drawn up for the whole academic year.
+### Collective sessions
 
-        Researchers are responsible for the **practical organisation** of collective sessions (e.g. booking rooms, equipment, setting up the study in EMS, credit granting, etc.). In the EMS, you can create collective sessions by allowing multiple participants to access the same time slot. 
-        
-        An overarching informed consent is provided through EMS, but **specific informed consent (and ethical approval) is still required for each collective session**.  
+Students can receive a maximum of **12 PPs per academic year** through collective sessions. These are online studies that require large sample sizes. Researchers are usually asked to provide the study information to the IOCO coordinators by the end of August, after which a schedule will be drawn up for the whole academic year.
 
-#### Running a study
+Researchers are responsible for the **practical organisation** of collective sessions (e.g. booking rooms, equipment, setting up the study in EMS, credit granting, etc.). In the EMS, you can create collective sessions by allowing multiple participants to access the same time slot.
 
-##### Informed consent and confidentiality
+An overarching informed consent is provided through EMS, but **specific informed consent (and ethical approval) is still required for each collective session**.
+
+## Running a study
+
+### Informed consent and confidentiality
 
 Before participation, participants must receive the full study information and provide informed consent, in accordance with the approved ethics application.
 
@@ -111,7 +118,7 @@ Before participation, participants must receive the full study information and p
 Only collect personal data that is necessary for the study, and process them in accordance with the approved ethics application.
 
 !!! warning "Keep participant and research data separate"
-    Do not directly link the EMS code or Sona ID to a participant's research data. Assign each participant a **study-specific participant ID** according to the [approved data management procedures](../rdm/SOPs.md), and use this ID to link research data across different study components.
+    Do not directly link the EMS code or Sona ID to a participant's research data. Assign each participant a **study-specific participant ID** according to the [Study workflow](../rdm/SOPs.md#5-store-raw-data), and use this ID to link research data across different study components.
 
  For studies where no identifying information is required, participation via the EMS can remain fully anonymous. Some studies may require identifying information for **administrative purposes**:
 
@@ -119,11 +126,11 @@ Only collect personal data that is necessary for the study, and process them in 
 - Follow-up communication: If participants wish to receive study results or other follow-up information after the study, you may need to collect their email address.
 
 !!! warning "Keep confidential and research data separate"
-    You should keep such administrative/contact information separate from the research data, in a secure, access-restricted and password-protected file on your personal SharePoint. Do not include these details in the research dataset.
+    You should keep such administrative/contact information separate from the research data, in a secure, access-restricted and encrypted file on your personal SharePoint. Do not include these details in the research dataset.
 
-    Personal data collected solely for payment or follow-up should be retained only for as long as necessary for that purpose and deleted when it is no longer needed, in accordance with the [approved data management procedures](../rdm/SOPs.md).
+    Personal data collected solely for payment or follow-up should be retained only for as long as necessary for that purpose and deleted when it is no longer needed, in accordance with step 7 of the [Study workflow](../rdm/SOPs.md#7-store-confidential-data-securely).
 
-##### Research participation points
+### Research participation points
 
 For credit-based studies:
 
@@ -139,13 +146,21 @@ For credit-based studies:
 ??? info "Mixed studies"
     If a study offers financial compensation and research participation points, set it up as a **credit study** and assign **0 credits to participants who are paid** to avoid that the timeslot is left open. You can add a comment that a payment was made.
 
-##### Financial compensation
+### No-shows
 
-The standard financial compensation indicated in the current EMS guidance is €10/hour, although exceptions may apply for high-effort or aversive studies (such as fMRI or EEG).
+We distinguish between **excused** and **unexcused** no-shows.
 
-Across NeuroSPACE, participant compensation was increased in October 2025 to **€15/hour for behavioral and EEG studies**, and to **€30/hour for fMRI studies**. If you are not sure, check your informed consent form for the correct compensation rate.
+- An **excused no-show** is communicated to the researcher, typically by email.
+- An **unexcused no-show** is not communicated and results in a **−0.5 PP penalty**.
+- After **5 unexcused no-shows**, the participant's EMS account is blocked.
 
-??? info " Detailed instructions for reimbursing participants"
+## Financial compensation
+
+Across NeuroSPACE, participant compensation was increased in October 2025 to **€15/hour for behavioural and EEG studies**, and to **€30/hour for fMRI studies**. If you are not sure, check your informed consent form for the correct compensation rate.
+
+The standard financial compensation indicated in the current EMS guidance is €10/hour, although exceptions may apply for high-effort or aversive studies (such as [fMRI](../fmri/fmri-get-started.md#booking-the-scanner) or [EEG](../eeg/eeg-acquisition.md#recruiting-participants)).
+
+???+ info " Detailed instructions for reimbursing participants"
 
     For paid studies, participant reimbursement from grant money is processed using an **Excel file**, that you send to the financial antenna (in our case, [Agna](mailto:agna.marien@kuleuven.be)). It is advised not to do this for each participant separately, but batch them together to ensure efficiency. 
     
@@ -153,7 +168,7 @@ Across NeuroSPACE, participant compensation was increased in October 2025 to **�
 
     <div class="steps-list" markdown>
 
-    1. Use the appropriate **KU Leuven reimbursement Excel template**, depending on whether the participant has a Belgian IBAN or not ([Belgian Payment Excel](https://kuleuven.sharepoint.com/:x:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/Practical%20aspects/Participant%20payment/template%20participants%20with%20belgian%20account%20numbers.xlsx?d=w90debbbdd86e4ebab4c32c42d02ec9e4&csf=1&web=1&e=VfcP7g), [International Payment Excel](https://kuleuven.sharepoint.com/:x:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/Practical%20aspects/Participant%20payment/template%20participants%20with%20foreign%20account%20numbers.xlsx?d=w1555b214f88b4114a9378d483aef71d4&csf=1&web=1&e=fCtsMe)). 
+    1. Use the appropriate **KU Leuven reimbursement Excel template**, depending on whether the participant has a Belgian IBAN or not ([Belgian Payment Excel](https://kuleuven.sharepoint.com/:x:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/Practical%20aspects/Participant%20payment/template%20participants%20with%20belgian%20account%20numbers.xlsx?d=w90debbbdd86e4ebab4c32c42d02ec9e4&csf=1&web=1&e=VfcP7g) :material-lock:{ .status-icon title="Lab members only" }, [International Payment Excel](https://kuleuven.sharepoint.com/:x:/r/sites/T0005824-Hoplab/Shared%20Documents/Hoplab/Research/Practical%20aspects/Participant%20payment/template%20participants%20with%20foreign%20account%20numbers.xlsx?d=w1555b214f88b4114a9378d483aef71d4&csf=1&web=1&e=fCtsMe) :material-lock:{ .status-icon title="Lab members only" }). 
 
     2. **Do not change the columns or structure** of the Excel templates!
 
@@ -179,15 +194,7 @@ Across NeuroSPACE, participant compensation was increased in October 2025 to **�
     </div>
 
     !!! warning "Protect payment information"
-        Payment information is confidential personal data. Keep it separate from research data in a secure, access-restricted and password-protected file on your personal SharePoint. Retain only for as long as necessary and delete it when it is no longer needed, in accordance with the [approved data management procedures](../rdm/SOPs.md).
-
-##### No-shows
-
-We distinguish between **excused** and **unexcused** no-shows.
-
-- An **excused no-show** is communicated to the researcher, typically by email.
-- An **unexcused no-show** is not communicated and results in a **−0.5 PP penalty**.
-- After **5 unexcused no-shows**, the participant's EMS account is blocked.
+        Payment details are confidential. See [Keep confidential and research data separate](#informed-consent-and-confidentiality).
 
 <!--
 __TODO__: [Klara] Add a section on recruiting non-student participant populations (e.g., elderly, patients, children, parents, domain-specific experts). Include: ask colleagues for tips (Ibe, Laura, Silke, Brent, Floor, etc.), how to get access to KWS (clinical recruitment system) if needed, specific ethical considerations for vulnerable populations, and practical tips for recruitment outside the EMS pool.

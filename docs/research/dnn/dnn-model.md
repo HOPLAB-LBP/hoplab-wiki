@@ -1,4 +1,4 @@
-# Compare with a model
+# Test hypotheses about the layers
 
 !!! abstract "On this page"
     - **You need:** the toy kit and the ResNet-50 features from [Extract activations](dnn-extract.md) (`resnet50_features.npz`).
@@ -9,7 +9,7 @@
 
 ## What is a model RDM?
 
-A model RDM writes a hypothesis down as distances between images. Two images with the same value of a property are similar (distance 0), and two images with different values are not (distance 1). We test three such models:
+A model RDM (representational dissimilarity matrix) writes a hypothesis down as distances between images. Two images with the same value of a property are similar (distance 0), and two images with different values are not (distance 1). We test three such models:
 
 - **category:** critter, food or spooky, which is about what the image shows;
 - **scene:** meadow, room or night, which is about how the whole image looks;
@@ -161,7 +161,7 @@ print(rsa.round(2))
 
 Every layer follows the scene far more than anything else, from 0.76 at maxpool to 0.88 at layer3 and 0.78 at avgpool. Position rises to 0.23 at layer2 and falls to 0.00 at avgpool, which averages every map over space and so discards where things are. Category stays near zero in every layer (0.03 to 0.07): the ImageNet features of ResNet-50 do not group our cartoon sprites by category.
 
-??? example "Several models at once"
+??? info "Several models at once"
     When your models correlate, a layer that follows one of them also matches the other. A weighted model asks how much each one contributes once the others are taken into account. rsatoolbox fits its weights to the layer RDM by regression, and the fit has to be judged on sprites it was not fitted on:
 
     ```python
@@ -225,7 +225,7 @@ Every layer follows the scene far more than anything else, from 0.76 at maxpool 
 
 ## 3. Decoding: which layers let you read out each property
 
-Decoding asks the question in another way, by testing whether a linear classifier can read the property out of the layer for sprites it has not seen. Two baselines tell you what to expect without a trained network: the pixels themselves, and AlexNet with random weights.
+Decoding asks the question in another way, by testing whether a linear classifier can read the property out of the layer for sprites it has not seen. Two baselines tell you what to expect without a trained network: the pixels themselves, and ResNet-50 with random weights.
 
 ```python
 import torch
@@ -282,7 +282,7 @@ print(decoding.round(2))
 
 1. Fixes the random starting weights, so the baseline is the same network on every run.
 2. Layers differ enormously in size (802,816 numbers per image in layer1, 2,048 in avgpool, 6,912 pixels), and a classifier has an easier time with more features. A random projection maps every input onto the same 1,000 dimensions. It is chosen without looking at the data or the labels (only the seed and the number of features matter), so projecting all images at once leaks nothing.
-3. A linear support vector machine, the same classifier as on [Compare with human data](dnn-compare.md), where a note explains when to use shrinkage LDA instead. The scaler is part of the pipeline, so it is fitted on the training sprites only.
+3. A linear support vector machine, the same classifier as on [Compare with human data](dnn-compare.md#decoding), where a note explains when to use shrinkage LDA instead. The scaler is part of the pipeline, so it is fitted on the training sprites only.
 4. Each fold tests six sprites, two per category, that the classifier has not seen, with all six of their versions.
 
 ??? example "Output"
@@ -368,11 +368,8 @@ print(p_category.round(3))
 
 The scene is decoded perfectly from every input, the pixels included, and position nearly so from the layers (94% to 100%, against 84% from the pixels). Category is a different story. On new sprites, the pretrained layers reach 31% to 49% (chance 33%), no better than the same network with random weights (34% to 49%) or the pixels (38%), and only layer3 comes close to significance (p = 0.050 with 100 permutations). For these cartoon categories, the ImageNet training of ResNet-50 adds nothing that a random network or the pixels do not already give. The [training page](dnn-train.md) tells the same story: even a network trained on the sprites recognises the category of new ones only 50% to 63% of the time.
 
----
-
-## Look at the RDMs
-
-The numbers above summarise each layer's RDM in one value per model. The RDMs themselves can show structure that none of the three models describes. [Compare with human data](dnn-compare.md#look-at-your-rdms) plots them for the layers and the brain regions, with an MDS under each, and tests two more models, the pixels and CLIP's image embedding, for what the plots reveal.
+!!! tip "Look at the RDMs"
+    The numbers above summarise each layer's RDM in one value per model. The RDMs themselves can show structure that none of the three models describes. [Compare with human data](dnn-compare.md#look-at-your-rdms) plots them for the layers and the brain regions, with an MDS under each, and tests two more models, the pixels and CLIP's image embedding, for what the plots reveal.
 
 ---
 
@@ -385,7 +382,7 @@ The numbers above summarise each layer's RDM in one value per model. The RDMs th
     A classifier finds any direction in the layer that separates the groups, however small. RSA asks whether the property shapes the layer's overall geometry. A property can be decodable and still play a minor part in how the layer organises the images, so read the two together.
 
 ??? info "One network is one instance"
-    Networks with the same architecture and training data, but different random starting weights, end up with different representations, and their RDMs differ ([Mehrer et al., 2020](https://doi.org/10.1038/s41467-020-19632-w)). The pretrained AlexNet is one such instance. A claim about an architecture or a training regime needs several instances trained with different seeds.
+    Networks with the same architecture and training data, but different random starting weights, end up with different representations, and their RDMs differ ([Mehrer et al., 2020](https://doi.org/10.1038/s41467-020-19632-w)). The pretrained ResNet-50 is one such instance. A claim about an architecture or a training regime needs several instances trained with different seeds.
 
 ---
 

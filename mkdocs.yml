@@ -7,90 +7,95 @@ repo_url: https://github.com/HOPLAB-LBP/hoplab-wiki/
 repo_name: HOPLAB-LBP/hoplab-wiki
 edit_uri: edit/main/docs/
 
+# The Quick start page is generated from README.md: its edit button opens README.md
+hooks:
+  - scripts/mkdocs_hooks.py
+
 nav:
   - Home: index.md
   - Getting started:
     - get-started/index.md
-    - Useful links: get-started/useful-links.md
-    - Mailing lists: get-started/mailing-lists.md
+    - Onboarding checklist: research/rdm/onboarding.md
     - Practical set-up: get-started/practical-setup.md
     - Computer set-up: get-started/computer-setup.md
+    - Mailing lists and channels: get-started/mailing-lists.md
+    - Lab meetings: get-started/lab-meetings.md
     - Administrative procedures: get-started/admin-procedures.md
     - Student starter pack: get-started/student-starter-pack.md
+    - Useful links: get-started/useful-links.md
   - Research:
     - research/index.md
     - Research data management:
       - research/rdm/index.md
-      - Onboarding checklist: research/rdm/onboarding.md
       - Study workflow: research/rdm/SOPs.md
       - SharePoint for daily use: research/rdm/sharepoint_daily.md
-      - ManGO for active data: research/rdm/mango_active.md
+      - ManGO for active research data: research/rdm/mango_active.md
       - FriGO for archiving: research/rdm/frigo_archive.md
       - RDR for data sharing: research/rdm/RDR_sharing.md
       - Offboarding checklist: research/rdm/offboarding.md
     - Ethical approval:
       - research/ethics/index.md
-      - EC onderzoek: research/ethics/MEC.md
-      - SMEC: research/ethics/SMEC.md
+      - "EC onderzoek: fMRI, TMS, patients": research/ethics/MEC.md
+      - "SMEC: behaviour, EEG": research/ethics/SMEC.md
     - Coding practices:
       - research/coding/index.md
       - Environment & editor setup: research/coding/environment-setup.md
       - Version control: research/coding/version-control.md
     - Behaviour:
       - research/behaviour/index.md
-      - Find participants: research/behaviour/bh-participants.md
       - Set up your experiment:
         - research/behaviour/experimental-setup/index.md
-        - Online Experiments (jsPsych): research/behaviour/experimental-setup/pavlovia-jspsych.md
-        - Online Experiments (PsychoPy): research/behaviour/experimental-setup/pavlovia-psychopy.md
+        - Online experiments with jsPsych: research/behaviour/experimental-setup/pavlovia-jspsych.md
         - Multi-session training studies: research/behaviour/experimental-setup/pavlovia-training-study.md
-        - On-site Experiments: research/behaviour/experimental-setup/bh-onsite.md
+        - Online experiments with PsychoPy: research/behaviour/experimental-setup/pavlovia-psychopy.md
+        - On-site experiments: research/behaviour/experimental-setup/bh-onsite.md
       - Behavioural tasks: research/behaviour/bh-tasks.md
+      - Find participants: research/behaviour/bh-participants.md
     - fMRI:
       - research/fmri/index.md
-      - First steps: research/fmri/fmri-get-started.md
+      - First steps in fMRI: research/fmri/fmri-get-started.md
       - MR11 equipment reference: research/fmri/fmri-equipment.md
       - MR11 scanning procedure: research/fmri/fmri-procedure.md
       - Scanning children (MR11): research/fmri/fmri-children.md
-      - Eye tracking: research/fmri/fmri-eyetracking.md
+      - Eye tracking during fMRI: research/fmri/fmri-eyetracking.md
       - Flanders 7T (Brussels): research/fmri/fmri-7t.md
       - MR8 (decommissioned): research/fmri/fmri-mr8.md
       - Analysis workflow:
           - research/fmri/analysis/index.md
-          - 0. General information: research/fmri/analysis/fmri-general.md
+          - fMRI workflow example: research/fmri/analysis/fmri-andrea-workflow.md
+          - 0. Organise your project folder: research/fmri/analysis/fmri-general.md
           - 1. Set up your environment: research/fmri/analysis/fmri-setup-env.md
           - 2. BIDS conversion: research/fmri/analysis/fmri-bids-conversion.md
-          - 2b. Anonymization for sharing: research/fmri/analysis/fmri-anonymization.md
-          - 3. Pre-processing and QA: research/fmri/analysis/fmri-prepocessing-qa.md
-          - 4a. First-level analysis - GUI: research/fmri/analysis/fmri-glm.md
-          - 4b. First-level analysis - Scripting: research/fmri/analysis/fmri-glm-script.md
+          - 2b. Pseudonymisation for sharing: research/fmri/analysis/fmri-anonymization.md
+          - 3. Pre-processing and quality assessment: research/fmri/analysis/fmri-prepocessing-qa.md
+          - 3b. fMRIPrep on the HPC: research/fmri/analysis/fmri-hpc.md
+          - 4a. GLM in SPM - GUI: research/fmri/analysis/fmri-glm.md
+          - 4b. GLM in SPM - scripting: research/fmri/analysis/fmri-glm-script.md
           - 5. Regions of interest: research/fmri/analysis/fmri-rois.md
           - 6a. Multivariate analysis - Python: research/fmri/analysis/fmri-mvpa-python.md
           - 6b. Multivariate analysis - MATLAB: research/fmri/analysis/fmri-mvpa.md
-          - fMRI workflow example: research/fmri/analysis/fmri-andrea-workflow.md
           - Meta-analysis with NiMARE: research/fmri/analysis/fmri-nimare.md
-          - fMRIprep on HPC: research/fmri/analysis/fmri-hpc.md
     - EEG:
       - research/eeg/index.md
+      - Preparing an EEG task: research/eeg/eeg-task.md
       - Data acquisition: research/eeg/eeg-acquisition.md
-      - Creating EEG tasks: research/eeg/eeg-task.md
-      - EEG data analysis: research/eeg/eeg-analysis.md
       - EEG data preprocessing: research/eeg/analysis/eeg-preprocessing.md
+      - EEG data analysis: research/eeg/eeg-analysis.md
       - EEG troubleshooting: research/eeg/eeg-troubleshooting.md
     - TMS:
       - research/tms/index.md
-      - First steps: research/tms/tms-get-started.md
+      - First steps in TMS: research/tms/tms-get-started.md
       - Safety and emergencies: research/tms/tms-safety.md
       - Lab and equipment: research/tms/tms-equipment.md
       - Session procedure: research/tms/tms-procedure.md
 #    - Eye-tracking:
 #      - research/eyetracking/index.md
-    - Neural Networks:
+    - Neural networks:
       - research/dnn/index.md
       - Set up and pick a model: research/dnn/dnn-setup.md
-      - Train or fine-tune: research/dnn/dnn-train.md
+      - Train or fine-tune a model: research/dnn/dnn-train.md
       - Extract activations: research/dnn/dnn-extract.md
-      - Compare with a model: research/dnn/dnn-model.md
+      - Test hypotheses about the layers: research/dnn/dnn-model.md
       - Compare with human data: research/dnn/dnn-compare.md
   - Science outreach: outreach.md
   - Contribute:
@@ -128,6 +133,7 @@ theme:
     - content.tabs.link
     - content.code.annotate
     - content.code.copy
+    - content.tooltips # styled tooltips: glossary terms, status icons
     - content.code.select
     - content.action.edit
     - navigation.instant
@@ -169,12 +175,19 @@ markdown_extensions:
   - pymdownx.keys
   - pymdownx.mark
   - pymdownx.smartsymbols
-  - pymdownx.snippets
+  - abbr # glossary: the terms in includes/abbreviations.md get a hover definition on every page
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abbreviations.md
   - pymdownx.striphtml
   - pymdownx.magiclink
   - pymdownx.progressbar
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences: # ```mermaid fences are drawn as diagrams
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tilde
   - pymdownx.tabbed:
       alternate_style: true
@@ -209,6 +222,10 @@ plugins:
   # The git-based page footer (last update, contributors) is added in mkdocs-ci.yml,
   # so a local `mkdocs serve` needs no git. Preview it with: mkdocs serve -f mkdocs-ci.yml
 
+# A change to a shared snippet or to the glossary reloads the preview
+watch:
+  - includes
+
 extra_css:
   - stylesheets/extra.css
   - stylesheets/resource-cards.css
@@ -217,6 +234,7 @@ extra_css:
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/details.js
+  - javascripts/checklist.js # ticks of <div class="checklist"> stay in the reader's browser
   - javascripts/yes-no-table.js # pills for Yes/No cells in <div class="yn-table">
   - javascripts/lightbox-zoom.js # zoom slider for the image lightbox
   - javascripts/source-file.js # footer: last update in the reader's time zone

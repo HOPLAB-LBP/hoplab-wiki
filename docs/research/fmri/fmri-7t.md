@@ -2,7 +2,7 @@
 
 **Flanders 7T** (also called *FIN2U* or *Fin2U*) is an ultra-high-field research MRI centre near Brussels, shared by the Flemish universities and university hospitals (Antwerp, Brussels, Ghent, Hasselt and Leuven). The scanner is a **GE HealthCare 7T** MRI system, in research use since early 2026. KU Leuven's contact person is Prof. Stefan Sunaert.
 
-This page explains how a 7T study differs from a study at MR11. Everything that is not specific to the 7T (ethics, safety course, participant handling, analysis) works as described in [First steps](fmri-get-started.md) and the [MR11 scanning procedure](fmri-procedure.md).
+This page explains how a 7T study differs from a study at MR11. Everything that is not specific to the 7T (participant handling, analysis) works as described in [First steps](fmri-get-started.md) and the [MR11 scanning procedure](fmri-procedure.md).
 
 !!! tip "For detailed information, go to the radiology wiki"
     The 7T team documents the scanner in the *Flanders-7T* space of the radiology wiki: the logbook of every scan day, scan protocols, GE sequence settings and data export. Check it first for anything this page does not cover.
@@ -31,7 +31,7 @@ This page explains how a 7T study differs from a study at MR11. Everything that 
 
 ## Where and who
 
-- **Location**: Research Park Zellik, Z.1 Researchpark 160, Zellik (west of Brussels).
+- **Location**: Research Park Zellik, Zone 1, Researchpark 120, 1731 Zellik (west of Brussels). See the [Flanders 7T website](https://7t-mri.be/).
 - **KU Leuven contact**: Prof. Stefan Sunaert ([stefan.sunaert@kuleuven.be](mailto:stefan.sunaert@kuleuven.be)), head of KU Leuven Radiology. Contact him for access, scan time, protocols and stimulus set-up.
 - **Centre management**: Hubert Raeymaekers, consulting manager of Flanders 7T ([hubert.raeymaekers@uzbrussel.be](mailto:hubert.raeymaekers@uzbrussel.be)).
 - **Scanner operation**: MRI technicians of UZ Brussel run the scanner during the sessions.
@@ -43,7 +43,7 @@ This page explains how a 7T study differs from a study at MR11. Everything that 
 
 ### Ethics and safety
 
-- The lab's umbrella application S70813 does **not** cover 7T scanning. Your EC approval must explicitly cover scanning at **7T** and at the Brussels site: discuss this with Klara before you submit or amend your application.
+- The lab's umbrella application S70813 does **not** cover 7T scanning. Your EC approval must explicitly cover scanning at **7T** and at the Brussels site: discuss this with Klara before you [submit or amend your application](../ethics/MEC.md).
 - The 7T has stricter safety rules than 3T. An implant or object that is safe at 3T is not necessarily safe at 7T. Ask the 7T team which screening form to use for your participants.
 - Ask Stefan Sunaert which safety course and access steps you need to attend 7T sessions.
 - **Glasses**: participants cannot wear their own glasses in the scanner. Ask the 7T team whether MRI-compatible glasses are available, or ask participants to wear contact lenses.
@@ -58,7 +58,7 @@ This page explains how a 7T study differs from a study at MR11. Everything that 
     - pad the head well, and keep head movements to a minimum during the session;
     - after the session, let the participant sit up slowly and rest for a few minutes before standing up and walking or driving.
 
-### Booking (provisional)
+### Booking *Provisional*{ .status .status--caution }
 
 There is no public online booking agenda for the 7T. So far, KU Leuven sessions take place on **Wednesdays**. To get scan time, contact **Stefan Sunaert** with your study, the number of participants and the session duration you need.
 
@@ -80,7 +80,7 @@ What the 7T team learned so far about **fMRI** (from the 7T logbook, February to
 
 ---
 
-## Stimulus presentation (provisional)
+## Stimulus presentation *Provisional*{ .status .status--caution }
 
 The stimulus set-up at the 7T (screen, trigger, response buttons, audio) is **not documented yet**. What we know:
 
@@ -94,13 +94,13 @@ Ask **Stefan Sunaert** for the current set-up well before your first session, an
 
 ---
 
-## On the scan day (provisional)
+## On the scan day *Provisional*{ .status .status--caution }
 
 The MRI technician runs the scanner. You are responsible for your participant and your experiment:
 
 <div class="steps-list" markdown>
 
-1. Send the participant clear directions to the centre in advance. Participants travel to the centre themselves: the participant compensation already covers their transport.
+1. Send the participant clear directions to the centre in advance. Participants travel to the centre themselves: the [participant compensation](../behaviour/bh-participants.md#financial-compensation) already covers their transport.
 2. Bring the signed consent form and the participant's completed 7T safety screening form.
 3. Explain the task and let the participant practise before they go in.
 4. Set up and test your stimulus presentation, trigger and buttons before the participant goes in.
@@ -118,7 +118,7 @@ Each scan day is also recorded in the logbook of the Flanders-7T space on the ra
 - GE stores the DICOMs of a session in a folder per exam (e.g., `e739/`) with one subfolder per series. A series is stored as many separate `.dcm` files: one fMRI run can be more than 10,000 files. GE does not export enhanced (4D) DICOM.
 - The data are exported at the scanner console as a compressed archive (`.tgz`) to a USB drive, or provided from the research PACS, which sorts the same data into readable folders. Ask the technician or Stefan Sunaert which route applies to your study.
 - For BIDS conversion, the 7T team has a preliminary **BIDScoin** map for the GE 7T data (`bidsmap_fin2u.yaml`). Ask Stefan Sunaert or Andrea for the current version.
-- Then follow the lab's [RDM workflow](../rdm/SOPs.md) and the [analysis workflow](analysis/index.md).
+- Then follow the lab's [Study workflow](../rdm/SOPs.md) and the [analysis workflow](analysis/index.md).
 
 <!--
 __TODO__: [Andrea] 7T stimulus set-up: display (size, resolution, viewing distance), trigger box and trigger key, response buttons and key codes, audio system, and whether we can bring our own laptop. Fill in "Stimulus presentation" and remove "provisional". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
@@ -126,7 +126,7 @@ __TODO__: [Andrea] Ask whether the trigger issue with the CRS device (7T logbook
 __TODO__: [Andrea] How 7T scan time is booked (calendar, request form, fixed KU Leuven Wednesdays?) and how it is invoiced. Replace the provisional booking section. (Not asked yet.)
 __TODO__: [Andrea] Which safety course, screening forms and access steps KU Leuven researchers need for the 7T. (Not asked yet.)
 __TODO__: [Andrea] Whether MRI-compatible glasses are available at the 7T. Update "Ethics and safety". (Not asked yet.)
-__TODO__: [Andrea] Confirm the address of the 7T centre and add directions (parking, entrance) for participants. (Not asked yet.)
+__TODO__: [Andrea] Add directions (parking, entrance) for participants; the official contact page (7t-mri.be/contact) gives only the address. (Not asked yet.)
 __TODO__: [Andrea] How 7T data reach KU Leuven researchers (USB export by the technician, research PACS, XNAT?), and where the current BIDScoin bidsmap is. Update "Getting your data" and store the bidsmap in the lab's Teams folder or a lab repository. (Not asked yet.)
 __TODO__: [Andrea] Add the lab's 7T fMRI protocol (sequence, resolution, TR, dummies, distortion-correction scans) once the first lab study is set up.
 -->

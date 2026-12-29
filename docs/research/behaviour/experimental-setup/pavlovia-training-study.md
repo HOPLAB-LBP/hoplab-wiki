@@ -1,11 +1,11 @@
-# Multi-session training studies on Pavlovia
+# Multi-session training studies
 
 Some studies require participants to come back many times over days or weeks, for example, perceptual **training** studies. This page explains how to run such a study on Pavlovia using jsPsych, and how to add the two things a multi-session study needs that a one-shot online experiment does not:
 
 1. **Cross-session progress tracking**: so a returning participant resumes exactly where they left off.
 2. **Automated email reminders**: so participants are prompted to return at the right intervals.
 
-This page assumes you are already comfortable building a basic jsPsych experiment and putting it on Pavlovia. If not, read [Online Experiments (jsPsych)](pavlovia-jspsych.md) first. The parts that are usually **new** to people — Google Apps Script and the tracking sheet — are explained step by step, with every click spelled out.
+This page assumes you are already comfortable building a basic jsPsych experiment and putting it on Pavlovia. If not, read [Online experiments with jsPsych](pavlovia-jspsych.md) first. The parts that are usually **new** to people — Google Apps Script and the tracking sheet — are explained step by step, with every click spelled out.
 
 A complete working implementation (a face-training study) is available as a reference here: [face-training-experiment](https://github.com/LauraSoen/face-training-experiment){target="_blank"}.
 
@@ -122,17 +122,25 @@ Apps Script is just JavaScript that runs on Google's servers, attached to your S
 
 ### Step 1: Open the script editor
 
+<div class="steps-list" markdown>
+
 1. In your Google Sheet, click the **Extensions** menu -> **Apps Script**.
 2. A new tab opens with a code editor and a file called `Code.gs` containing an empty `myFunction`.
+
+</div>
 
 !!! tip "Create the script FROM the sheet"
     Always open Apps Script via **Extensions -> Apps Script** from inside the Sheet. This "binds" the script to that specific Sheet, which is what lets the code find it automatically. If you instead create a standalone script from script.google.com, it won't be attached to any sheet and writes will silently fail.
 
 ### Step 2: Paste in the progress-tracking code
 
+<div class="steps-list" markdown>
+
 1. Delete the empty `myFunction` content.
 2. Paste in the full progress-tracking script (in the reference repo this is `Code.gs`).
 3. Click the **Save** icon.
+
+</div>
 
 This code defines two functions Google will call over the web: `doGet` (handles the "what block is this participant on?" request) and `doPost` (handles the "here's what happened this session" request).
 
@@ -162,10 +170,14 @@ You will paste this URL into the experiment's config (Part D).
 
 ### Step 4: Test the web app before touching the experiment
 
+<div class="steps-list" markdown>
+
 1. **Test reading:** paste your `/exec` URL into a browser with `?id=TEST01` added on the end:
    `https://script.google.com/macros/s/AKfy.../exec?id=TEST01`
    You should see a small block of JSON like `{"current_block_index":0,...}`. If you see a Google login or permission page instead, your deployment access isn't set to *Anyone* — redeploy.
 2. This first read also confirms the script is alive and reachable.
+
+</div>
 
 !!! note "If you change the code later, you must re-deploy"
     Editing the code in the editor does **not** update the live web app. After any change, go to **Deploy -> Manage deployments -> edit (pencil) -> Version: New version -> Deploy**. This keeps the same `/exec` URL. (Creating a *new deployment* instead gives you a *new* URL, which you'd then have to update everywhere — avoid that.)
@@ -178,9 +190,13 @@ Reminders are a second piece of Apps Script that runs on a schedule. It reads th
 
 ### Step 1: Add the reminder code
 
+<div class="steps-list" markdown>
+
 1. In the same Apps Script project, add the reminder script (in the reference repo this is `Reminders.gs`) — either paste it below the existing code or add a new script file (the **+** next to "Files").
 2. At the top of it, fill in the configuration: your reply-to email address and the Pavlovia run URL participants should click.
 3. Save.
+
+</div>
 
 ### Step 2: Create the `emails` tab
 
@@ -211,19 +227,27 @@ These thresholds are set in the script's configuration.
 
 In the Apps Script editor:
 
+<div class="steps-list" markdown>
+
 1. From the function dropdown (next to the Run button), select **`previewReminders`**.
 2. Click **Run**. Authorize if prompted (this adds the "send email" permission).
 3. Open **Execution log** (bottom of the screen). It prints who *would* be emailed — **nothing is actually sent**. Use this to check your `emails` tab and timing are right.
+
+</div>
 
 To make yourself a test case: give yourself a row in `emails` with an ID that exists in `state`, temporarily edit that participant's `updated` timestamp in the `state` tab to a few days ago, then run `previewReminders` — you should now see an eligible line.
 
 ### Step 5: Turn on the daily automation
 
+<div class="steps-list" markdown>
+
 1. Select **`installReminderTrigger`** in the function dropdown and click **Run** once. This schedules the reminder check to run automatically every day (e.g. ~09:00).
 2. Confirm it worked: click the **Triggers** icon (alarm clock) in the left sidebar — you should see one daily time-driven trigger.
 
-!!! tip "Set the timezone"
-    The daily run fires at the chosen hour in the **project's** timezone. Check it under **File -> Project Settings** (gear icon) and set it to your local zone (e.g. Europe/Brussels), otherwise "09:00" may be the middle of the night.
+</div>
+
+!!! tip "Set the time zone"
+    The daily run fires at the chosen hour in the **project's** time zone. Check it under **File -> Project Settings** (gear icon) and set it to your local zone (e.g. Europe/Brussels), otherwise "09:00" may be the middle of the night.
 
 You only run `installReminderTrigger` **once**. From then on it runs by itself. An empty `state` tab is fine — the daily job simply does nothing until participants exist, then starts emailing each one as they become eligible.
 
@@ -254,7 +278,7 @@ The flow inside the experiment is:
 
 ## Part E — Putting it on Pavlovia
 
-This follows the normal jsPsych-on-Pavlovia process (see [Online Experiments (jsPsych)](pavlovia-jspsych.md)), with two specifics for this setup:
+This follows the normal jsPsych-on-Pavlovia process (see [Online experiments with jsPsych](pavlovia-jspsych.md)), with two specifics for this setup:
 
 - Include the **Pavlovia jsPsych plugin** file, placed in a folder named **`vendor/`**.
 - Push your experiment files plus your `stimuli/` folder to the Pavlovia GitLab project, then switch to **Piloting** to test.
@@ -286,24 +310,51 @@ Do a full dress rehearsal with a test ID before any real participant:
 
 ## Troubleshooting
 
-| Problem | Likely cause | Solution |
-|---------|-------------|----------|
-| Experiment always starts at the first block | `PROGRESS_URL` is blank, or the GET failed | Check `config.js`; open `.../exec?id=TEST01` in a browser — you should get JSON, not a login page |
-| Google Sheet stays empty after a session | Web app deployed from a *standalone* script, or old version deployed | Create the script via **Extensions -> Apps Script** (bound to the sheet); re-deploy a **New version** |
-| Two rows for the same participant in `state` | ID stored as number vs text; or concurrent writes | Normalize IDs to text on read/write; use `LockService`; prefer text IDs like `P01` |
-| Edited the script but nothing changed | Live web app still runs the old code | **Deploy -> Manage deployments -> edit -> New version -> Deploy** |
-| `unable to link the PsychoJS library ... [Errno 17]` | A folder named `lib/` in the repo | Rename it to `vendor/`, delete the old `lib/`, re-push, toggle Inactive -> Piloting |
-| Reminder emails never arrive | Participant not yet eligible, or no `emails` row, or trigger not installed | Run `previewReminders` and read the log; check the `updated` timestamp and the `emails` tab; check the Triggers panel |
-| Reminder sent to a test participant by accident | A test ID in `state` also has a real address in `emails` | Remove test rows from `state` (and `emails`) before going live |
-| Save confirmation shows red / "not saved" | Cross-origin or deployment issue | Open the browser console (F12) during the session to read the actual error; re-deploy the web app |
+??? failure "Experiment always starts at the first block"
+    **Likely cause**: `PROGRESS_URL` is blank, or the GET failed
+
+    **Solution**: Check `config.js`; open `.../exec?id=TEST01` in a browser — you should get JSON, not a login page
+
+??? failure "Google Sheet stays empty after a session"
+    **Likely cause**: Web app deployed from a *standalone* script, or old version deployed
+
+    **Solution**: Create the script via **Extensions -> Apps Script** (bound to the sheet); re-deploy a **New version**
+
+??? failure "Two rows for the same participant in `state`"
+    **Likely cause**: ID stored as number vs text; or concurrent writes
+
+    **Solution**: Normalize IDs to text on read/write; use `LockService`; prefer text IDs like `P01`
+
+??? failure "Edited the script but nothing changed"
+    **Likely cause**: Live web app still runs the old code
+
+    **Solution**: **Deploy -> Manage deployments -> edit -> New version -> Deploy**
+
+??? failure "`unable to link the PsychoJS library ... [Errno 17]`"
+    **Likely cause**: A folder named `lib/` in the repo
+
+    **Solution**: Rename it to `vendor/`, delete the old `lib/`, re-push, toggle Inactive -> Piloting
+
+??? failure "Reminder emails never arrive"
+    **Likely cause**: Participant not yet eligible, or no `emails` row, or trigger not installed
+
+    **Solution**: Run `previewReminders` and read the log; check the `updated` timestamp and the `emails` tab; check the Triggers panel
+
+??? failure "Reminder sent to a test participant by accident"
+    **Likely cause**: A test ID in `state` also has a real address in `emails`
+
+    **Solution**: Remove test rows from `state` (and `emails`) before going live
+
+??? failure "Save confirmation shows red / &quot;not saved&quot;"
+    **Likely cause**: Cross-origin or deployment issue
+
+    **Solution**: Open the browser console (F12) during the session to read the actual error; re-deploy the web app
 
 ---
 
 ## Related pages
 
-- [Online Experiments (jsPsych)](pavlovia-jspsych.md)
-- [Online Experiments (PsychoPy)](pavlovia-psychopy.md)
+- [Online experiments with jsPsych](pavlovia-jspsych.md)
+- [Online experiments with PsychoPy](pavlovia-psychopy.md)
 - [Find participants](../bh-participants.md)
 - [Version control](../../coding/version-control.md)
-
----

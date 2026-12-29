@@ -1,4 +1,20 @@
-# Multi-variate analysis (MVPA/RSA) with CoSMoMVPA
+# Multivariate analysis - MATLAB
+
+<div class="timeline" markdown>
+
+1. [Set up your environment](fmri-setup-env.md)
+2. [BIDS conversion](fmri-bids-conversion.md)
+3. [Pre-processing and quality assessment](fmri-prepocessing-qa.md)
+4. [GLM in SPM](fmri-glm.md)
+5. [Regions of interest](fmri-rois.md)
+6. **Multivariate analysis** *6b. MATLAB*
+
+</div>
+
+!!! abstract "On this page"
+    - **You need:** MATLAB with CoSMoMVPA installed, and the files of the [tutorial repository](https://github.com/costantinoai/cosmomvpa_tutorial).
+    - **You get:** decoding and RSA with CoSMoMVPA, step by step, on synthetic data for two regions (V1 and IT).
+    - **Skip this page** if you work in Python: the [Python page](fmri-mvpa-python.md) runs both analyses on the output of an SPM GLM.
 
 !!! tip "We suggest Python for RSA"
     This page shows the MATLAB route with CoSMoMVPA. For RSA we suggest the [Python tutorial](fmri-mvpa-python.md) with [rsatoolbox](https://rsatoolbox.readthedocs.io/): it handles many details of RSA that are easy to get wrong, such as cross-validated distances, noise normalisation, the noise ceiling and model comparison.
@@ -13,19 +29,17 @@ learn how to go from raw data to advanced analyses that reveal the [structure of
 
     Some of the code used here (e.g., for plotting or clustering data) is **not shipped with CoSMoMVPA**, and can be found in the `utils` folder of the repository.
 
----
-
 ### Typical Pipeline for Real fMRI Data
 
 ![pipeline_flowchart](../../../assets/fmri_mvpa_data_flowchart.png)
 
 1. **Data Acquisition**: Collect fMRI data as participants perform tasks or view stimuli from different categories.
-2. **BIDS Conversion**: Convert raw data into the Brain Imaging Data Structure (BIDS) format. This standardization makes subsequent preprocessing and analysis much easier.
-3. **Preprocessing (fMRIPrep)**: Use minimal preprocessing to preserve fine-grained voxel-level patterns. fMRIPrep performs standardized alignment and normalization without over-smoothing or aggressive denoising, both of which can destroy subtle patterns critical for MVPA.
-4. **GLM Estimation (SPM)**:
+2. **[BIDS Conversion](fmri-bids-conversion.md)**: Convert raw data into the Brain Imaging Data Structure (BIDS) format. This standardization makes subsequent preprocessing and analysis much easier.
+3. **[Preprocessing (fMRIPrep)](fmri-prepocessing-qa.md)**: Use minimal preprocessing to preserve fine-grained voxel-level patterns. fMRIPrep performs standardized alignment and normalization without over-smoothing or aggressive denoising, both of which can destroy subtle patterns critical for MVPA.
+4. **[GLM Estimation (SPM)](fmri-glm.md)**:
     - **Beta images**: One per condition (category) and run.
     - **SPM.mat**: Contains the experiment design and regression coefficients.
-5. **Defining Regions of Interest (ROIs)**:
+5. **[Defining Regions of Interest (ROIs)](fmri-rois.md)**:
     - Use anatomical or functional Regions of Interest (ROI) masks to focus on specific brain regions.
     - Linear classifiers struggle with high-dimensional data — particularly when the number of features (voxels) are significantly higher than the number of observations (beta images), which is often the case with fMRI data. Therefore, restricting MVPA analyses to smaller ROIs is generally a good practice.
 
@@ -51,8 +65,6 @@ The goal is to investigate the **representational geometry** of two ROIs, V1 and
 
 ![flowchart](../../../assets/fmri_mvpa_categories_pretty.png)
 
----
-
 ### Hypothesis
 
 - **V1**: Similarities are based on low-level perceptual features (e.g., round vs. spiky).
@@ -60,9 +72,7 @@ The goal is to investigate the **representational geometry** of two ROIs, V1 and
 
 ---
 
-## Code
-
-### 1. Setup
+## 1. Setup
 
 We set up the MATLAB environment, ensuring reproducibility and proper paths.
 
@@ -83,22 +93,32 @@ outDir = fullfile(pwd, "results");
 
 ---
 
-### 2. (Optional) Loading Real Data from SPM
+## 2. (Optional) Loading Real Data from SPM
 
 If we had real data, after preprocessing and GLM estimation, we could load it like this:
 
 ```matlab
 % Example (not run here):
-spm_path = 'path_to_SPM.mat';
+spm_path  = 'path_to_SPM.mat';
 mask_path = 'path_to_ROI_mask.nii';
+
+% Loads one beta per condition and run. The run of each beta goes to ds.sa.chunks,
+% the name of its regressor to ds.sa.labels.
 ds = cosmo_fmri_dataset(spm_path, 'mask', mask_path);
+ds = cosmo_remove_useless_data(ds);
+
+% Targets are not set for you: give every condition a number, taken from its name.
+% SPM names look like 'Sn(1) face*bf(1)'.
+names = regexprep(ds.sa.labels, '^Sn\(\d+\) |\*bf\(1\)$', '');
+[~, ~, ds.sa.targets] = unique(names);
+cosmo_check_dataset(ds);
 ```
 
 For this tutorial, we are skipping this step because we use synthetic data.
 
 ---
 
-### 3. Synthetic Data Generation
+## 3. Synthetic Data Generation
 
 We generate synthetic data that mimics patterns in IT or V1. You can switch `roiName` between `"V1"` and `"IT"`.
 
@@ -123,7 +143,7 @@ ds = generate_clustered_dataset(numCategories, numSubjects, numRuns, ...
 
 ---
 
-### 4. Inspecting the Data
+## 4. Inspecting the Data
 
 Before proceeding, inspect the generated dataset:
 
@@ -144,23 +164,23 @@ plot_activation_heatmap(ds, labelNames, roiName, outDir);
 
 ---
 
-### 5. MVPA: Classification Analysis
+## 5. MVPA: Classification Analysis
 
 We use a simple Linear Discriminant Analysis (**LDA**) classifier with cross-validation to decode category information.
 
-The central idea is that **if differences between categories are present, the classifier will be able to pick that signal up**. When we use an MVPA classifier to brain data, we are testing whether the neural patterns (represented as voxel activity) for different categories contain distinct, systematic differences. If the brain region being analyzed encodes information about the categories in its activity patterns, the classifier will achieve accuracy above chance.
+The central idea is that **if differences between categories are present, the classifier will be able to pick that signal up**. When we use an MVPA classifier to brain data, we are testing whether the neural patterns (represented as voxel activity) for different categories contain distinct, systematic differences. If the brain region being analysed encodes information about the categories in its activity patterns, the classifier will achieve accuracy above chance.
 
 ![brain pattern svm](../../../assets/fmri_mvpa_brain_patterns_svm.png)
 
 In other words, the classifier looks at the activity from multiple voxels and tries to **find consistent differences between patterns** for different categories (e.g., cats vs. dogs). If those patterns are different enough, the classifier can "learn" to predict the category based on the brain activity by identifying separable representations in a high-dimensional space of neural activity.
 
-This works because the brain encodes information about what we see in these patterns—like a unique "signature" for each category. If the classifier succeeds, it shows that the brain region we're analyzing contains information relevant to distinguishing those categories.
+This works because the brain encodes information about what we see in these patterns—like a unique "signature" for each category. If the classifier succeeds, it shows that the brain region we're analysing contains information relevant to distinguishing those categories.
 
-#### Steps
+### Steps
 
 1. **Partitioning**: Divide the data into folds based on runs (e.g., leave-one-run-out).
 2. **Training & Testing**: Train on some runs, test on another run.
-3. **Evaluate Accuracy**: Compare accuracy to chance (1/8 = 12.5%).
+3. **Evaluate Accuracy**: Compare accuracy to chance (1/8 = 12.5%). Each class is one condition here, so 1/8 is the right chance level. When a class groups several conditions it is not: see [step 8 of the Python page](fmri-mvpa-python.md#8-decode-the-properties).
 
 ```matlab
 % Define the classifier
@@ -190,7 +210,7 @@ A confusion matrix helps identify which categories are easily distinguishable an
 
 ---
 
-### 6. Representational Dissimilarity Matrices (RDMs)
+## 6. Representational Dissimilarity Matrices (RDMs)
 
 ![correlation matrix](../../../assets/fmri_mvpa_correlation_matrix.png)
 
@@ -234,7 +254,7 @@ plot_rdm_full(rdms(3).dsm, labelNames, rdms(3).description);
 
 ---
 
-### 7. RSA Regression
+## 7. RSA Regression
 
 We now fit a linear model that predicts the data RDM from these model RDMs.
 
@@ -266,105 +286,107 @@ plot_rdms_and_coefficients(dataRdm, rdms, labels, result.samples, roiName, outDi
 
 Now that we have the full picture, let's re-run our full code, but this time we only see the main results for **the other synthetic ROI: V1**.
 
-```matlab linenums="1"
-%% Setup
-% Clear workspace, close figures, and reset command window
-clear all;
-close all;
-clc;
+??? example "Full code example"
 
-% Set random seed for reproducibility
-seed = 42;
-rng(seed);
+    ```matlab linenums="1"
+    %% Setup
+    % Clear workspace, close figures, and reset command window
+    clear all;
+    close all;
+    clc;
 
-% Add paths to required functions
-addpath("functions/");
-outDir = fullfile(pwd, "results");
+    % Set random seed for reproducibility
+    seed = 42;
+    rng(seed);
 
-%% Synthetic data generation
-% Parameters for synthetic data generation
-numCategories = 8;
-numRuns = 10;
-numSubjects = 1;
-numRepetitions = 1;
-size = "normal";
+    % Add paths to required functions
+    addpath("functions/");
+    outDir = fullfile(pwd, "results");
 
-% Choose ROI
-roiName = "V1"; % For low-level, perceptual representations
+    %% Synthetic data generation
+    % Parameters for synthetic data generation
+    numCategories = 8;
+    numRuns = 10;
+    numSubjects = 1;
+    numRepetitions = 1;
+    size = "normal";
 
-sigma = 0.6; % Data variability
+    % Choose ROI
+    roiName = "V1"; % For low-level, perceptual representations
 
-% Generate synthetic dataset
-ds = generate_clustered_dataset(numCategories, numSubjects, numRuns, ...
-    numRepetitions, sigma, seed, roiName, size);
-    
-%% Inspecting the data
-% Extract and display unique labels
-labelNames = unique(ds.sa.labels, 'stable');
-disp('Target to Label Mapping:');
-disp(table(ds.sa.targets, ds.sa.labels));
+    sigma = 0.6; % Data variability
 
-% Plot activation patterns
-plot_activation_heatmap(ds, labelNames, roiName, outDir);
+    % Generate synthetic dataset
+    ds = generate_clustered_dataset(numCategories, numSubjects, numRuns, ...
+        numRepetitions, sigma, seed, roiName, size);
 
-%% MVPA: Classification Analysis
-% Define the classifier
-classifier = @cosmo_classify_lda;
+    %% Inspecting the data
+    % Extract and display unique labels
+    labelNames = unique(ds.sa.labels, 'stable');
+    disp('Target to Label Mapping:');
+    disp(table(ds.sa.targets, ds.sa.labels));
 
-% Set up cross-validation partitions
-partitions = cosmo_nfold_partitioner(ds);
+    % Plot activation patterns
+    plot_activation_heatmap(ds, labelNames, roiName, outDir);
 
-% Perform cross-validation decoding
-[predictedLabels, accuracy] = cosmo_crossvalidate(ds, classifier, partitions);
+    %% MVPA: Classification Analysis
+    % Define the classifier
+    classifier = @cosmo_classify_lda;
 
-% Compute chance level
-chanceLevel = 1 / numCategories;
+    % Set up cross-validation partitions
+    partitions = cosmo_nfold_partitioner(ds);
 
-% Display the decoding results
-fprintf('Classification accuracy: %.2f%% (chance level: %.2f%%)\n', ...
-    accuracy * 100, chanceLevel * 100);
-    
-% Plot confusion matrix
-plot_confusion_matrix(ds.sa.targets, predictedLabels, numCategories, accuracy, ...
-    labelNames, roiName, outDir);
-    
-%% Representational Dissimilarity Matrices (RDMs)
-% Compute mean dataset across runs per category
-dsMean = cosmo_fx(ds, @(x) mean(x, 1), 'targets');
+    % Perform cross-validation decoding
+    [predictedLabels, accuracy] = cosmo_crossvalidate(ds, classifier, partitions);
 
-% Visualize categories in a 2D space using MDS
-plot_mds(dsMean, roiName, outDir);
+    % Compute chance level
+    chanceLevel = 1 / numCategories;
 
-% Compute the data RDM
-measureDsm = @cosmo_dissimilarity_matrix_measure;
-argsDsm.metric = 'correlation';
-argsDsm.center_data = true;
+    % Display the decoding results
+    fprintf('Classification accuracy: %.2f%% (chance level: %.2f%%)\n', ...
+        accuracy * 100, chanceLevel * 100);
 
-dataDsm = measureDsm(dsMean, argsDsm);
-dataRdm = squareform(dataDsm.samples);
+    % Plot confusion matrix
+    plot_confusion_matrix(ds.sa.targets, predictedLabels, numCategories, accuracy, ...
+        labelNames, roiName, outDir);
 
-% Generate model RDMs (theoretical structures)
-rdms = generate_model_rdms(numCategories);
+    %% Representational Dissimilarity Matrices (RDMs)
+    % Compute mean dataset across runs per category
+    dsMean = cosmo_fx(ds, @(x) mean(x, 1), 'targets');
 
-%% RSA Regression
-% Set up RSA regression
-measure = @cosmo_target_dsm_corr_measure;
-measureArgs = struct();
-measureArgs.center_data = true;
+    % Visualize categories in a 2D space using MDS
+    plot_mds(dsMean, roiName, outDir);
 
-% Prepare model RDM regressors
-regressorRDMs = cellfun(@(x) squareform(x)', {rdms.dsm}, 'UniformOutput', false);
-measureArgs.glm_dsm = regressorRDMs;
+    % Compute the data RDM
+    measureDsm = @cosmo_dissimilarity_matrix_measure;
+    argsDsm.metric = 'correlation';
+    argsDsm.center_data = true;
 
-% Run RSA regression
-result = measure(dsMean, measureArgs);
+    dataDsm = measureDsm(dsMean, argsDsm);
+    dataRdm = squareform(dataDsm.samples);
 
-% Extract category labels
-labels = dsMean.sa.labels;
+    % Generate model RDMs (theoretical structures)
+    rdms = generate_model_rdms(numCategories);
 
-% Plot results: observed RDM, model RDMs, and regression coefficients
-plot_rdms_and_coefficients(dataRdm, rdms, labels, result.samples, roiName, o
-```
+    %% RSA Regression
+    % Set up RSA regression
+    measure = @cosmo_target_dsm_corr_measure;
+    measureArgs = struct();
+    measureArgs.center_data = true;
+
+    % Prepare model RDM regressors
+    regressorRDMs = cellfun(@(x) squareform(x)', {rdms.dsm}, 'UniformOutput', false);
+    measureArgs.glm_dsm = regressorRDMs;
+
+    % Run RSA regression
+    result = measure(dsMean, measureArgs);
+
+    % Extract category labels
+    labels = dsMean.sa.labels;
+
+    % Plot results: observed RDM, model RDMs, and regression coefficients
+    plot_rdms_and_coefficients(dataRdm, rdms, labels, result.samples, roiName, outDir);
+    ```
 
 And the results:
 

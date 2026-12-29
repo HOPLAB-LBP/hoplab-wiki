@@ -18,11 +18,18 @@ Screen everyone before every session, as described in [Session procedure](tms-pr
 !!! danger "You cannot conduct TMS on someone"
     --8<-- "includes/tms-exclusions.md"
 
+??? info "Why the risk of a seizure is very low"
+    International safety guidelines limiting the intensity, duration and number of pulses that can be used were established in 1998. Following these guidelines, the risk of unexpected TMS-induced seizures in normal subjects is very low. In rare instances however, TMS has induced a seizure (or epileptic convulsion) even in participants without any predisposing illness. This risk is extremely low and is further minimised in our protocol because of our adherence to the international safety guidelines as described in the consensus conference in Siena, 2008 (Rossi et al., 2009) and during the International Federation of Clinical Neurophysiology (IFCN), in Siena, 2018 (Rossi et al., 2021), and our use of single- and dual-pulse TMS instead of repetitive TMS as commonly used in other KU Leuven research centres. It is therefore very important to respect certain safety measures. In addition, any TMS induced seizure would occur during stimulation or immediately after; it would not be expected to affect a participant hours or days after the TMS. Rossi et al. (2021) note an identifiable risk of 2/100 000 sessions (0.002%) of seizure in healthy participants who do not demonstrate risk factors during either single or paired pulse TMS.
+
 ## If something goes wrong
 
 Whatever happens, stop stimulating first. Then follow the procedure for what you see: [feeling unwell or fainting](#feeling-unwell-or-fainting), [headache](#headache) or [seizure](#seizure-or-suspected-seizure).
 
-### Feeling unwell or fainting
+???+ info "Differences between syncope and seizure"
+    - If fainting (syncope), people will usually regain alertness almost immediately after waking up and will not exhibit prolonged confusion, tongue-biting or bowel or bladder incontinence. People will usually recover quickly after being placed in a position that allows for blood flow back to the head (like head between knees or flat on ground with legs raised). __Syncope is frequently preceded by a prodrome (warning phase) which includes lightheadedness, nausea, tunnel vision, or a sense of warmth.__
+    - If it is a seizure, people will experience a "postictal" state leaving them confused, groggy, and disorientated for several minutes to hours post episode. __Seizures can begin with an aura (an unusual smell, taste, or visceral feeling) or strike entirely without warning.__
+
+## Feeling unwell or fainting
 
 In some cases, participants may feel unwell (nauseous), dizzy or feel as if they may pass out. This is almost always due to a vasovagal syncope; a common and usually harmless type of fainting that happens when the nervous system overreacts to a trigger, causing your heart rate and blood pressure to drop suddenly. Common triggers include; blood, medical instruments, needles, stress, anxiety or emotional upset, exhaustion, fatigue or dehydration, heat exposure, and standing for too long.
 
@@ -97,16 +104,16 @@ What to do if someone has a vasovagal syncope:
     - Pale skin (pallor)
     - Sweating
 
-### Headache
+## Headache
 
 TMS should not hurt. What is normal is the possibility of developing a mild headache towards the end of the session or even hours later.
 
 !!! danger "Stop the session if the participant feels sharp pain"
     If the participant experiences __any form of intense, sharp or acute transient pain in their head when receiving stimulation, it is important to discontinue the session as this is not a normal sensation.__
 
-According to [van der Velde et al., (2026)](https://www.sciencedirect.com/science/article/pii/S2352250X25002003) the most frequently reported physiological side effect of TMS is mild, transient headache. About a third of patients report headache and discomfort or pain on the scalp, jaw, eye, or neck regions during and shortly after stimulation This headache is usually rated at an intensity of 3 out of 10 and responds well to common analgesics within a few hours. If a participant mentions a headache, you can instruct them of this and recommend mild analgesics (e.g. paracetamol) if the participant deems it necessary.
+According to [van der Velde et al., (2026)](https://www.sciencedirect.com/science/article/pii/S2352250X25002003) the most frequently reported physiological side effect of TMS is mild, transient headache. About a third of patients report headache and discomfort or pain on the scalp, jaw, eye, or neck regions during and shortly after stimulation. This headache is usually rated at an intensity of 3 out of 10 and responds well to common analgesics within a few hours. If a participant mentions a headache, you can instruct them of this and recommend mild analgesics (e.g. paracetamol) if the participant deems it necessary.
 
-### Seizure or suspected seizure
+## Seizure or suspected seizure
 
 The following information and guidelines are from the [Epilepsy Foundation](https://www.epilepsy.com/recognition/first-aid-resources) and are adapted for the context of TMS:
 
@@ -133,7 +140,7 @@ The following information and guidelines are from the [Epilepsy Foundation](http
         - Restraining a person can lead to injuries and make the person more confused, agitated or aggressive
 3. STAY with them until they are awake and alert after the seizure
     - Most seizures end in a few minutes
-    - If a person appears to be choking, turn them off and call for help. If they are not able to cough and clear air passages on their own or having breathing difficulties, call for help immediately
+    - If a person appears to be choking, turn them on their side and call for help. If they are not able to cough and clear air passages on their own or having breathing difficulties, call for help immediately
 4. CALL for help
     - If the participant has no difficulties breathing or other high priority concerns, wait for the seizure to cease (unless it lasts for a prolonged period, 5 minutes or more) and then call for help.
     - Contact the internal KU Leuven emergency number, they will help to organise emergency assistance.
@@ -177,13 +184,6 @@ The following information and guidelines are from the [Epilepsy Foundation](http
     - Extreme fatigue, drowsiness or difficulty waking back up
     - A severe headache or muscle aches from voluntary contraction
 
-??? info "Differences between syncope and seizure"
-    - If fainting (syncope), people will usually regain alertness almost immediately after waking up and will not exhibit prolonged confusion, tongue-biting or bowel or bladder incontinence. People will usually recover quickly after being placed in a position that allows for blood flow back to the head (like head between knees or flat on ground with legs raised). __Syncope is frequently preceded by a prodrome (warning phase) which includes lightheadedness, nausea, tunnel vision, or a sense of warmth.__
-    - If it is a seizure, people will experience a "postictal" state leaving them confused, groggy, and disorientated for several minutes to hours post episode. __Seizures can begin with an aura (an unusual smell, taste, or visceral feeling) or strike entirely without warning.__
-
-??? info "Why the risk of a seizure is very low"
-    International safety guidelines limiting the intensity, duration and number of pulses that can be used were established in 1998. Following these guidelines, the risk of unexpected TMS-induced seizures in normal subjects is very low. In rare instances however, TMS has induced a seizure (or epileptic convulsion) even in participants without any predisposing illness. This risk is extremely low and is further minimised in our protocol because of our adherence to the international safety guidelines as described in the consensus conference in Sienna, 2008 (Rossi et al., 2009) and during the International Federation of Clinical Neurophysiology (IFCN), in Sienna, 2018 (Rossi et al., 2021), and our use of single- and dual-pulse TMS instead of repetitive TMS as commonly used in other KU Leuven research centres. It is therefore very important to respect certain safety measures. In addition, any TMS induced seizure would occur during stimulation or immediately after; it would not be expected to affect a participant hours or days after the TMS. Rossi et al. (2021) note an identifiable risk of 2/100 000 sessions (0.002%) of seizure in healthy participants who do not demonstrate risk factors during either single or paired pulse TMS.
-
 ## Further reading
 
 ### Safety guidelines
@@ -196,7 +196,7 @@ The following information and guidelines are from the [Epilepsy Foundation](http
 ### First aid and emergencies
 
 - [Epilepsy foundation first aid](https://www.epilepsy.com/recognition/first-aid-resources)
-- [Flyer for editing Seizure](https://www.epilepsy.com/sites/default/files/2026-07/SFAFlier_HQversionv2026.pdf)
+- [Seizure First Aid flyer](https://www.epilepsy.com/sites/default/files/2026-07/SFAFlier_HQversionv2026.pdf)
 - [Cleveland Clinic Syncope Info](https://my.clevelandclinic.org/health/diseases/23325-vasovagal-syncope)
 - [Monitoring Adverse Effects in TMS](https://www.sciencedirect.com/science/article/pii/S2352250X25002003)
 - [Safety Rec Rossi et al.,](https://www.sciencedirect.com/science/article/pii/S1388245720305149)
@@ -206,5 +206,4 @@ The following information and guidelines are from the [Epilepsy Foundation](http
 <!--
 __TODO__: [Matilda] List of medications that exclude participants (the protocol says such a list exists). The list is shared with Session procedure through includes/tms-exclusions.md. (Not asked yet.)
 __TODO__: [Matilda] Your mobile number is in the Safety Protocol but left out here because the wiki is public. Publish it, or put it in a private Teams document? (Not asked yet.)
-__TODO__: [Matilda] Possible slips kept verbatim, please check: "increasing the risk seizure"; "Sienna" (Siena); "If a person appears to be choking, turn them off" (turn them on their side?); "Flyer for editing Seizure"; "van der Velde et al., (2026" for ScienceDirect S2352250X25002003 (check year); missing full stop after "shortly after stimulation". (Not asked yet.)
 -->
