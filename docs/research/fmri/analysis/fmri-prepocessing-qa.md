@@ -456,6 +456,34 @@ After reviewing the report:
 - **Identify Good Quality Runs**: Look for well-aligned images and minimal motion artifacts.
 - **Decide on Regressors**: Choose confounds like **DVARS**, **FD**, and **CompCor** components to include in your GLM.
 
+##### How much head motion is too much?
+
+You do not need extra code for this: the report has the numbers, run by run. In the BOLD summary of each run, the **FD** trace above the carpet plot is labelled with its maximum and its mean over the run, in mm (for example, `max: 0.958 • mean: 0.136`). FD is the movement of the head from one volume to the next ([Power et al., 2012](https://doi.org/10.1016/j.neuroimage.2011.10.018)).
+
+<div class="steps-list" markdown>
+
+1. **Look at every run first.** Write down the mean and the maximum FD of each run of each participant, to see how motion is distributed in your sample before you set a criterion.
+2. **Judge a run by its mean FD.** A mean FD above half a voxel (1 mm with 2 mm voxels) is a bad sign, and the carpet plot of such a run usually shows abrupt changes across whole columns. Leave that run out.
+3. **Judge single peaks by the maximum FD.** A few isolated peaks do not spoil a run. fMRIPrep marks every volume with an FD above 0.5 mm or a standardised DVARS above 1.5 as an outlier, and writes one `motion_outlier_XX` column for each of them in the confounds file. Add those columns to your GLM to take just those volumes out.
+4. **Choose the strictest criterion that still keeps enough data.** How strict you can be depends on your participants: older adults and patients move more, and a very strict rule can leave you with nothing. Losing about 20% of the data can be acceptable. If you lose 50%, the criterion is too strict.
+
+</div>
+
+For the movement of the head over a whole run, more than one voxel is usually considered too much, and some labs stop at half a voxel. A criterion between 0.5 and 1.5 voxels can be defended if you have good reasons; anything above one voxel needs very strong ones.
+
+What you do with the motion that is left depends on the analysis. For a GLM followed by MVPA, it is usually enough to leave out the bad runs and to add the six motion parameters and the FD column as regressors. Connectivity analyses need a stricter criterion, and the bad volumes removed.
+
+??? info "Thresholds used in the literature"
+    There is no single accepted threshold. These are the ones you will meet most often:
+
+    | Source | Data | Criterion |
+    |---|---|---|
+    | fMRIPrep default | Any | A volume is an outlier if FD > 0.5 mm or standardised DVARS > 1.5. |
+    | [Power et al., 2014](https://doi.org/10.1016/j.neuroimage.2013.08.048) | Resting state | Removing volumes with FD > 0.5 mm is called lenient, with FD > 0.2 mm strict. |
+    | [Siegel et al., 2014](https://doi.org/10.1002/hbm.22307) | Task fMRI | Removing high-motion volumes helped at every threshold from 0.5 to 1.3 mm, most at FD > 0.9 mm. At 0.3 mm too much data was lost. |
+    | [Parkes et al., 2017](https://doi.org/10.1101/156380) | Resting state | Participants excluded with a mean FD > 0.55 mm (lenient), or with a mean FD > 0.25 mm, more than 20% of volumes above 0.2 mm, or any volume above 5 mm (strict). Their mean FD uses the Jenkinson formula, the `rmsd` column of fMRIPrep. |
+    | [Jones et al., 2021](https://doi.org/10.1101/2021.10.12.464075) | Task fMRI, several datasets | No single threshold worked best for all datasets. Removing a modest share of volumes (1 to 2%) gave consistent gains; look at how much data a threshold removes. |
+
 !!! question "What confound regressors should I use in my GLM?"
     A common choice is to include at least the 6 Head Motion parameters, and optionally FD and Global Signal ad nuisance regressors in your GLM.  
 
@@ -654,7 +682,3 @@ For more information on understanding these metrics, check out the [MRIQC interp
 ---
 
 With these quality checks complete, you're ready to proceed to the **General Linear Model (GLM) analysis**. See the next guide for instructions on setting up your GLM. [--> Go to GLM](./fmri-glm.md)
-
-<!--
-__TODO__: [Brent] Include information about when to exclude runs. Should we use average FD? Exclude runs if any movement is greater than voxel size. Upload code to flag high movement in confound output from fmriprep
--->
