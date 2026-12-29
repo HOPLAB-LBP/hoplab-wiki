@@ -125,7 +125,7 @@ If your anatomical scan is an MP2RAGE, the images from the scanner cannot go int
 
 To use fMRIPrep, ensure that you have:
 
-- **Docker** (or **Singularity** for [HPC environments](fmri-hpc.md)).
+- **Docker** (or **Apptainer** for [HPC environments](fmri-hpc.md)).
 - Installed the `fmriprep-docker` wrapper for easier command-line usage:
   
   ```sh
