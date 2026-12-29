@@ -77,7 +77,7 @@ jobs:
         run: bash scripts/prepare_docs.sh
 
       # ── Check 1: Spell check ─────────────────────────────
-      # cspell looks every word up in English (US and British) and Dutch
+      # cspell looks every word up in British English and Dutch
       # dictionaries and in the wiki's own word list, cspell-words.txt.
       # Settings: cspell.json.
       - name: Install cspell
@@ -540,12 +540,12 @@ jobs:
 
               cat << 'EOF'
 
-          **How to fix:** open each file at the line shown and correct the spelling. Where the bot is sure of the correction, it suggests it on that line under **Files changed**: click **Commit suggestion** to apply it.
+          **How to fix:** open each file at the line shown and correct the spelling. The wiki uses British spelling (behaviour, analyse, labelled). Where the bot is sure of the correction, it suggests it on that line under **Files changed**: click **Commit suggestion** to apply it.
 
           <details>
           <summary>Is the word actually correct? (add it to the word list)</summary>
 
-          If a flagged word is a real term, name or abbreviation, add it to `cspell-words.txt` in the same pull request, on a line of its own, in alphabetical order and written as on the page. English (American and British) and Dutch words are already known.
+          If a flagged word is a real term, name or abbreviation, add it to `cspell-words.txt` in the same pull request, on a line of its own, in alphabetical order and written as on the page. British English and Dutch words are already known.
           </details>
           EOF
             } >> "$REPORT"
