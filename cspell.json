@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "import": ["@cspell/dict-nl-nl/cspell-ext.json"],
+  "language": "en,en-GB,nl",
+  "files": ["README.md", "docs/**/*.md"],
+  "ignorePaths": ["docs/contribute.md"],
+  "dictionaryDefinitions": [
+    { "name": "wiki-words", "path": "./cspell-words.txt", "addWords": true }
+  ],
+  "dictionaries": ["wiki-words"],
+  "patterns": [
+    { "name": "fenced-code-backticks", "pattern": "/^[ \\t]*```[\\s\\S]*?^[ \\t]*```/gm" },
+    { "name": "fenced-code-tildes", "pattern": "/^[ \\t]*~~~[\\s\\S]*?^[ \\t]*~~~/gm" },
+    { "name": "inline-code", "pattern": "/`[^`\\n]+`/g" },
+    { "name": "link-target", "pattern": "/\\]\\([^)\\n]*\\)/g" },
+    { "name": "html-tag", "pattern": "/<\\/?[a-zA-Z][^>\\n]*>/g" },
+    { "name": "icon-shortcode", "pattern": "/:[a-z]+-[a-z0-9-]+:/g" },
+    { "name": "attribute-list", "pattern": "/\\{[^}\\n]*\\}/g" }
+  ],
+  "ignoreRegExpList": [
+    "fenced-code-backticks",
+    "fenced-code-tildes",
+    "inline-code",
+    "link-target",
+    "html-tag",
+    "icon-shortcode",
+    "attribute-list"
+  ]
+}
