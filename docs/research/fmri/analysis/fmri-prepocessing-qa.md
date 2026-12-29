@@ -464,7 +464,7 @@ You do not need extra code for this: the report has the numbers, run by run. In 
 
 1. **Look at every run first.** Write down the mean and the maximum FD of each run of each participant, to see how motion is distributed in your sample before you set a criterion.
 2. **Judge a run by its mean FD.** A mean FD above half a voxel (1 mm with 2 mm voxels) is a bad sign, and the carpet plot of such a run usually shows abrupt changes across whole columns. Leave that run out.
-3. **Judge single peaks by the maximum FD.** A few isolated peaks do not spoil a run. fMRIPrep marks every volume with an FD above 0.5 mm or a standardised DVARS above 1.5 as an outlier, and writes one `motion_outlier_XX` column for each of them in the confounds file. Add those columns to your GLM to take just those volumes out.
+3. **Judge single peaks by the maximum FD.** A few isolated peaks do not spoil a run. fMRIPrep marks every volume with an FD above 0.5 mm or a standardised DVARS above 1.5 as an outlier, and writes one `motion_outlier_XX` column for each of them in the confounds file. Add those columns to your GLM as regressors, or remove those volumes from the data before the analysis (censoring, also called scrubbing): both take just those volumes out.
 4. **Choose the strictest criterion that still keeps enough data.** How strict you can be depends on your participants: older adults and patients move more, and a very strict rule can leave you with nothing. Losing about 20% of the data can be acceptable. If you lose 50%, the criterion is too strict.
 
 </div>
