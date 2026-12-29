@@ -264,6 +264,9 @@ myproject
 
 </div>
 
+!!! warning "MP2RAGE anatomical scans"
+    If your anatomical scan is an MP2RAGE, the scanner gives you several images and none of them is the T1w image to use. Make it first: see [Before you start: MP2RAGE scans](./fmri-prepocessing-qa.md#before-you-start-mp2rage-scans).
+
 ---
 
 ### 7. Create JSON sidecar files

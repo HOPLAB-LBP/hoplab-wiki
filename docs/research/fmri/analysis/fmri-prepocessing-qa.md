@@ -6,25 +6,20 @@ You should land on this page after having collected your (f)MRI data and [conver
 
 In this page, you will learn how to preprocess fMRI data using [fMRIPrep](https://fmriprep.org/en/stable/) and perform quality assessment with [MRIQC](https://mriqc.readthedocs.io/en/stable/). We will cover:
 
-<div class="grid cards" markdown="1">
+<div class="steps-list" markdown>
 
-- :material-cogs: **[Running fMRIPrep](#preprocessing-with-fmriprep)**  
-  Step-by-step guide to run fMRIPrep, including the required command structure, key options, and output directory organization.
-
-- :material-chart-bell-curve: **[Performing Quality Control with MRIQC](#quality-assessment-with-mriqc)**  
-  Use MRIQC to assess the quality of your MRI data. Identify potential artifacts and ensure data suitability for further analysis.
-
-- :material-file-eye: **[Interpreting fMRIPrep Outputs](#fmriprep-html-report)**  
-  Understand the content of the fMRIPrep HTML report, including motion parameters, anatomical alignment, and other key quality checks.
-
-- :material-chart-bar: **[Reviewing MRIQC Reports](#mriqc-html-report)**  
-  Learn how to interpret MRIQC's visual reports and quality metrics, such as SNR and temporal SNR, to evaluate the data's integrity.
-
-- :material-alert: **[Troubleshooting Common Issues](#common-issues-with-fmriprep-and-mriqc)**  
-  Find solutions to common challenges with fMRIPrep and MRIQC, including memory management and output interpretation.
-
-- :material-playlist-check: **[Next Steps: GLM Analysis](./fmri-glm.md)**  
-  Once your data is preprocessed and quality-checked, move on to first-level analysis with the General Linear Model.
+1. **[Running fMRIPrep](#preprocessing-with-fmriprep)**  
+    Step-by-step guide to run fMRIPrep, including the required command structure, key options, and output directory organization.
+2. **[Performing Quality Control with MRIQC](#quality-assessment-with-mriqc)**  
+    Use MRIQC to assess the quality of your MRI data. Identify potential artifacts and ensure data suitability for further analysis.
+3. **[Interpreting fMRIPrep Outputs](#fmriprep-html-report)**  
+    Understand the content of the fMRIPrep HTML report, including motion parameters, anatomical alignment, and other key quality checks.
+4. **[Reviewing MRIQC Reports](#mriqc-html-report)**  
+    Learn how to interpret MRIQC's visual reports and quality metrics, such as SNR and temporal SNR, to evaluate the data's integrity.
+5. **[Troubleshooting Common Issues](#common-issues-with-fmriprep-and-mriqc)**  
+    Find solutions to common challenges with fMRIPrep and MRIQC, including memory management and output interpretation.
+6. **[Next Steps: GLM Analysis](./fmri-glm.md)**  
+    Once your data is preprocessed and quality-checked, move on to first-level analysis with the General Linear Model.
 
 </div>
 
@@ -45,6 +40,77 @@ In this page, you will learn how to preprocess fMRI data using [fMRIPrep](https:
 ---
 
 ## Preprocessing with fMRIPrep
+
+### Before you start: MP2RAGE scans
+
+If your anatomical scan is an MP2RAGE, the images from the scanner cannot go into fMRIPrep as they are: open the box below. With a standard MPRAGE, skip it and go to step 1.
+
+??? info "MP2RAGE: make a clean T1 and reconstruct the surfaces with FastSurfer"
+    **How to tell.** The series names contain `mp2rage`, and one scan gives several images: `INV1`, `INV2`, `UNI_Images` and `UNI-DEN`. A standard MPRAGE gives a single T1w image.
+
+    **Why the scanner's images are not enough.** The scanner computes a "uniform" image (`UNI`) from two images acquired at different inversion times (`INV1` and `INV2`). The UNI image has very good grey/white contrast inside the brain, but wherever there is little signal (air, bone) it is filled with salt-and-pepper noise. That noise is a problem for registration and automatic segmentation ([O'Brien et al., 2014](https://doi.org/10.1371/journal.pone.0099676)).
+
+    <figure markdown="span">
+      ![Coronal, sagittal and axial views of an MP2RAGE UNI image: the brain has clear grey/white contrast, and everything around it is filled with speckled noise](../../../assets/fmri/mp2rage-uni-background-noise.png){ width="380" .img-border }
+      <figcaption>The UNI image of an MP2RAGE scan at MR11: good contrast in the brain, salt-and-pepper noise around it.</figcaption>
+    </figure>
+
+    The scanner also exports a denoised version, `UNI-DEN`, which looks like the obvious input. Its background is clean, but its grey/white contrast is weaker than in the UNI image, most of all in medial regions. Surface reconstruction finds the cortex from that contrast. Where it is too weak, parts of the cortex are left out of the surfaces, and with UNI-DEN images this happens in the medial temporal lobe. The run still finishes, so nothing warns you: every output sampled on the surface (`fsnative`, `fsaverage`, CIFTI) simply has no data from those regions. Volume outputs suffer less, but tissue segmentation is better with a clean image there too.
+
+    The fix has two parts. First, make your own clean T1: the UNI image with its background removed, which keeps the UNI contrast. Second, reconstruct the surfaces with FastSurfer before you run fMRIPrep.
+
+    <figure markdown="span">
+      ![Two sets of coronal, sagittal and axial views of the same brain: in the UNI-DEN image grey and white matter are hard to tell apart in the middle of the brain, in the clean T1 they are clearly separated](../../../assets/fmri/mp2rage-uni-den-vs-clean.png){ width="700" .img-border }
+      <figcaption>The scanner's UNI-DEN image (left) and the clean T1 made with the steps below (right), same participant and same slices.</figcaption>
+    </figure>
+
+    **Part 1: make the clean T1.** You need MATLAB, [SPM12](https://www.fil.ion.ucl.ac.uk/spm/software/spm12/) and the [mp2rage toolbox](https://github.com/benoitberanger/mp2rage) for SPM. The toolbox uses the INV2 image as a mask for the background and has no parameter to tune.
+
+    1. **Install the toolbox** (once). Download it from GitHub and put the folder in the `toolbox` folder of SPM, so that you have `spm12/toolbox/mp2rage`.
+    2. **Convert the MP2RAGE series to NIfTI**, as for your other scans (see [BIDS conversion](./fmri-bids-conversion.md)). You need two of them: the UNI image and the INV2 image, uncompressed (`.nii`), because SPM does not read `.nii.gz`. Their BIDS names are `sub-01_UNIT1.nii` and `sub-01_inv-2_MP2RAGE.nii`.
+    3. **Remove the background** in MATLAB:
+
+        ```matlab
+        % Remove the background noise of an MP2RAGE UNI image (SPM12 + mp2rage toolbox).
+        anatDir  = '/path/to/sourcedata/sub-01/anat';   % folder with the two images
+        uniFile  = fullfile(anatDir, 'sub-01_UNIT1.nii');
+        inv2File = fullfile(anatDir, 'sub-01_inv-2_MP2RAGE.nii');
+
+        spm('defaults', 'FMRI');
+        spm_jobman('initcfg');
+
+        % "psedomask" is the toolbox's own spelling of the method that masks with INV2.
+        matlabbatch{1}.spm.tools.mp2rage.rmbg.method.psedomask.INV2 = {[inv2File ',1']};
+        matlabbatch{1}.spm.tools.mp2rage.rmbg.method.psedomask.UNI  = {[uniFile ',1']};
+        matlabbatch{1}.spm.tools.mp2rage.rmbg.output.prefix = 'clean_';   % written next to the UNI image
+        matlabbatch{1}.spm.tools.mp2rage.rmbg.show = 'no';                % 'yes' opens a figure with the result
+
+        spm_jobman('run', matlabbatch);
+        ```
+
+        For several participants, put these lines in a loop over subjects.
+
+    4. **Check the result.** The output is `clean_sub-01_UNIT1.nii`, in the same folder. Open it in a viewer (for example MRIcroGL): the background should be dark, and the brain should look like the UNI image.
+    5. **Use it as your T1w.** Copy the clean image to the `anat` folder of your BIDS dataset as `sub-01_T1w.nii`, with the JSON sidecar of the UNI image renamed in the same way. Keep the original MP2RAGE images in `sourcedata`.
+
+    **Part 2: reconstruct the surfaces with FastSurfer.** fMRIPrep reconstructs the cortical surfaces with FreeSurfer. [FastSurfer](https://github.com/Deep-MI/FastSurfer) ([Henschel et al., 2020](https://doi.org/10.1016/j.neuroimage.2020.117012)) does the segmentation with deep-learning networks and then builds the surfaces with a pipeline based on FreeSurfer. We use it for MP2RAGE data because it handles these images better than FreeSurfer's own segmentation. It needs Docker, a FreeSurfer licence file and, to be fast, a GPU.
+
+    ```sh
+    docker run --rm --gpus all -u 0:0 \
+        -v /path/to/BIDS/sub-01/anat:/data \
+        -v /path/to/derivatives/fmriprep/sourcedata/freesurfer:/output \
+        -v /path/to/.license:/fs_license/license.txt:ro \
+        deepmi/fastsurfer:latest \
+        --fs_license /fs_license/license.txt \
+        --t1 /data/sub-01_T1w.nii \
+        --sid sub-01 \
+        --sd /output \
+        --threads 8 --allow_root
+    ```
+
+    The reconstruction goes to `sourcedata/freesurfer` inside the fMRIPrep output folder. fMRIPrep looks there first: when it finds a finished reconstruction for a participant it reuses it and skips its own. Now run fMRIPrep as in step 2 below, with the same output folder.
+
+    If every session has its own anatomical scan, run FastSurfer once per session with `--sid sub-01_ses-01`, and add `--subject-anatomical-reference sessionwise --fs-no-resume` to the fMRIPrep command, so that each session keeps its own surfaces.
 
 ### 1. Setting Up fMRIPrep
 

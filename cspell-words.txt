@@ -57,6 +57,7 @@ dataverse
 Datawrapper
 dcm2niix
 deflist
+denoised
 denoising
 Desender
 DesenderLab
@@ -171,6 +172,7 @@ monocentric
 monophasic
 Montecarlo
 MONVOL
+MPRAGE
 MRIcroGL
 MRIQC
 MRRUs
