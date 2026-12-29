@@ -84,6 +84,8 @@ Have these ready before you go to the hospital:
 - **Informed consent form**: the approved ICF of your study, signed by the participant and by you before the participant enters the controlled area. Keep it safe after the session.
 - **MRI Safety Checklist** ([English version](https://www.dropbox.com/sh/6hdu5z594ojaxh2/AABZQbnhdwjvfqvxcW6YztQda?e=1&preview=MR+patient+Questionnaire+-+ENGELS.pdf); see also the [radiology Google Drive folder](https://drive.google.com/drive/folders/1D9eakayRtrxAd25N_rZnzZYHVJTEu2la?usp=sharing)): filled in by the participant, and by everyone who accompanies them into the controlled area. You can send it in advance to save time. The signed checklist goes into the box in the console room.
 
+The check-in/check-out form used at MR8 is no longer needed at MR11. If something fails or breaks during your session (for example the screen), e-mail Ron Peeters ([ronald.peeters@uzleuven.be](mailto:ronald.peeters@uzleuven.be)).
+
 ---
 
 ## Before the scan
@@ -172,7 +174,7 @@ Do this before the participant goes into the magnet room.
     - The session ID must be **unique within the whole project**, not just for that subject. Hence `sub-01_ses-01` rather than `ses-01`. Otherwise the data of an earlier session can be overwritten.
     - Get it exactly right. With a wrong study comment the data do not land in your project, and Ron has to move them on the server by hand before you can download them.
 
-6. Select the patient orientation.
+6. Select the patient orientation: *Head First-Supine* (the participant lies on their back and goes in head first).
 7. Check all examination information again. Errors here send your data to the wrong place in XNAT or break the de-identification.
 
 </div>
@@ -186,7 +188,7 @@ Do this before the participant goes into the magnet room.
 
     For a phantom run (for example to test the trigger), click *New examination* and fill in the details by hand (pseudo data for a phantom). For the scanning, use one of the phantom bottles in the fMRI lab. Before you start, switch off the data transfer: right-click the run, choose *Edit properties* and disable *PACS*.
 
-    If a booked participant is missing from the list, call the MR2 desk (internal 45351) or go there: the receptionist then takes the participant's order out by hand and loads it again.
+    If a booked participant is missing from the list, refresh the list first. If they are still missing, call the registrations desk (*desk inschrijvingen*, internal 43661).
 
 ---
 
@@ -241,6 +243,7 @@ Stay in the console room. **Never leave the console room unattended** until the 
 - **Talk to the participant**: press the intercom button to talk, release it to listen. Set the volume to maximum. Ask whether they are OK and can hear you, and tell them the scans will start.
 - **Lights**: use the *in-room settings* at the bottom left of the console to switch off the scanner lights. For fMRI, keep the **same light settings throughout the whole study** (outer circle on the scanner, lights in the bore).
 - **Test the buttons** again: ask the participant to press each button and check the responses in your script.
+- **Eye tracking**: if your study records eye movements, find the eye, then calibrate and validate the tracker before the first scan. The steps, from positioning the participant in the coil onwards, are in [Eye tracking during fMRI](fmri-eyetracking.md).
 
 ### Run your sequences
 
@@ -428,9 +431,6 @@ __TODO__: [Emma] Click-by-click guide for the MR11 console with screenshots or p
 __TODO__: [Emma] Is there a way to speed up the motion movie on the console? (Not asked yet.)
 __TODO__: [Simen] Protocol file or pictures of the functional and anatomical scans of your main task, so we can document the lab's standard MR11 parameters (TR, TE, voxel size, slices, multiband, dummies), as we had for MR8. (Asked Emma, Floor and Simen by e-mail, 2026-10-01; waiting for answer.)
 __TODO__: [Andrea] Find out where the MRI-compatible glasses are kept, how to get them, and which prescriptions are available, and add it to "Instruct the participant". (Not asked yet.)
-__TODO__: [Andrea] Check whether the check-in/check-out form is still used at MR11 (it was used before to record scanner hours for invoicing). If so, add it to "Required forms". (Raised by Klara in her PR review, 2026-10-02; not asked yet.)
 __TODO__: [Simen] Pilot runs: should Radiology also be told that a session is a pilot, besides Ron? (Not asked yet.)
 __TODO__: [Simen] Pilot runs: confirm with Ron that a pilot is not charged once he is told by e-mail, and whether this should go in the invoicing section of First steps. (Not asked yet.)
-__TODO__: [Andrea] Agree on a lab-wide XNAT subject and session naming convention (e.g., Subject:sub-01 Session:sub-01_ses-01) and add it to the RDM pages.
-__TODO__: [Andrea] Add eye-tracking set-up steps (positioning, camera set-up, calibration and validation) once the EyeLink is installed at MR11.
 -->

@@ -31,7 +31,7 @@ This page explains how a 7T study differs from a study at MR11. Everything that 
 
 ## Where and who
 
-- **Location**: Research Park Zellik, Z.1 Researchpark 160, Zellik (west of Brussels).
+- **Location**: Research Park Zellik, Zone 1, Researchpark 120, 1731 Zellik (west of Brussels). See the [Flanders 7T website](https://7t-mri.be/).
 - **KU Leuven contact**: Prof. Stefan Sunaert ([stefan.sunaert@kuleuven.be](mailto:stefan.sunaert@kuleuven.be)), head of KU Leuven Radiology. Contact him for access, scan time, protocols and stimulus set-up.
 - **Centre management**: Hubert Raeymaekers, consulting manager of Flanders 7T ([hubert.raeymaekers@uzbrussel.be](mailto:hubert.raeymaekers@uzbrussel.be)).
 - **Scanner operation**: MRI technicians of UZ Brussel run the scanner during the sessions.
@@ -126,7 +126,7 @@ __TODO__: [Andrea] Ask whether the trigger issue with the CRS device (7T logbook
 __TODO__: [Andrea] How 7T scan time is booked (calendar, request form, fixed KU Leuven Wednesdays?) and how it is invoiced. Replace the provisional booking section. (Not asked yet.)
 __TODO__: [Andrea] Which safety course, screening forms and access steps KU Leuven researchers need for the 7T. (Not asked yet.)
 __TODO__: [Andrea] Whether MRI-compatible glasses are available at the 7T. Update "Ethics and safety". (Not asked yet.)
-__TODO__: [Andrea] Confirm the address of the 7T centre and add directions (parking, entrance) for participants. (Not asked yet.)
+__TODO__: [Andrea] Add directions (parking, entrance) for participants; the official contact page (7t-mri.be/contact) gives only the address. (Not asked yet.)
 __TODO__: [Andrea] How 7T data reach KU Leuven researchers (USB export by the technician, research PACS, XNAT?), and where the current BIDScoin bidsmap is. Update "Getting your data" and store the bidsmap in the lab's Teams folder or a lab repository. (Not asked yet.)
 __TODO__: [Andrea] Add the lab's 7T fMRI protocol (sequence, resolution, TR, dummies, distortion-correction scans) once the first lab study is set up.
 -->

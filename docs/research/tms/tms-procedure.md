@@ -88,6 +88,7 @@ Place surface EMG electrodes over a small hand muscle on the side opposite the m
 1. Save the project (*File > Save Project*) and export what you need from *Sessions > Review*. Samples are exported as tab-delimited text with the coil position, targeting errors and, with EMG, the MEP amplitude, latency and raw trace (pp. 187 to 192). Store the data following the lab's [RDM guidelines](../rdm/index.md).
 2. Debrief the participant. A mild headache towards the end of the session or a few hours later is normal and usually passes with a common painkiller such as paracetamol (see [Headache](tms-safety.md#headache)).
 3. Clean the reflective spheres if needed with an alcohol wipe and let them dry (p. 113).
+4. Wipe the coil surface with a soft cloth and an alcohol-based disinfectant (propanol, isopropyl or ethyl alcohol), with the stimulator's main power switch off. Never use chlorine-based products, and let the coil dry before the next stimulation (DuoMAG instructions for use, revision DM004-IFU1902EN, section 8).
 
 </div>
 
@@ -98,5 +99,4 @@ Place surface EMG electrodes over a small hand muscle on the side opposite the m
 __TODO__: [Matilda] Lab-specific steps: motor threshold method and criterion, intensity rules, which muscle and electrode montage, coil orientation, typical session length. (Not asked yet.)
 __TODO__: [Matilda] Earplugs: your protocol does not mention hearing protection; this page adds it from Rossi et al. (2021). Do we have earplugs in the lab? (Not asked yet.)
 __TODO__: [Matilda] Which data are saved (Brainsight, EMG, task) and where? (Not asked yet.)
-__TODO__: [Matilda] Is there a coil cleaning routine between participants (Deymed allows alcohol, no chlorine products)? (Not asked yet.)
 -->

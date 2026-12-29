@@ -227,6 +227,7 @@ pretrained
 Principiae
 PRLBP
 PRLEP
+propanol
 pseudonymised
 pseudonymization
 Pseudonymize

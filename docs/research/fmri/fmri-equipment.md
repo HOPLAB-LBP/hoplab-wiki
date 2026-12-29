@@ -214,9 +214,9 @@ Participants always wear earplugs as well. Participants who refuse hearing prote
 
 ## Eye tracker
 
-An EyeLink eye tracker (EyeLink 1000 long range) is planned to be installed at MR11, but is not available yet. If your study needs eye tracking, contact Ron Peeters to confirm whether and when it can be used.
+MR11 has an EyeLink eye tracker (EyeLink 1000 long range). The tracker and the eye-tracking computer moved from MR8 unchanged, but the room is different. If your study needs eye tracking, plan a pilot with Ron Peeters before your first participant.
 
-The set-up we used at MR8, and how to control the tracker from your task script, are in [Eye tracking during fMRI](fmri-eyetracking.md).
+The steps of a session, written at MR8, and the points still to check in the MR11 room are in [Eye tracking during fMRI](fmri-eyetracking.md).
 
 ---
 
@@ -224,9 +224,9 @@ The set-up we used at MR8, and how to control the tracker from your task script,
 __TODO__: [Andrea] Is there a console-room monitor that shows what the BOLDscreen shows (e.g., on the hub's Clone output), and is that image L/R flipped? Add it to "Connecting a laptop". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
 __TODO__: [Andrea] Which display resolution should laptops and the stimulus PC send? The BOLDscreen panel is 3840 x 2160 at 60 Hz and rescales other inputs, while lab experiments use 1920 x 1080, which matters for visual angles. Can the BOLDscreen run at a lower native resolution, or should we move to 4K? Simen (Slack, 2026-10-04) forces 1920 x 1080 from his script but did not check the resolution the screen actually runs at; the stimulus size he measured on the screen was correct. Update "In-room screen". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
 __TODO__: [Andrea] Which input does the dedicated headphone system (blue box) take from the computer? Add it to "Audio system" and "Connecting a laptop". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
-__TODO__: [Andrea] When will the EyeLink be installed at MR11, and how does it connect (network or other port on the stimulus computer)? Update "Eye tracker". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
+__TODO__: [Andrea] How does the EyeLink at MR11 connect to the stimulus computer (network or other port)? Update "Eye tracker". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
 __TODO__: [Andrea] How is a new laptop approved by the MRI Safety Officer before first use, and is there anything else to consider when choosing it? Add it to "Connecting a laptop". (Asked Ron and Stefan by e-mail, 2026-10-01; waiting for answer.)
-__TODO__: [Andrea] Confirm the second button pad codes (d, n, w, e in Simen's experiment settings) in mode 002: which colour sends which key, and which pad is for the left hand. The radiology wiki only documents B/Y/G/R and T. (Not asked yet.)
+__TODO__: [Andrea] Press-test the second button pad at MR11 in mode 002. Expected, from another imaging centre's handbook for the same 2x4 device in `BYGRT` mode (https://brichandbook.readthedocs.io/en/latest/mri/peripherals/response_devices.html): right hand b, y, g, r and left hand e, w, n, d for blue, yellow, green, red. The Current Designs manual has no table for the second hand, and which hand is which can depend on the cabling. Simen's experiment settings use d, n, w, e. (Not tested yet.)
 __TODO__: [Andrea] Confirm with Ron that moving the trigger box USB cable from the stimulus PC to a laptop for each session is fine. (Not asked yet.)
 __TODO__: [Andrea] Check whether MATLAB and Psychtoolbox are installed on the MR11 stimulus PC (the radiology wiki only lists PsychoPy) and add the versions. (Not asked yet.)
 __TODO__: [Andrea] Check which other equipment is available at MR11: MR-compatible (yellow) headphones, extra button boxes. (Not asked yet.)
