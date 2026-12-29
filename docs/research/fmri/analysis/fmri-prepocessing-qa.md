@@ -458,29 +458,26 @@ After reviewing the report:
 
 ##### How much head motion is too much?
 
-!!! tip "What we usually do in the lab"
-    For task fMRI analysed with a GLM and then MVPA:
+In the lab we exclude whole runs for motion, and we set the limit in voxels. Past studies discarded a run when the head moved from one volume to the next by more than half a voxel ([Martens et al., 2018](https://doi.org/10.1016/j.neuroimage.2017.12.013): 1.25 mm) or by more than one voxel ([Bulthé et al., 2019](https://doi.org/10.1016/j.neuroimage.2018.06.012); [Duyck et al., 2021](https://doi.org/10.1162/jocn_a_01778)). With the one-voxel limit, Bulthé et al. lost no run and Duyck et al. lost one. The chess study excluded no run for motion ([Costantino et al., 2026](https://doi.org/10.1038/s41467-026-74566-z)).
 
-    - We read the mean and the maximum FD of every run in the report, and look at the carpet plots.
-    - We leave out only the runs that are clearly bad: a mean FD above half a voxel, or abrupt changes across the carpet plot.
-    - We keep all the other runs, and add the six head-motion parameters, the FD column and the global signal as regressors in the first-level GLM. This is the `{'HMP-6', 'FD', 'GS-1'}` set of [`fMRIprepConfounds2SPM`](./fmri-glm.md#creating-confounds-files).
-    - We take single volumes out only when a run has a few large peaks. Connectivity analyses are different: they need a stricter criterion, and the bad volumes removed.
+The motion that is left is handled in the first-level GLM. We add the six head-motion parameters, the FD column and the global signal as regressors, as in Costantino et al. (2026). This is the `{'HMP-6', 'FD', 'GS-1'}` set of [`fMRIprepConfounds2SPM`](./fmri-glm.md#creating-confounds-files).
 
-The rest of this section explains how to read those numbers and how to set a criterion for your own study. You do not need extra code for this: the report has the numbers, run by run. In the BOLD summary of each run, the **FD** trace above the carpet plot is labelled with its maximum and its mean over the run, in mm (for example, `max: 0.958 • mean: 0.136`). FD is the movement of the head from one volume to the next ([Power et al., 2012](https://doi.org/10.1016/j.neuroimage.2011.10.018)).
+Where you set the limit is a trade-off: a stricter criterion gives cleaner data and removes more of it. Anything between half a voxel and one and a half voxels can be defended, and above one voxel you need strong reasons. Choose the strictest criterion that still keeps enough data. Losing about 20% of the data can be acceptable; if you lose 50%, the criterion is too strict. Participants who move more, such as older adults and patients, may need a more lenient one.
+
+The fMRIPrep report gives you the numbers to apply this, run by run, without extra code. In the BOLD summary of each run, the **FD** trace above the carpet plot is labelled with its maximum and its mean over the run, in mm (for example, `max: 0.958 • mean: 0.136`). FD is the movement of the head from one volume to the next ([Power et al., 2012](https://doi.org/10.1016/j.neuroimage.2011.10.018)), so the maximum FD is the value to compare with a limit like the ones above.
 
 <div class="steps-list" markdown>
 
-1. **Look at every run first.** Write down the mean and the maximum FD of each run of each participant, to see how motion is distributed in your sample before you set a criterion.
-2. **Judge a run by its mean FD.** A mean FD above half a voxel (1 mm with 2 mm voxels) is a bad sign, and the carpet plot of such a run usually shows abrupt changes across whole columns. Leave that run out.
-3. **Judge single peaks by the maximum FD.** A few isolated peaks do not spoil a run. fMRIPrep marks every volume with an FD above 0.5 mm or a standardised DVARS above 1.5 as an outlier, and writes one `motion_outlier_XX` column for each of them in the confounds file. Add those columns to your GLM as regressors, or remove those volumes from the data before the analysis (censoring, also called scrubbing): both take just those volumes out.
-4. **Choose the strictest criterion that still keeps enough data.** How strict you can be depends on your participants: older adults and patients move more, and a very strict rule can leave you with nothing. Losing about 20% of the data can be acceptable. If you lose 50%, the criterion is too strict.
+1. **Look at every run first.** Write down the mean and the maximum FD of each run of each participant, to see how motion is distributed in your sample and how many runs each possible limit would remove.
+2. **Check the mean FD and the carpet plot.** A mean FD above half a voxel (1 mm with 2 mm voxels) is a bad sign, and the carpet plot of such a run usually shows abrupt changes across whole columns. Leave that run out.
+3. **Deal with single peaks.** A few isolated peaks do not have to cost you the run. fMRIPrep marks every volume with an FD above 0.5 mm or a standardised DVARS above 1.5 as an outlier, and writes one `motion_outlier_XX` column for each of them in the confounds file. Add those columns to your GLM as regressors, or remove those volumes from the data before the analysis (censoring, also called scrubbing): both take just those volumes out.
 
 </div>
 
-For the movement of the head over a whole run, more than one voxel is usually considered too much, and some labs stop at half a voxel. A criterion between 0.5 and 1.5 voxels can be defended if you have good reasons; anything above one voxel needs very strong ones.
+Connectivity analyses are more sensitive to motion: they need a stricter criterion, and the bad volumes removed.
 
 ??? info "Thresholds used in the literature"
-    There is no single accepted threshold, and this table is background, not the lab's rule. These are the criteria you will meet most often:
+    Beyond the lab, there is no single accepted threshold. These are the criteria you will meet most often:
 
     | Source | Data | Criterion |
     |---|---|---|

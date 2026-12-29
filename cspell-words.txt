@@ -30,6 +30,7 @@ Bonferroni
 Bossens
 Bracci
 Brainsight
+Bulthé
 Bussche
 Calira
 campusroam
@@ -71,6 +72,7 @@ Docstrings
 doctest
 Dosovitskiy
 Doumont
+Duyck
 DVARS
 dvuploader
 ecoset
