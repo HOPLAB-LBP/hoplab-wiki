@@ -458,7 +458,15 @@ After reviewing the report:
 
 ##### How much head motion is too much?
 
-You do not need extra code for this: the report has the numbers, run by run. In the BOLD summary of each run, the **FD** trace above the carpet plot is labelled with its maximum and its mean over the run, in mm (for example, `max: 0.958 • mean: 0.136`). FD is the movement of the head from one volume to the next ([Power et al., 2012](https://doi.org/10.1016/j.neuroimage.2011.10.018)).
+!!! tip "What we usually do in the lab"
+    For task fMRI analysed with a GLM and then MVPA:
+
+    - We read the mean and the maximum FD of every run in the report, and look at the carpet plots.
+    - We leave out only the runs that are clearly bad: a mean FD above half a voxel, or abrupt changes across the carpet plot.
+    - We keep all the other runs, and add the six head-motion parameters, the FD column and the global signal as regressors in the first-level GLM. This is the `{'HMP-6', 'FD', 'GS-1'}` set of [`fMRIprepConfounds2SPM`](./fmri-glm.md#creating-confounds-files).
+    - We take single volumes out only when a run has a few large peaks. Connectivity analyses are different: they need a stricter criterion, and the bad volumes removed.
+
+The rest of this section explains how to read those numbers and how to set a criterion for your own study. You do not need extra code for this: the report has the numbers, run by run. In the BOLD summary of each run, the **FD** trace above the carpet plot is labelled with its maximum and its mean over the run, in mm (for example, `max: 0.958 • mean: 0.136`). FD is the movement of the head from one volume to the next ([Power et al., 2012](https://doi.org/10.1016/j.neuroimage.2011.10.018)).
 
 <div class="steps-list" markdown>
 
@@ -471,10 +479,8 @@ You do not need extra code for this: the report has the numbers, run by run. In 
 
 For the movement of the head over a whole run, more than one voxel is usually considered too much, and some labs stop at half a voxel. A criterion between 0.5 and 1.5 voxels can be defended if you have good reasons; anything above one voxel needs very strong ones.
 
-What you do with the motion that is left depends on the analysis. For a GLM followed by MVPA, it is usually enough to leave out the bad runs and to add the six motion parameters and the FD column as regressors. Connectivity analyses need a stricter criterion, and the bad volumes removed.
-
 ??? info "Thresholds used in the literature"
-    There is no single accepted threshold. These are the ones you will meet most often:
+    There is no single accepted threshold, and this table is background, not the lab's rule. These are the criteria you will meet most often:
 
     | Source | Data | Criterion |
     |---|---|---|
