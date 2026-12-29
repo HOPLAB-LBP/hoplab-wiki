@@ -13,6 +13,18 @@
   --hl-badge-fg-2: #1E2433;
   --hl-badge-bg-3: #C8D0DA;
   --hl-badge-fg-3: #1E2433;
+  /* Small secondary text of the primitives (notes, counts, second lines) */
+  --hl-muted: #5A697E;
+  /* Do / don't lists and the emergency card */
+  --hl-red: #d5281b;
+  --hl-green: #007f3b;
+  /* "Partly" in yes/no tables and "not settled yet" on status badges */
+  --hl-amber: #9a5b00;
+  /* Material Design Icons "check-bold" and "close-thick" */
+  --hl-tick: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 20.42 2.79 14.21l2.83-2.83L9 14.77l9.88-9.89 2.83 2.83L9 20.42Z"/></svg>');
+  --hl-cross: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 6.91 17.09 4 12 9.09 6.91 4 4 6.91 9.09 12 4 17.09 6.91 20 12 14.91 17.09 20 20 17.09 14.91 12 20 6.91Z"/></svg>');
+  /* A ring with its right half filled, for "partly" */
+  --hl-half: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 4v16a8 8 0 0 1 0-16Z"/></svg>');
 }
 
 /* Light mode colors */
@@ -47,6 +59,8 @@
   --hl-badge-fg-2: #0F141C;
   --hl-badge-bg-3: #4D5A6E;
   --hl-badge-fg-3: #E8EDF3;
+  --hl-muted: #94A3B8;
+  --hl-amber: #f0b860;
 
   /* Table of contents link colors */
   --md-toc-link-hover-color: #B0C4DE;
@@ -105,7 +119,7 @@
   color: inherit;
 }
 [data-md-color-scheme="slate"] ::selection {
-  background-color: color-mix(in srgb, #7CB3F0 35%, transparent);
+  background-color: color-mix(in srgb, var(--md-typeset-a-color) 35%, transparent);
 }
 
 /* =========================
@@ -198,13 +212,13 @@
 .md-typeset ol:not(.highlight:has(.md-annotation) + ol, .grid > ol, .footnote > ol) > li {
   position: relative;
   margin-left: 0;
-  padding-left: 2.05em;
+  padding-left: var(--hl-li-indent, 2.05em);
 }
 .md-typeset ol:not(.highlight:has(.md-annotation) + ol, .grid > ol, .footnote > ol) > li::before {
   content: counter(list-item);
   position: absolute;
   left: 0;
-  top: .064em;             /* centres the badge (1.5 x the text size) on the first line (1.6) */
+  top: var(--hl-li-badge-top, .064em);  /* centres the badge (1.5 x the text size) on the first line (1.6) */
 }
 /* One level down, numbered lists count with letters; below that, with roman numerals */
 .md-typeset li ol:not(.steps-list > ol, .highlight:has(.md-annotation) + ol, .grid > ol, .footnote > ol) > li::before {
@@ -249,7 +263,7 @@
   box-shadow: none;
 }
 [data-md-color-scheme="slate"] .md-search__input:focus {
-  outline-color: #7CB3F0;
+  outline-color: var(--md-typeset-a-color);
 }
 
 /* Footer: clearer separation from content */
@@ -285,7 +299,7 @@
 
 /* Dark mode: use lighter link-family colors so the H1 is actually visible */
 [data-md-color-scheme="slate"] .md-content__inner > h1:first-child {
-  background: linear-gradient(90deg, #7CB3F0, #A8CFF5);
+  background: linear-gradient(90deg, var(--md-typeset-a-color), var(--md-typeset-a-hover-color));
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -469,7 +483,7 @@
 }
 [data-md-color-scheme="slate"] .md-nav__link:focus-visible,
 [data-md-color-scheme="slate"] .md-typeset a:focus-visible {
-  outline-color: #7CB3F0;
+  outline-color: var(--md-typeset-a-color);
 }
 
 /* =========================
@@ -498,10 +512,30 @@
 /* Responsive grid helpers: wrap content in <div class="grid-2">...</div> */
 .grid-2 {
   display: grid; gap: 1rem; align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 960px) {
   .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* The LaTeX logo in running text: <span class="latex">L<sup>a</sup>T<sub>e</sub>X</span> */
+.latex {
+  font-family: "Computer Modern", serif;
+}
+.latex sup {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85em;
+  vertical-align: 0.15em;
+  margin-left: -0.36em;
+  margin-right: -0.15em;
+}
+.latex sub {
+  text-transform: uppercase;
+  vertical-align: -0.5ex;
+  margin-left: -0.1667em;
+  margin-right: -0.125em;
+  font-size: 1em;
 }
 
 /* Task list checkboxes: more visible */
@@ -708,11 +742,6 @@
   </div>
 */
 
-:root {
-  --hl-red: #d5281b;
-  --hl-green: #007f3b;
-}
-
 .md-typeset .care-card {
   margin: 1.4em 0;
   border-radius: .3rem;
@@ -788,12 +817,283 @@
   -webkit-mask-image: var(--hl-cross);
   mask-image: var(--hl-cross);
 }
-:root {
-  /* Material Design Icons "check-bold" and "close-thick" */
-  --hl-tick: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 20.42 2.79 14.21l2.83-2.83L9 14.77l9.88-9.89 2.83 2.83L9 20.42Z"/></svg>');
-  --hl-cross: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 6.91 17.09 4 12 9.09 6.91 4 4 6.91 9.09 12 4 17.09 6.91 20 12 14.91 17.09 20 20 17.09 14.91 12 20 6.91Z"/></svg>');
-  /* A ring with its right half filled, for "partly" */
-  --hl-half: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 4v16a8 8 0 0 1 0-16Z"/></svg>');
+
+/* =========================
+   Status badge
+   =========================
+
+   Two forms, to be used sparingly: only for a status that changes what the
+   reader does.
+
+   Word badge, for a heading whose section is not settled yet:
+     ### Booking *Provisional*{ .status .status--caution }
+
+   Icon only, the word on hover, next to a link or inside a line:
+     [Lab calendar](https://…) :material-lock:{ .status-icon title="Lab members only" }
+
+   Colours: slate (default) and amber (--caution). Nothing else: a page that is
+   old, optional or finished says so in words.
+*/
+.md-typeset .status {
+  --status-c: var(--hl-badge-bg);
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  padding: .08em .62em .08em .5em;
+  border: 1px solid color-mix(in srgb, var(--status-c) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--status-c) 9%, transparent);
+  color: color-mix(in srgb, var(--status-c) 72%, var(--md-default-fg-color));
+  font-size: .68rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: .14em;
+}
+.md-typeset .status::before {
+  content: "";
+  flex: none;
+  width: .5em;
+  height: .5em;
+  border-radius: 50%;
+  background: var(--status-c);
+}
+.md-typeset .status--caution { --status-c: var(--hl-amber); }
+.md-typeset :is(h2, h3, h4) .status { margin-left: .35em; }
+
+/* Icon only: a Material icon with a title; the tooltip is Material's own */
+.md-typeset .status-icon {
+  color: var(--hl-badge-bg);
+  cursor: help;
+  vertical-align: -.1em;
+}
+.md-typeset .status-icon svg { width: .95em; height: .95em; }
+.md-typeset .status-icon--caution { color: var(--hl-amber); }
+
+/* =========================
+   Timeline
+   =========================
+
+   <div class="timeline" markdown>
+
+   1. [Months before](#months-before)
+   2. **Planning** *you are here*
+   3. [A few days before](#a-few-days-before)
+
+   </div>
+
+   The step list laid on its side: the badges of the Lists block, joined by the
+   same line. Each entry is a link to its section or page; the entry in bold is
+   where the reader is now. Text in italics becomes a small second line (a
+   deadline, a duration). On phones it stands up again as a vertical step list.
+*/
+.md-typeset .timeline { margin: 1.2em 0 1.4em; }
+.md-typeset .timeline > ol {
+  --hl-li-indent: 0;       /* the label starts under the badge, not beside it */
+  --hl-li-badge-top: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr));   /* seven entries fit in one row */
+  row-gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+}
+.md-typeset .timeline > ol > li {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 2.05em;
+  padding-right: .9em;
+  font-size: .74rem;
+  line-height: 1.35;
+}
+.md-typeset .timeline > ol > li::before { z-index: 1; }
+/* the rail: from this badge to the next entry */
+.md-typeset .timeline > ol > li::after {
+  content: "";
+  position: absolute;
+  left: 1.5em;
+  right: 0;
+  top: calc(.75em - 1px);
+  height: 2px;
+  background: var(--md-default-fg-color--lightest);
+}
+.md-typeset .timeline > ol > li:last-child::after { display: none; }
+.md-typeset .timeline > ol > li > :is(a, strong) {
+  display: block;
+  font-weight: 600;
+}
+.md-typeset .timeline > ol > li > em {
+  display: block;
+  margin-top: .15em;
+  color: var(--hl-muted);
+  font-style: normal;
+  font-size: .68rem;
+}
+/* where the reader is now */
+.md-typeset .timeline > ol > li:has(> strong)::before {
+  background: var(--md-typeset-a-color);
+  color: var(--md-default-bg-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-typeset-a-color) 25%, transparent);
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .timeline > ol {
+    --hl-li-indent: 2.05em;
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  .md-typeset .timeline > ol > li {
+    padding-top: .1em;
+    padding-right: 0;
+    padding-bottom: .9em;
+    font-size: .78rem;
+  }
+  .md-typeset .timeline > ol > li::after {
+    left: calc(.75em - 1px);
+    right: auto;
+    top: 1.55em;
+    bottom: 0;
+    width: 2px;
+    height: auto;
+  }
+}
+
+/* =========================
+   File tree
+   =========================
+
+   <div class="file-tree" markdown>
+
+   - `Project_Name/`
+       - `sourcedata/` raw data, one folder per participant
+           - `sub-xx/`
+       - **`BIDS/`** made in this step
+
+   </div>
+
+   A nested bullet list drawn as a folder tree. The name goes in backticks, the
+   note after it in plain words. A name in bold is what the current step adds.
+*/
+.md-typeset .file-tree {
+  margin: 1em 0;
+  padding: .7rem .9rem .75rem;
+  border: 1px solid color-mix(in srgb, var(--md-default-fg-color) 8%, transparent);
+  border-radius: 8px;
+  background: var(--md-code-bg-color);
+  font-size: .76rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+.md-typeset .file-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .file-tree li {
+  position: relative;
+  margin: 0;
+  padding: .12em 0 .12em 1.15rem;
+  color: var(--hl-muted);
+}
+.md-typeset .file-tree > ul > li { padding-left: 0; }
+/* guides: a vertical line per level, an elbow per entry */
+.md-typeset .file-tree li li::before {
+  content: "";
+  position: absolute;
+  left: .3rem;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid color-mix(in srgb, var(--md-default-fg-color) 22%, transparent);
+}
+.md-typeset .file-tree li li:last-child::before { bottom: auto; height: .95em; }
+.md-typeset .file-tree li li::after {
+  content: "";
+  position: absolute;
+  left: .3rem;
+  top: .95em;
+  width: .6rem;
+  border-top: 1px solid color-mix(in srgb, var(--md-default-fg-color) 22%, transparent);
+}
+.md-typeset .file-tree code {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--md-default-fg-color);
+  font-size: 1em;
+  font-weight: 500;
+}
+.md-typeset .file-tree li > code:first-child,
+.md-typeset .file-tree li > strong:first-child { margin-right: .5em; }
+.md-typeset .file-tree strong > code {
+  padding: .05em .35em;
+  border-radius: .25rem;
+  background: color-mix(in srgb, var(--md-typeset-a-color) 14%, transparent);
+  color: var(--md-typeset-a-color);
+  font-weight: 700;
+}
+
+/* =========================
+   Checklist that remembers
+   =========================
+
+   <div class="checklist" data-checklist="onboarding" markdown>
+
+   **Administrative and access set-up**
+
+   - [ ] Activate your KU Leuven account
+   - [ ] Get a key to your new office
+
+   </div>
+
+   Ordinary task lists whose ticks stay in the reader's own browser
+   (javascripts/checklist.js). A bold line names a group; the script adds the
+   count of ticked items next to it. Without the script the lists still read as
+   plain task lists.
+*/
+.md-typeset .checklist { margin: 1.1em 0 1.3em; }
+.md-typeset .checklist > p:has(> strong:first-child) {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  margin: 1.1em 0 .3em;
+  padding-bottom: .25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--md-default-fg-color) 12%, transparent);
+}
+.md-typeset .checklist__count {
+  margin-left: auto;
+  color: var(--hl-muted);
+  font-size: .68rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.md-typeset .checklist__count--all { font-weight: 700; }
+.md-typeset .checklist .task-list-item { margin-bottom: .35em; }
+.md-typeset .checklist .task-list-control { cursor: pointer; }
+.md-typeset .checklist .task-list-item:has(input:checked) { color: var(--hl-muted); }
+.md-typeset .checklist .task-list-item:has(input:focus-visible) .task-list-indicator::before {
+  outline: 2px solid var(--md-typeset-a-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.md-typeset .checklist__foot {
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+  margin: .7em 0 0;
+  color: var(--hl-muted);
+  font-size: .68rem;
+}
+.md-typeset .checklist__clear {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--md-typeset-a-color);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+@media print {
+  .md-typeset .checklist__foot { display: none; }
 }
 
 /* =========================
@@ -818,7 +1118,7 @@
 .md-typeset .yn-table {
   --yn-yes: #007f3b;
   --yn-no: #c4261a;
-  --yn-maybe: #9a5b00;
+  --yn-maybe: var(--hl-amber);
   --yn-rule: color-mix(in srgb, var(--md-default-fg-color) 12%, transparent);
   --yn-head: color-mix(in srgb, var(--md-default-fg-color) 55%, transparent);
   /* Solid discs with the tick or cross cut out */
@@ -828,7 +1128,6 @@
 [data-md-color-scheme="slate"] .md-typeset .yn-table {
   --yn-yes: #6fd39b;
   --yn-no: #ff8f84;
-  --yn-maybe: #f0b860;
 }
 
 /* No outline, no stripes, no hover fill: one rule under the header, hairlines between rows */
