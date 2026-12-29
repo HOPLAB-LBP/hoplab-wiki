@@ -44,7 +44,7 @@ If you are just starting out, it might be worthwhile to check out the NeuroSPACE
 
     [:octicons-arrow-right-24: Start analysing](eeg-analysis.md)
 
-- :octicons-tools-24:{ .lg .middle } __EEG Troubleshooting__
+- :octicons-tools-24:{ .lg .middle } __EEG troubleshooting__
 
     ---
 
