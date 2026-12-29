@@ -3372,14 +3372,14 @@
 <hr>
 <h2 id="pipeline-overview">Pipeline overview<a class="headerlink" href="#pipeline-overview" title="Permanent link">¶</a></h2>
 <h3 id="1-collecting-raw-data-at-the-hospital">1. Collecting raw data at the hospital<a class="headerlink" href="#1-collecting-raw-data-at-the-hospital" title="Permanent link">¶</a></h3>
-<p>The first thing you do after a scanning session is collect the data from the hospital computers: fMRI scans (DICOMs), behavioral log files, and — in this study — eye-tracking recordings. Before anything leaves the hospital, you anonymize all filenames to remove any personal identifiers. The raw files are then organized into a <code>sourcedata/</code> folder with separate subfolders for each data type (<code>nifti/</code>, <code>bh/</code>, <code>et/</code>).</p>
+<p>The first thing you do after a scanning session is collect the data from the hospital computers: fMRI scans (DICOMs), behavioural log files, and — in this study — eye-tracking recordings. Before anything leaves the hospital, you anonymize all filenames to remove any personal identifiers. The raw files are then organized into a <code>sourcedata/</code> folder with separate subfolders for each data type (<code>nifti/</code>, <code>bh/</code>, <code>et/</code>).</p>
 <p>For the practical details of what happens in the scanning room, see <a href="../fmri-procedure.html">Scanning procedure</a>. For how to organize your raw data, see <a href="fmri-general.html">General information</a>.</p>
 <hr>
 <h3 id="2-converting-everything-to-bids">2. Converting everything to BIDS<a class="headerlink" href="#2-converting-everything-to-bids" title="Permanent link">¶</a></h3>
 <p>With raw data in hand, the next step is converting it all into a standardized <a href="https://bids.neuroimaging.io/">BIDS</a> structure. This involves three conversions:</p>
 <ul>
 <li><strong>fMRI data</strong>: Use <code>dicm2nii</code> in MATLAB to convert DICOMs to NIfTI files and generate JSON sidecars. For the first subject, you create template JSON files; subsequent subjects reuse those templates.</li>
-<li><strong>Behavioral data</strong>: A custom script (<code>script02</code>) parses the <code>.mat</code> log files from the task and produces <code>events.tsv</code> files with <code>onset</code>, <code>duration</code>, and <code>trial_type</code> columns.</li>
+<li><strong>Behavioural data</strong>: A custom script (<code>script02</code>) parses the <code>.mat</code> log files from the task and produces <code>events.tsv</code> files with <code>onset</code>, <code>duration</code>, and <code>trial_type</code> columns.</li>
 <li><strong>Eye-tracking data</strong>: EDF files from the EyeLink system are converted to ASC format using the EyeLink API, then organized following the (still draft) BEP020 convention.</li>
 </ul>
 <p>After conversion, always run the <a href="https://bids-standard.github.io/bids-validator/">BIDS Validator</a> to catch any issues.</p>
@@ -3446,7 +3446,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
     
-      <time class="md-source-file__time" datetime="2026-10-08T07:59:24+02:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 8, 2026 07:59:24 CEST">October 8, 2026</span></time>
+      <time class="md-source-file__time" datetime="2026-12-29T11:52:59+01:00"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 11:52:59 CET">December 29, 2026</span></time>
     
   </span>
 
